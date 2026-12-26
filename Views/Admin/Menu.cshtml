@@ -1,0 +1,281 @@
+@using System.Globalization
+@model Restaurant
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = $"Menu Management — {Model.Name}";
+    ViewData["PageSubtitle"] = $"{Model.Category} · {Model.ClubZone} · {Model.MenuItems.Count} menu items";
+    string FormatEgp(decimal amount) => amount % 1 == 0 ? amount.ToString("N0") : amount.ToString("N2");
+    var venuePlaceholder = GeziraClubDine.Data.DemoImageCatalog.GetVenuePlaceholder(Model.Category);
+    var venueImage = string.IsNullOrWhiteSpace(Model.LogoUrl) ? venuePlaceholder : Model.LogoUrl;
+    var itemPlaceholder = GeziraClubDine.Data.DemoImageCatalog.MenuItemPlaceholderUrl;
+}
+
+<!-- Breadcrumb & Venue Bar -->
+<div class="gsc-admin-card p-3 p-md-4 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="d-flex align-items-center gap-3">
+            <img src="@venueImage" alt="@Model.Name"
+                 class="rounded-3 border object-fit-cover flex-shrink-0"
+                 style="width: 80px; height: 60px;"
+                 onerror="this.onerror=null;this.src='@venuePlaceholder';" />
+            <div>
+                <div class="small text-muted mb-1">
+                    <a asp-action="Restaurants" class="text-decoration-none">Restaurants &amp; Cafes</a>
+                    <span class="mx-1">/</span>
+                    <span>@Model.Name</span>
+                </div>
+                <h4 class="fw-bold mb-0">@Model.Name Menu</h4>
+                <div class="small text-muted">@Model.Category &bull; @Model.ClubZone &bull; Club Share: @Model.CommissionRatePercent%</div>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-controller="Menu" asp-action="Details" asp-route-id="@Model.Id" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-eye me-1"></i>Preview Member Menu
+            </a>
+            <a href="/qr/download?targetUrl=@Uri.EscapeDataString($"/Menu/{Model.Id}")&label=@Uri.EscapeDataString(Model.Name)" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-qr-code me-1"></i>Download QR
+            </a>
+            <a asp-action="Restaurants" class="btn btn-light border btn-sm">
+                <i class="bi bi-arrow-left me-1"></i>Back to Venues
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Add New Menu Item Form -->
+<div class="gsc-admin-card mb-4">
+    <div class="gsc-card-head">
+        <div>
+            <h5 class="fw-bold mb-0"><i class="bi bi-plus-circle-fill text-success me-2"></i>Add New Menu Item</h5>
+            <div class="small text-muted">Publish a new dish, drink, or specialty to @Model.Name</div>
+        </div>
+    </div>
+    <div class="p-4">
+        <form asp-action="SaveMenuItem" method="post" enctype="multipart/form-data" class="row g-3">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="RestaurantId" value="@Model.Id" />
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Item Name *</label>
+                <input name="Name" class="form-control" maxlength="120" placeholder="e.g. Grilled Sea Bass Fillet" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold">Menu Section *</label>
+                <input name="CategoryName" class="form-control" maxlength="60" placeholder="e.g. Mains, Coffee, Salads" required />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold">Price (EGP) *</label>
+                <input name="PriceEGP" type="number" step="0.01" min="1" max="50000" class="form-control" placeholder="185" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold">Prep Time (minutes)</label>
+                <input name="PrepMinutes" type="number" min="1" max="120" value="15" class="form-control" />
+            </div>
+            <div class="col-md-5">
+                <label class="form-label small fw-semibold">Item Description</label>
+                <input name="Description" class="form-control" maxlength="400" placeholder="Ingredients, serving style, or allergen notes..." />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Dish Photo</label>
+                <input name="imageFile" type="file" accept="image/*" class="form-control" />
+            </div>
+            <div class="col-md-3 d-flex align-items-end gap-3 pb-1">
+                <div class="form-check form-switch mb-0">
+                    <input id="newItemAvailable" name="IsAvailable" type="checkbox" value="true" checked class="form-check-input" />
+                    <input name="IsAvailable" type="hidden" value="false" />
+                    <label class="form-check-label small fw-semibold" for="newItemAvailable">Available</label>
+                </div>
+                <div class="form-check form-switch mb-0">
+                    <input id="newItemPopular" name="IsPopular" type="checkbox" value="true" class="form-check-input" />
+                    <input name="IsPopular" type="hidden" value="false" />
+                    <label class="form-check-label small fw-semibold" for="newItemPopular">Popular</label>
+                </div>
+            </div>
+            <div class="col-12 d-flex justify-content-end pt-1">
+                <button type="submit" class="btn btn-success px-4">
+                    <i class="bi bi-check2-circle me-1"></i>Add to Menu
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Menu Items Table -->
+<div class="gsc-admin-card">
+    <div class="gsc-card-head">
+        <div>
+            <h5 class="fw-bold mb-0">Menu Items (@Model.MenuItems.Count)</h5>
+            <div class="small text-muted">Click the availability badge to mark an item as Available or Sold Out</div>
+        </div>
+    </div>
+
+    @if (!Model.MenuItems.Any())
+    {
+        <div class="p-5 text-center text-muted">
+            <i class="bi bi-journal-x fs-1 d-block mb-2 opacity-50"></i>
+            <div class="fw-semibold">No menu items listed yet</div>
+            <div class="small">Add your first dish or drink using the form above.</div>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table gsc-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>Item Details</th>
+                        <th>Section</th>
+                        <th>Price</th>
+                        <th>Prep Time</th>
+                        <th>Availability</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var m in Model.MenuItems.OrderBy(x => x.CategoryName).ThenBy(x => x.Name))
+                    {
+                        var itemImage = string.IsNullOrWhiteSpace(m.ImageUrl) ? itemPlaceholder : m.ImageUrl;
+                        <tr>
+                            <td>
+                                <img src="@itemImage" alt="@m.Name" loading="lazy"
+                                     class="rounded-3 border object-fit-cover"
+                                     style="width: 64px; height: 48px;"
+                                     onerror="this.onerror=null;this.src='@itemPlaceholder';" />
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">
+                                    @m.Name
+                                    @if (m.IsPopular)
+                                    {
+                                        <span class="badge gsc-badge-gold ms-1"><i class="bi bi-fire me-1"></i>Popular</span>
+                                    }
+                                </div>
+                                @if (!string.IsNullOrWhiteSpace(m.Description))
+                                {
+                                    <div class="small text-muted">@m.Description</div>
+                                }
+                            </td>
+                            <td><span class="badge gsc-badge-blue">@m.CategoryName</span></td>
+                            <td class="fw-bold text-success">@FormatEgp(m.PriceEGP) EGP</td>
+                            <td class="small text-muted">@m.PrepMinutes min</td>
+                            <td>
+                                <form asp-action="ToggleMenuItem" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@m.Id" />
+                                    <input type="hidden" name="restaurantId" value="@Model.Id" />
+                                    <button type="submit" class="btn btn-sm border-0 p-0 bg-transparent" title="Toggle Availability">
+                                        <span class="badge @(m.IsAvailable ? "gsc-badge-green" : "bg-secondary") px-2 py-1">
+                                            @(m.IsAvailable ? "Available" : "Sold Out")
+                                        </span>
+                                    </button>
+                                </form>
+                            </td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-1">
+                                    <button type="button"
+                                            class="btn btn-outline-secondary btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#editMenuItemModal"
+                                            data-id="@m.Id"
+                                            data-name="@m.Name"
+                                            data-category="@m.CategoryName"
+                                            data-price="@m.PriceEGP.ToString(CultureInfo.InvariantCulture)"
+                                            data-prep="@m.PrepMinutes"
+                                            data-description="@m.Description"
+                                            data-available="@m.IsAvailable.ToString().ToLowerInvariant()"
+                                            data-popular="@m.IsPopular.ToString().ToLowerInvariant()"
+                                            onclick="gscMenuAdmin.openEdit(this)">
+                                        <i class="bi bi-pencil-square me-1"></i>Edit
+                                    </button>
+                                    <form asp-action="DeleteMenuItem" method="post" class="d-inline"
+                                          onsubmit="return confirm('Remove this item from the menu?');">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@m.Id" />
+                                        <input type="hidden" name="restaurantId" value="@Model.Id" />
+                                        <button type="submit" class="btn btn-outline-danger btn-sm" title="Remove Item">
+                                            <i class="bi bi-trash3"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<!-- Edit Menu Item Modal -->
+<div class="modal fade" id="editMenuItemModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form asp-action="SaveMenuItem" method="post" enctype="multipart/form-data" class="modal-content border-0 shadow-lg">
+            @Html.AntiForgeryToken()
+            <input type="hidden" id="editItemId" name="Id" value="0" />
+            <input type="hidden" name="RestaurantId" value="@Model.Id" />
+            <div class="modal-header bg-light">
+                <h5 class="modal-title fw-bold"><i class="bi bi-journal-text text-success me-2"></i>Edit Menu Item</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body row g-3 p-4">
+                <div class="col-12">
+                    <label class="form-label small fw-semibold">Item Name *</label>
+                    <input id="editItemName" name="Name" class="form-control" maxlength="120" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Menu Section *</label>
+                    <input id="editItemCategory" name="CategoryName" class="form-control" maxlength="60" required />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold">Price (EGP) *</label>
+                    <input id="editItemPrice" name="PriceEGP" type="number" step="0.01" min="1" max="50000" class="form-control" required />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold">Prep (min)</label>
+                    <input id="editItemPrep" name="PrepMinutes" type="number" min="1" max="120" class="form-control" />
+                </div>
+                <div class="col-12">
+                    <label class="form-label small fw-semibold">Description</label>
+                    <textarea id="editItemDesc" name="Description" rows="2" maxlength="400" class="form-control"></textarea>
+                </div>
+                <div class="col-12">
+                    <label class="form-label small fw-semibold">Replace Dish Photo</label>
+                    <input name="imageFile" type="file" accept="image/*" class="form-control" />
+                </div>
+                <div class="col-12 d-flex gap-4">
+                    <div class="form-check form-switch">
+                        <input id="editItemAvailable" name="IsAvailable" type="checkbox" value="true" class="form-check-input" />
+                        <input name="IsAvailable" type="hidden" value="false" />
+                        <label class="form-check-label small fw-semibold" for="editItemAvailable">Available</label>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input id="editItemPopular" name="IsPopular" type="checkbox" value="true" class="form-check-input" />
+                        <input name="IsPopular" type="hidden" value="false" />
+                        <label class="form-check-label small fw-semibold" for="editItemPopular">Popular Choice</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer bg-light">
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-success btn-sm px-4">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const gscMenuAdmin = {
+            openEdit(btn) {
+                document.getElementById('editItemId').value = btn.dataset.id || '0';
+                document.getElementById('editItemName').value = btn.dataset.name || '';
+                document.getElementById('editItemCategory').value = btn.dataset.category || '';
+                document.getElementById('editItemPrice').value = btn.dataset.price || '';
+                document.getElementById('editItemPrep').value = btn.dataset.prep || '15';
+                document.getElementById('editItemDesc').value = btn.dataset.description || '';
+                document.getElementById('editItemAvailable').checked = btn.dataset.available === 'true';
+                document.getElementById('editItemPopular').checked = btn.dataset.popular === 'true';
+            }
+        };
+    </script>
+}

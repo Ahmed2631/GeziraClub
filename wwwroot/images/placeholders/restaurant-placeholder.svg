@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Restaurant placeholder image">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEF4FC" />
+      <stop offset="100%" stop-color="#DCE8F8" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  <circle cx="400" cy="260" r="108" fill="#1C5499" opacity="0.10" />
+  <circle cx="400" cy="260" r="82" fill="#FFFFFF" stroke="#1C5499" stroke-width="5" />
+  <!-- Fork -->
+  <g stroke="#1C5499" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M372 212 v42 c0 12 18 12 18 0 v-42" />
+    <line x1="381" y1="212" x2="381" y2="254" />
+    <line x1="381" y1="264" x2="381" y2="308" />
+  </g>
+  <!-- Knife -->
+  <g fill="#1C5499">
+    <path d="M424 212 c16 14 16 42 0 56 v40 h-8 v-96 z" />
+  </g>
+  <text x="400" y="405" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="#1C5499">Restaurant Photo</text>
+  <text x="400" y="440" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="500" fill="#64748B">Gezira Sporting Club Dining</text>
+</svg>

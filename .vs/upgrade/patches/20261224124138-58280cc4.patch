@@ -1,0 +1,10 @@
+﻿--- a/GeziraClubDine.csproj
++++ b/GeziraClubDine.csproj
+@@ -4,6 +4,7 @@
+     <Nullable>enable</Nullable>
+     <ImplicitUsings>enable</ImplicitUsings>
+     <RootNamespace>GeziraClubDine</RootNamespace>
++    <DefaultItemExcludes>$(DefaultItemExcludes);App_Data\**;**\*.db;**\*.db-wal;**\*.db-shm</DefaultItemExcludes>
+   </PropertyGroup>
+ 
+   <ItemGroup>

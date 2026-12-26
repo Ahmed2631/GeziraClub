@@ -1,0 +1,10 @@
+﻿--- a/.github\upgrades\scenarios\dotnet-version-upgrade\scenario-instructions.md
++++ b/.github\upgrades\scenarios\dotnet-version-upgrade\scenario-instructions.md
+@@ -6,3 +6,7 @@
+ - **Input Mode**: projects
+ - **Project Path**: c:\Users\Ahmed\Downloads\GeziraClubDine_AspNetMvc (1)\GeziraClubDine\GeziraClubDine.csproj
+ 
++## Upgrade Options
++- **Upgrade Strategy**: All-at-Once
++- **Test Coverage**: Skip
++

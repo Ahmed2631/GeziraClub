@@ -1,0 +1,12 @@
+﻿diff --git a/.github\upgrades\scenarios\dotnet-version-upgrade\scenario-instructions.md b/.github\upgrades\scenarios\dotnet-version-upgrade\scenario-instructions.md
+--- /dev/null
++++ b/.github\upgrades\scenarios\dotnet-version-upgrade\scenario-instructions.md
+@@ -0,0 +1,8 @@
++# .NET Version Upgrade
++
++## Preferences
++- **Flow Mode**: Automatic
++- **Target Framework**: net10.0
++- **Input Mode**: projects
++- **Project Path**: c:\Users\Ahmed\Downloads\GeziraClubDine_AspNetMvc (1)\GeziraClubDine\GeziraClubDine.csproj
++

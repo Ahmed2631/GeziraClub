@@ -1,0 +1,118 @@
+﻿# GeziraClubDine Demo Images — Sources & Licenses
+# Updated: 2026-12-25 18:12:34
+#
+# 1) Bespoke royalty-free generated editorial photography (52 images: 16/16 venues + 36/130 items):
+#    Venues (16): nile-grill-mashawi, zamalek-trattoria, el-gezira-seafood-pavilion, cairo-smash-burger-co,
+#                 nile-garden-grill, lido-italian-kitchen, clubhouse-burger, koshary-el-nady,
+#                 qahwa-croissant-zamalek, lotus-garden-tea-cafe, nile-breeze-juice-acai-bar, khedivial-coffee-house,
+#                 lotus-cafe, tennis-court-cafe, palm-terrace, croquet-corner
+#    Items  (36): mixed-grill, kofta, lamb-chops, shish-tawook, hawawshi, ribeye-steak, molokhia-chicken, mezzeh-platter,
+#                 fattoush-salad, om-ali, margherita-pizza, mushroom-pizza, pepperoni-pizza, fettuccine-alfredo,
+#                 beef-lasagna, penne-arrabbiata, salmon-risotto, burrata-salad, garlic-focaccia, tiramisu,
+#                 grilled-sea-bass, garlic-butter-shrimp, fried-calamari, seafood-soup, sayadeya-fish, seafood-tagine,
+#                 grilled-salmon, herring-salad, tahini-eggplant, kunafa-cream, double-smash-burger, mushroom-burger,
+#                 truffle-fries, buffalo-wings, caesar-salad, brownie-sundae
+#
+# 2) Downloaded royalty-free Wikimedia Commons (via Wikipedia REST API) & TheMealDB photography (94 items):
+
+items/jalapeno-burger.jpg | wikipedia/en | CC/PD | Cheeseburger | https://en.wikipedia.org/wiki/Cheeseburger
+items/crispy-chicken-burger.jpg | wikipedia/en | CC/PD | Chicken sandwich | https://en.wikipedia.org/wiki/Chicken_sandwich
+items/philly-cheesesteak.jpg | wikipedia/en | CC/PD | Cheesesteak | https://en.wikipedia.org/wiki/Cheesesteak
+items/loaded-fries.jpg | wikipedia/en | CC/PD | Cheese fries | https://en.wikipedia.org/wiki/Cheese_fries
+items/spanish-latte.jpg | wikipedia/en | CC/PD | Café con leche | https://en.wikipedia.org/wiki/Caf%C3%A9_con_leche
+items/flat-white.jpg | wikipedia/en | CC/PD | Flat white | https://en.wikipedia.org/wiki/Flat_white
+items/espresso.jpg | wikipedia/en | CC/PD | Espresso | https://en.wikipedia.org/wiki/Espresso
+items/caramel-macchiato.jpg | wikipedia/en | CC/PD | Latte macchiato | https://en.wikipedia.org/wiki/Latte_macchiato
+items/matcha-latte.jpg | wikipedia/en | CC/PD | Matcha latte | https://en.wikipedia.org/wiki/Matcha_latte
+items/butter-croissant.jpg | wikipedia/en | CC/PD | Croissant | https://en.wikipedia.org/wiki/Croissant
+items/pistachio-croissant.jpg | wikipedia/en | CC/PD | Cornetto (pastry) | https://en.wikipedia.org/wiki/Cornetto_(pastry)
+items/turkey-croissant.jpg | wikipedia/en | CC/PD | Ham sandwich | https://en.wikipedia.org/wiki/Ham_sandwich
+items/avocado-toast.jpg | wikipedia/en | CC/PD | Avocado toast | https://en.wikipedia.org/wiki/Avocado_toast
+items/san-sebastian-cheesecake.jpg | wikipedia/en | CC/PD | Basque cheesecake | https://en.wikipedia.org/wiki/Basque_cheesecake
+items/turkish-coffee.jpg | wikipedia/en | CC/PD | Turkish coffee | https://en.wikipedia.org/wiki/Turkish_coffee
+items/mint-tea.jpg | wikipedia/en | CC/PD | Maghrebi mint tea | https://en.wikipedia.org/wiki/Maghrebi_mint_tea
+items/iced-hibiscus.jpg | wikipedia/en | CC/PD | Hibiscus tea | https://en.wikipedia.org/wiki/Hibiscus_tea
+items/sahlab.jpg | wikipedia/en | CC/PD | Salep | https://en.wikipedia.org/wiki/Salep
+items/black-tea.jpg | wikipedia/en | CC/PD | English breakfast tea | https://en.wikipedia.org/wiki/English_breakfast_tea
+items/apple-crumble.jpg | wikipedia/en | CC/PD | Apple crisp | https://en.wikipedia.org/wiki/Apple_crisp
+items/basbousa.jpg | wikipedia/en | CC/PD | Basbousa | https://en.wikipedia.org/wiki/Basbousa
+items/halloumi-sandwich.jpg | wikipedia/en | CC/PD | Halloumi | https://en.wikipedia.org/wiki/Halloumi
+items/orange-carrot-juice.jpg | wikipedia/en | CC/PD | Carrot juice | https://en.wikipedia.org/wiki/Carrot_juice
+items/scones.jpg | wikipedia/en | CC/PD | Scone | https://en.wikipedia.org/wiki/Scone
+items/acai-bowl.jpg | wikipedia/en | CC/PD | Açai bowl | https://en.wikipedia.org/wiki/A%C3%A7ai_bowl
+items/mango-smoothie.jpg | wikipedia/en | CC/PD | Lassi | https://en.wikipedia.org/wiki/Lassi
+items/protein-shake.jpg | wikipedia/en | CC/PD | Milkshake | https://en.wikipedia.org/wiki/Milkshake
+items/green-juice.jpg | wikipedia/en | CC/PD | Smoothie | https://en.wikipedia.org/wiki/Smoothie
+items/sugarcane-juice.jpg | wikipedia/en | CC/PD | Sugarcane juice | https://en.wikipedia.org/wiki/Sugarcane_juice
+items/iced-matcha.jpg | wikipedia/en | CC/PD | Matcha latte | https://en.wikipedia.org/wiki/Matcha_latte
+items/yogurt-parfait.jpg | wikipedia/en | CC/PD | Parfait | https://en.wikipedia.org/wiki/Parfait
+items/chicken-wrap.jpg | wikipedia/en | CC/PD | Wrap (food) | https://en.wikipedia.org/wiki/Wrap_(food)
+items/energy-bites.jpg | wikipedia/en | CC/PD | Energy bar | https://en.wikipedia.org/wiki/Energy_bar
+items/fruit-platter.jpg | wikipedia/en | CC/PD | Fruit salad | https://en.wikipedia.org/wiki/Fruit_salad
+items/hazelnut-turkish-coffee.jpg | wikipedia/en | CC/PD | Arabic coffee | https://en.wikipedia.org/wiki/Arabic_coffee
+items/iced-white-mocha.jpg | wikipedia/en | CC/PD | Caffè mocha | https://en.wikipedia.org/wiki/Caff%C3%A8_mocha
+items/cappuccino.jpg | wikipedia/en | CC/PD | Cappuccino | https://en.wikipedia.org/wiki/Cappuccino
+items/cold-brew-tonic.jpg | wikipedia/en | CC/PD | Espresso and tonic | https://en.wikipedia.org/wiki/Espresso_and_tonic
+items/lemon-mint.jpg | wikipedia/en | CC/PD | Mint lemonade | https://en.wikipedia.org/wiki/Mint_lemonade
+items/biscoff-waffle.jpg | wikipedia/en | CC/PD | Belgian waffle | https://en.wikipedia.org/wiki/Belgian_waffle
+items/strawberry-crepe.jpg | wikipedia/en | CC/PD | Crêpe | https://en.wikipedia.org/wiki/Cr%C3%AApe
+items/baklava.jpg | wikipedia/en | CC/PD | Baklava | https://en.wikipedia.org/wiki/Baklava
+items/salmon-bagel.jpg | wikipedia/en | CC/PD | Bagel and cream cheese | https://en.wikipedia.org/wiki/Bagel_and_cream_cheese
+items/date-cake.jpg | wikipedia/en | CC/PD | Sticky toffee pudding | https://en.wikipedia.org/wiki/Sticky_toffee_pudding
+items/lentil-soup.jpg | wikipedia/en | CC/PD | Lentil soup | https://en.wikipedia.org/wiki/Lentil_soup
+items/hummus.jpg | wikipedia/en | CC/PD | Hummus | https://en.wikipedia.org/wiki/Hummus
+items/baba-ghanoush.jpg | wikipedia/en | CC/PD | Baba ghanoush | https://en.wikipedia.org/wiki/Baba_ghanoush
+items/vermicelli-rice.jpg | wikipedia/en | CC/PD | Pilaf | https://en.wikipedia.org/wiki/Pilaf
+items/bruschetta.jpg | wikipedia/en | CC/PD | Bruschetta | https://en.wikipedia.org/wiki/Bruschetta
+items/mushroom-soup.jpg | wikipedia/en | CC/PD | Cream of mushroom soup | https://en.wikipedia.org/wiki/Cream_of_mushroom_soup
+items/chicken-parmesan.jpg | wikipedia/en | CC/PD | Chicken parmesan | https://en.wikipedia.org/wiki/Chicken_parmesan
+items/orange-juice.jpg | wikipedia/en | CC/PD | Orange juice | https://en.wikipedia.org/wiki/Orange_juice
+items/french-fries.jpg | wikipedia/en | CC/PD | French fries | https://en.wikipedia.org/wiki/French_fries
+items/onion-rings.jpg | wikipedia/en | CC/PD | Onion ring | https://en.wikipedia.org/wiki/Onion_ring
+items/classic-beef-burger.jpg | wikipedia/en | CC/PD | Hamburger | https://en.wikipedia.org/wiki/Hamburger
+items/cheeseburger.jpg | wikipedia/en | CC/PD | Cheeseburger | https://en.wikipedia.org/wiki/Cheeseburger
+items/club-sandwich.jpg | wikipedia/en | CC/PD | Club sandwich | https://en.wikipedia.org/wiki/Club_sandwich
+items/soft-drink.jpg | wikipedia/en | CC/PD | Cola | https://en.wikipedia.org/wiki/Cola
+items/koshary.jpg | wikipedia/en | CC/PD | Koshary | https://en.wikipedia.org/wiki/Koshary
+items/macarona-bechamel.jpg | wikipedia/en | CC/PD | Pastitsio | https://en.wikipedia.org/wiki/Pastitsio
+items/liver-sandwich.jpg | wikipedia/ar | CC/PD | كبدة إسكندراني | https://ar.wikipedia.org/wiki/%D9%83%D8%A8%D8%AF%D8%A9_%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D8%A7%D9%86%D9%8A
+items/sausage-sandwich.jpg | wikipedia/en | CC/PD | Sausage and peppers | https://en.wikipedia.org/wiki/Sausage_and_peppers
+items/daqqa-sauce.jpg | wikipedia/en | CC/PD | Chimichurri | https://en.wikipedia.org/wiki/Chimichurri
+items/tahini-salad.jpg | wikipedia/en | CC/PD | Tahini | https://en.wikipedia.org/wiki/Tahini
+items/rice-pudding.jpg | wikipedia/en | CC/PD | Rice pudding | https://en.wikipedia.org/wiki/Rice_pudding
+items/mahalabia.jpg | wikipedia/en | CC/PD | Muhallebi | https://en.wikipedia.org/wiki/Muhallebi
+items/tamarind-juice.jpg | wikipedia/en | CC/PD | Tamarindo (drink) | https://en.wikipedia.org/wiki/Tamarindo_(drink)
+items/cafe-latte.jpg | wikipedia/en | CC/PD | Latte | https://en.wikipedia.org/wiki/Latte
+items/iced-latte.jpg | wikipedia/en | CC/PD | Iced coffee | https://en.wikipedia.org/wiki/Iced_coffee
+items/mango-juice.jpg | wikipedia/en | CC/PD | Mango | https://en.wikipedia.org/wiki/Mango
+items/cheesecake.jpg | wikipedia/en | CC/PD | Cheesecake | https://en.wikipedia.org/wiki/Cheesecake
+items/turkey-sandwich.jpg | wikipedia/en | CC/PD | Turkey as food | https://en.wikipedia.org/wiki/Turkey_as_food
+items/americano.jpg | wikipedia/en | CC/PD | Caffè americano | https://en.wikipedia.org/wiki/Caff%C3%A8_americano
+items/hot-chocolate.jpg | wikipedia/en | CC/PD | Hot chocolate | https://en.wikipedia.org/wiki/Hot_chocolate
+items/strawberry-smoothie.jpg | wikipedia/en | CC/PD | Smoothie | https://en.wikipedia.org/wiki/Smoothie
+items/banana-milkshake.jpg | wikipedia/en | CC/PD | Milkshake | https://en.wikipedia.org/wiki/Milkshake
+items/mineral-water.jpg | wikipedia/en | CC/PD | Mineral water | https://en.wikipedia.org/wiki/Mineral_water
+items/granola-yogurt-bowl.jpg | wikipedia/en | CC/PD | Granola | https://en.wikipedia.org/wiki/Granola
+items/blueberry-muffin.jpg | wikipedia/en | CC/PD | Muffin | https://en.wikipedia.org/wiki/Muffin
+items/hibiscus-tea.jpg | wikipedia/en | CC/PD | Hibiscus tea | https://en.wikipedia.org/wiki/Hibiscus_tea
+items/anise-tea.jpg | wikipedia/en | CC/PD | Herbal tea | https://en.wikipedia.org/wiki/Herbal_tea
+items/guava-juice.jpg | wikipedia/en | CC/PD | Guava | https://en.wikipedia.org/wiki/Guava
+items/fruit-salad.jpg | wikipedia/en | CC/PD | Fruit salad | https://en.wikipedia.org/wiki/Fruit_salad
+items/feteer-honey.jpg | wikipedia/en | CC/PD | Feteer meshaltet | https://en.wikipedia.org/wiki/Feteer_meshaltet
+items/french-coffee.jpg | wikipedia/en | CC/PD | Café au lait | https://en.wikipedia.org/wiki/Caf%C3%A9_au_lait
+items/mocha.jpg | wikipedia/en | CC/PD | Caffè mocha | https://en.wikipedia.org/wiki/Caff%C3%A8_mocha
+items/green-tea.jpg | wikipedia/en | CC/PD | Green tea | https://en.wikipedia.org/wiki/Green_tea
+items/iced-americano.jpg | wikipedia/en | CC/PD | Iced coffee | https://en.wikipedia.org/wiki/Iced_coffee
+items/frappuccino.jpg | wikipedia/en | CC/PD | Frappuccino | https://en.wikipedia.org/wiki/Frappuccino
+items/chocolate-croissant.jpg | wikipedia/en | CC/PD | Pain au chocolat | https://en.wikipedia.org/wiki/Pain_au_chocolat
+items/cinnamon-roll.jpg | wikipedia/en | CC/PD | Cinnamon roll | https://en.wikipedia.org/wiki/Cinnamon_roll
+items/chocolate-cake.jpg | wikipedia/en | CC/PD | Chocolate cake | https://en.wikipedia.org/wiki/Chocolate_cake
+items/nutella-waffle.jpg | wikipedia/en | CC/PD | Waffle | https://en.wikipedia.org/wiki/Waffle
+items/cheese-toast.jpg | wikipedia/en | CC/PD | Grilled cheese | https://en.wikipedia.org/wiki/Grilled_cheese
+items/turkey-sandwich.jpg | wikipedia/commons | CC/PD | en:Submarine_sandwich (replacement) | https://upload.wikimedia.org/wikipedia/commons/6/6d/Submarine_sandwich_with_toppings_and_dijon_mustard.jpg
+items/halloumi-sandwich.jpg | wikipedia/commons | CC/PD | en:Panini_(sandwich) (replacement) | https://upload.wikimedia.org/wikipedia/commons/1/11/Italian_Sandwich.jpeg
+items/anise-tea.jpg | wikipedia/commons | CC/PD | en:Peppermint_tea (replacement) | https://upload.wikimedia.org/wikipedia/commons/6/64/Peppermint_tea_2.jpg
+items/guava-juice.jpg | wikipedia/commons | CC/PD | en:Pink_lemonade (guava-style juice glass) (replacement) | https://upload.wikimedia.org/wikipedia/commons/1/10/Lemonade_-_27682817724.jpg
+items/mango-juice.jpg | wikipedia/en | CC/PD | Juice (replacement) | https://en.wikipedia.org/wiki/Juice
+items/mango-smoothie.jpg | wikipedia/en | CC/PD | Smoothie (replacement) | https://en.wikipedia.org/wiki/Smoothie
+items/mineral-water.jpg | wikipedia/en | CC/PD | Bottled water (replacement) | https://en.wikipedia.org/wiki/Bottled_water

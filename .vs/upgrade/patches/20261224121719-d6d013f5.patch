@@ -1,0 +1,1127 @@
+﻿diff --git a/.github\upgrades\scenarios\dotnet-version-upgrade\assessment.json b/.github\upgrades\scenarios\dotnet-version-upgrade\assessment.json
+--- /dev/null
++++ b/.github\upgrades\scenarios\dotnet-version-upgrade\assessment.json
+@@ -0,0 +1,1123 @@
++{
++  "assessmentRevision": "6704e400-39af-4b5d-af4a-b136d0bc545d",
++  "settings": {
++    "components": {
++      "code": true,
++      "binaries": false
++    },
++    "targetId": "net10.0",
++    "targetDisplayName": ".NETCoreApp,Version=v10.0"
++  },
++  "analysisStartTime": "2026-12-24T12:17:10.9041288Z",
++  "analysisEndTime": "2026-12-24T12:17:16.2888174Z",
++  "privacyModeHelpUrl": "https://go.microsoft.com/fwlink/?linkid=2270980",
++  "stats": {
++    "summary": {
++      "projects": 1,
++      "issues": 4,
++      "incidents": 34,
++      "effort": 34
++    },
++    "charts": {
++      "severity": {
++        "Mandatory": 2,
++        "Optional": 0,
++        "Potential": 32,
++        "Information": 0
++      },
++      "category": {
++        "NuGet": 2,
++        "Project": 1,
++        "Api": 31
++      }
++    }
++  },
++  "projects": [
++    {
++      "path": "GeziraClubDine.csproj",
++      "startingProject": true,
++      "issues": 4,
++      "storyPoints": 34,
++      "properties": {
++        "appName": "GeziraClubDine",
++        "projectKind": "AspNetCore",
++        "frameworks": [
++          "net8.0"
++        ],
++        "languages": [
++          "C#"
++        ],
++        "tools": [
++          "MSBuild"
++        ],
++        "isSdkStyle": true,
++        "isTestProject": false,
++        "numberOfFiles": 45,
++        "numberOfCodeFiles": 30,
++        "linesTotal": 35310,
++        "linesOfCode": 4583,
++        "totalApiScanned": 4479,
++        "minLinesOfCodeToChange": 31,
++        "maxLinesOfCodeToChange": 31
++      },
++      "ruleInstances": [
++        {
++          "incidentId": "c4653de2-aecc-439f-86ec-3712fa111cb8",
++          "ruleId": "NuGet.0002",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "Microsoft.EntityFrameworkCore.Design, 8.0.10\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.16",
++              "protected": "Microsoft.EntityFrameworkCore.Design, 8.0.10\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.16"
++            },
++            "kind": "File",
++            "path": "GeziraClubDine.csproj",
++            "snippet": "Microsoft.EntityFrameworkCore.Design, 8.0.10\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.16",
++            "protectedSnippet": "Microsoft.EntityFrameworkCore.Design, 8.0.10\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.16",
++            "label": "Microsoft.EntityFrameworkCore.Design 8.0.10",
++            "properties": {
++              "PackageId": "Microsoft.EntityFrameworkCore.Design",
++              "PackageVersion": "8.0.10",
++              "PackageNewVersion": "10.0.16",
++              "PackageReplacements": null
++            }
++          }
++        },
++        {
++          "incidentId": "070914cf-4ce9-4924-a10f-b24cc8d3f2c1",
++          "ruleId": "NuGet.0002",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "Microsoft.EntityFrameworkCore.Sqlite, 8.0.10\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Sqlite, and replace with new package Microsoft.EntityFrameworkCore.Sqlite 10.0.16",
++              "protected": "Microsoft.EntityFrameworkCore.Sqlite, 8.0.10\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Sqlite, and replace with new package Microsoft.EntityFrameworkCore.Sqlite 10.0.16"
++            },
++            "kind": "File",
++            "path": "GeziraClubDine.csproj",
++            "snippet": "Microsoft.EntityFrameworkCore.Sqlite, 8.0.10\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Sqlite, and replace with new package Microsoft.EntityFrameworkCore.Sqlite 10.0.16",
++            "protectedSnippet": "Microsoft.EntityFrameworkCore.Sqlite, 8.0.10\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Sqlite, and replace with new package Microsoft.EntityFrameworkCore.Sqlite 10.0.16",
++            "label": "Microsoft.EntityFrameworkCore.Sqlite 8.0.10",
++            "properties": {
++              "PackageId": "Microsoft.EntityFrameworkCore.Sqlite",
++              "PackageVersion": "8.0.10",
++              "PackageNewVersion": "10.0.16",
++              "PackageReplacements": null
++            }
++          }
++        },
++        {
++          "incidentId": "60a65e5a-64b2-492c-991b-4d84d5bb8c3e",
++          "ruleId": "Project.0002",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "Current target framework: net8.0\nRecommended target framework: net10.0",
++              "protected": "Current target framework: net8.0\nRecommended target framework: net10.0"
++            },
++            "kind": "File",
++            "path": "GeziraClubDine.csproj",
++            "snippet": "Current target framework: net8.0\nRecommended target framework: net10.0",
++            "protectedSnippet": "Current target framework: net8.0\nRecommended target framework: net10.0",
++            "properties": {
++              "CurrentTargetFramework": "net8.0",
++              "RecommendedTargetFramework": "net10.0"
++            }
++          }
++        },
++        {
++          "incidentId": "f10e9bcc-21ab-453e-a6cc-a404b3d020f6",
++          "ruleId": "Api.0003",
++          "description": "Nullable JsonDocument properties deserialize to JsonValueKind.Null ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "using var doc = JsonDocument.Parse(body);",
++              "protected": "T:System.Text.Json.JsonDocument"
++            },
++            "kind": "File",
++            "path": "Services\\OdooIntegrationService.cs",
++            "snippet": "using var doc = JsonDocument.Parse(body);",
++            "protectedSnippet": "T:System.Text.Json.JsonDocument",
++            "label": "T:System.Text.Json.JsonDocument",
++            "properties": {
++              "CharCount": "4853"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/serialization/9.0/jsondocument-props.md",
++                "isCustom": false
++              }
++            ],
++            "line": 109,
++            "column": 12
++          }
++        },
++        {
++          "incidentId": "d446fdb3-5249-46e0-9c6e-863329c1ce43",
++          "ruleId": "Api.0003",
++          "description": "Breaking change - Streaming HTTP responses enabled by default in browser HTTP clients ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "var body = await response.Content.ReadAsStringAsync();",
++              "protected": "T:System.Net.Http.HttpContent"
++            },
++            "kind": "File",
++            "path": "Services\\OdooIntegrationService.cs",
++            "snippet": "var body = await response.Content.ReadAsStringAsync();",
++            "protectedSnippet": "T:System.Net.Http.HttpContent",
++            "label": "T:System.Net.Http.HttpContent",
++            "properties": {
++              "CharCount": "4853"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/default-http-streaming.md",
++                "isCustom": false
++              }
++            ],
++            "line": 107,
++            "column": 12
++          }
++        },
++        {
++          "incidentId": "757f2496-f66f-4446-a12d-26c42c856c18",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "if (string.IsNullOrWhiteSpace(baseUrl) ||\n            !Uri.TryCreate(baseUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps))\n        {\n            return (false, string.Empty, \u0022Accounting integration address is not configured yet.\u0022);\n        }",
++              "protected": "T:System.Uri"
++            },
++            "kind": "File",
++            "path": "Services\\OdooIntegrationService.cs",
++            "snippet": "if (string.IsNullOrWhiteSpace(baseUrl) ||\n            !Uri.TryCreate(baseUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps))\n        {\n            return (false, string.Empty, \u0022Accounting integration address is not configured yet.\u0022);\n        }",
++            "protectedSnippet": "T:System.Uri",
++            "label": "T:System.Uri",
++            "properties": {
++              "CharCount": "4853"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 93,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "7d709544-c2e9-4078-a693-5c76c56e812f",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "if (string.IsNullOrWhiteSpace(baseUrl) ||\n            !Uri.TryCreate(baseUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps))\n        {\n            return (false, string.Empty, \u0022Accounting integration address is not configured yet.\u0022);\n        }",
++              "protected": "T:System.Uri"
++            },
++            "kind": "File",
++            "path": "Services\\OdooIntegrationService.cs",
++            "snippet": "if (string.IsNullOrWhiteSpace(baseUrl) ||\n            !Uri.TryCreate(baseUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps))\n        {\n            return (false, string.Empty, \u0022Accounting integration address is not configured yet.\u0022);\n        }",
++            "protectedSnippet": "T:System.Uri",
++            "label": "T:System.Uri",
++            "properties": {
++              "CharCount": "4853"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 93,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "ace1e180-c733-41a3-8afe-faa21b5b932c",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "if (string.IsNullOrWhiteSpace(baseUrl) ||\n            !Uri.TryCreate(baseUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps))\n        {\n            return (false, string.Empty, \u0022Accounting integration address is not configured yet.\u0022);\n        }",
++              "protected": "T:System.Uri"
++            },
++            "kind": "File",
++            "path": "Services\\OdooIntegrationService.cs",
++            "snippet": "if (string.IsNullOrWhiteSpace(baseUrl) ||\n            !Uri.TryCreate(baseUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps))\n        {\n            return (false, string.Empty, \u0022Accounting integration address is not configured yet.\u0022);\n        }",
++            "protectedSnippet": "T:System.Uri",
++            "label": "T:System.Uri",
++            "properties": {
++              "CharCount": "4853"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 93,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "b0f366b8-7328-430c-b029-ab6da1bef1d0",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "if (string.IsNullOrWhiteSpace(baseUrl) ||\n            !Uri.TryCreate(baseUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps))\n        {\n            return (false, string.Empty, \u0022Accounting integration address is not configured yet.\u0022);\n        }",
++              "protected": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)"
++            },
++            "kind": "File",
++            "path": "Services\\OdooIntegrationService.cs",
++            "snippet": "if (string.IsNullOrWhiteSpace(baseUrl) ||\n            !Uri.TryCreate(baseUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps))\n        {\n            return (false, string.Empty, \u0022Accounting integration address is not configured yet.\u0022);\n        }",
++            "protectedSnippet": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)",
++            "label": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)",
++            "properties": {
++              "CharCount": "4853"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 93,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "12408e41-0b60-496d-99ba-088a42b9a1e6",
++          "ruleId": "Api.0001",
++          "description": "Breaking change: DynamicallyAccessedMembers annotation removed from trim-unsafe configuration APIs ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "var enabled = _config.GetValue\u003Cbool\u003E(\u0022OdooIntegration:Enabled\u0022);",
++              "protected": "M:Microsoft.Extensions.Configuration.ConfigurationBinder.GetValue\u0060\u00601(Microsoft.Extensions.Configuration.IConfiguration,System.String)"
++            },
++            "kind": "File",
++            "path": "Services\\OdooIntegrationService.cs",
++            "snippet": "var enabled = _config.GetValue\u003Cbool\u003E(\u0022OdooIntegration:Enabled\u0022);",
++            "protectedSnippet": "M:Microsoft.Extensions.Configuration.ConfigurationBinder.GetValue\u0060\u00601(Microsoft.Extensions.Configuration.IConfiguration,System.String)",
++            "label": "M:Microsoft.Extensions.Configuration.ConfigurationBinder.GetValue\u0060\u00601(Microsoft.Extensions.Configuration.IConfiguration,System.String)",
++            "properties": {
++              "CharCount": "4853"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/extensions/10.0/dynamically-accessed-members-configuration.md",
++                "isCustom": false
++              }
++            ],
++            "line": 85,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "40278179-9fc1-466e-9202-50acfcde9455",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "if (!string.IsNullOrWhiteSpace(BannerImageUrl) \u0026\u0026\n            !BannerImageUrl.StartsWith(\u0022/uploads/\u0022, StringComparison.OrdinalIgnoreCase) \u0026\u0026\n            (!Uri.TryCreate(BannerImageUrl, UriKind.Absolute, out var imgUri) ||\n             (imgUri.Scheme != Uri.UriSchemeHttp \u0026\u0026 imgUri.Scheme != Uri.UriSchemeHttps)))\n        {\n            yield return new ValidationResult(\n                \u0022Please upload a banner image or provide a valid image web link.\u0022,\n                new[] { nameof(BannerImageUrl) });\n        }",
++              "protected": "T:System.Uri"
++            },
++            "kind": "File",
++            "path": "Models\\BannerAd.cs",
++            "snippet": "if (!string.IsNullOrWhiteSpace(BannerImageUrl) \u0026\u0026\n            !BannerImageUrl.StartsWith(\u0022/uploads/\u0022, StringComparison.OrdinalIgnoreCase) \u0026\u0026\n            (!Uri.TryCreate(BannerImageUrl, UriKind.Absolute, out var imgUri) ||\n             (imgUri.Scheme != Uri.UriSchemeHttp \u0026\u0026 imgUri.Scheme != Uri.UriSchemeHttps)))\n        {\n            yield return new ValidationResult(\n                \u0022Please upload a banner image or provide a valid image web link.\u0022,\n                new[] { nameof(BannerImageUrl) });\n        }",
++            "protectedSnippet": "T:System.Uri",
++            "label": "T:System.Uri",
++            "properties": {
++              "CharCount": "4176"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 109,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "793e699b-2e02-46ae-ab2d-67208cedbe32",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "if (!string.IsNullOrWhiteSpace(BannerImageUrl) \u0026\u0026\n            !BannerImageUrl.StartsWith(\u0022/uploads/\u0022, StringComparison.OrdinalIgnoreCase) \u0026\u0026\n            (!Uri.TryCreate(BannerImageUrl, UriKind.Absolute, out var imgUri) ||\n             (imgUri.Scheme != Uri.UriSchemeHttp \u0026\u0026 imgUri.Scheme != Uri.UriSchemeHttps)))\n        {\n            yield return new ValidationResult(\n                \u0022Please upload a banner image or provide a valid image web link.\u0022,\n                new[] { nameof(BannerImageUrl) });\n        }",
++              "protected": "T:System.Uri"
++            },
++            "kind": "File",
++            "path": "Models\\BannerAd.cs",
++            "snippet": "if (!string.IsNullOrWhiteSpace(BannerImageUrl) \u0026\u0026\n            !BannerImageUrl.StartsWith(\u0022/uploads/\u0022, StringComparison.OrdinalIgnoreCase) \u0026\u0026\n            (!Uri.TryCreate(BannerImageUrl, UriKind.Absolute, out var imgUri) ||\n             (imgUri.Scheme != Uri.UriSchemeHttp \u0026\u0026 imgUri.Scheme != Uri.UriSchemeHttps)))\n        {\n            yield return new ValidationResult(\n                \u0022Please upload a banner image or provide a valid image web link.\u0022,\n                new[] { nameof(BannerImageUrl) });\n        }",
++            "protectedSnippet": "T:System.Uri",
++            "label": "T:System.Uri",
++            "properties": {
++              "CharCount": "4176"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 109,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "51b9af3c-ad88-4ffc-aa22-45b1ba81d9d1",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "if (!string.IsNullOrWhiteSpace(BannerImageUrl) \u0026\u0026\n            !BannerImageUrl.StartsWith(\u0022/uploads/\u0022, StringComparison.OrdinalIgnoreCase) \u0026\u0026\n            (!Uri.TryCreate(BannerImageUrl, UriKind.Absolute, out var imgUri) ||\n             (imgUri.Scheme != Uri.UriSchemeHttp \u0026\u0026 imgUri.Scheme != Uri.UriSchemeHttps)))\n        {\n            yield return new ValidationResult(\n                \u0022Please upload a banner image or provide a valid image web link.\u0022,\n                new[] { nameof(BannerImageUrl) });\n        }",
++              "protected": "T:System.Uri"
++            },
++            "kind": "File",
++            "path": "Models\\BannerAd.cs",
++            "snippet": "if (!string.IsNullOrWhiteSpace(BannerImageUrl) \u0026\u0026\n            !BannerImageUrl.StartsWith(\u0022/uploads/\u0022, StringComparison.OrdinalIgnoreCase) \u0026\u0026\n            (!Uri.TryCreate(BannerImageUrl, UriKind.Absolute, out var imgUri) ||\n             (imgUri.Scheme != Uri.UriSchemeHttp \u0026\u0026 imgUri.Scheme != Uri.UriSchemeHttps)))\n        {\n            yield return new ValidationResult(\n                \u0022Please upload a banner image or provide a valid image web link.\u0022,\n                new[] { nameof(BannerImageUrl) });\n        }",
++            "protectedSnippet": "T:System.Uri",
++            "label": "T:System.Uri",
++            "properties": {
++              "CharCount": "4176"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 109,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "a3dc1e0b-4aa0-4ffb-987f-f6dfd3c98acc",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "if (!string.IsNullOrWhiteSpace(BannerImageUrl) \u0026\u0026\n            !BannerImageUrl.StartsWith(\u0022/uploads/\u0022, StringComparison.OrdinalIgnoreCase) \u0026\u0026\n            (!Uri.TryCreate(BannerImageUrl, UriKind.Absolute, out var imgUri) ||\n             (imgUri.Scheme != Uri.UriSchemeHttp \u0026\u0026 imgUri.Scheme != Uri.UriSchemeHttps)))\n        {\n            yield return new ValidationResult(\n                \u0022Please upload a banner image or provide a valid image web link.\u0022,\n                new[] { nameof(BannerImageUrl) });\n        }",
++              "protected": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)"
++            },
++            "kind": "File",
++            "path": "Models\\BannerAd.cs",
++            "snippet": "if (!string.IsNullOrWhiteSpace(BannerImageUrl) \u0026\u0026\n            !BannerImageUrl.StartsWith(\u0022/uploads/\u0022, StringComparison.OrdinalIgnoreCase) \u0026\u0026\n            (!Uri.TryCreate(BannerImageUrl, UriKind.Absolute, out var imgUri) ||\n             (imgUri.Scheme != Uri.UriSchemeHttp \u0026\u0026 imgUri.Scheme != Uri.UriSchemeHttps)))\n        {\n            yield return new ValidationResult(\n                \u0022Please upload a banner image or provide a valid image web link.\u0022,\n                new[] { nameof(BannerImageUrl) });\n        }",
++            "protectedSnippet": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)",
++            "label": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)",
++            "properties": {
++              "CharCount": "4176"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 109,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "4699752d-b2a6-46f1-bb5c-7395252a9ecf",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "if (!Uri.TryCreate(TargetUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps) ||\n            string.IsNullOrWhiteSpace(uri.Host) ||\n            !uri.Host.Contains(\u0027.\u0027))\n        {\n            yield return new ValidationResult(\n                \u0022Please enter a valid website link for the sponsor (for example, https://sponsor.com).\u0022,\n                new[] { nameof(TargetUrl) });\n        }",
++              "protected": "T:System.Uri"
++            },
++            "kind": "File",
++            "path": "Models\\BannerAd.cs",
++            "snippet": "if (!Uri.TryCreate(TargetUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps) ||\n            string.IsNullOrWhiteSpace(uri.Host) ||\n            !uri.Host.Contains(\u0027.\u0027))\n        {\n            yield return new ValidationResult(\n                \u0022Please enter a valid website link for the sponsor (for example, https://sponsor.com).\u0022,\n                new[] { nameof(TargetUrl) });\n        }",
++            "protectedSnippet": "T:System.Uri",
++            "label": "T:System.Uri",
++            "properties": {
++              "CharCount": "4176"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 99,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "dbd343a0-5cce-427d-b35a-32647a50f530",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "if (!Uri.TryCreate(TargetUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps) ||\n            string.IsNullOrWhiteSpace(uri.Host) ||\n            !uri.Host.Contains(\u0027.\u0027))\n        {\n            yield return new ValidationResult(\n                \u0022Please enter a valid website link for the sponsor (for example, https://sponsor.com).\u0022,\n                new[] { nameof(TargetUrl) });\n        }",
++              "protected": "T:System.Uri"
++            },
++            "kind": "File",
++            "path": "Models\\BannerAd.cs",
++            "snippet": "if (!Uri.TryCreate(TargetUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps) ||\n            string.IsNullOrWhiteSpace(uri.Host) ||\n            !uri.Host.Contains(\u0027.\u0027))\n        {\n            yield return new ValidationResult(\n                \u0022Please enter a valid website link for the sponsor (for example, https://sponsor.com).\u0022,\n                new[] { nameof(TargetUrl) });\n        }",
++            "protectedSnippet": "T:System.Uri",
++            "label": "T:System.Uri",
++            "properties": {
++              "CharCount": "4176"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 99,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "5cc91511-75e8-4551-8924-70ed9c4ed95d",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "if (!Uri.TryCreate(TargetUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps) ||\n            string.IsNullOrWhiteSpace(uri.Host) ||\n            !uri.Host.Contains(\u0027.\u0027))\n        {\n            yield return new ValidationResult(\n                \u0022Please enter a valid website link for the sponsor (for example, https://sponsor.com).\u0022,\n                new[] { nameof(TargetUrl) });\n        }",
++              "protected": "T:System.Uri"
++            },
++            "kind": "File",
++            "path": "Models\\BannerAd.cs",
++            "snippet": "if (!Uri.TryCreate(TargetUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps) ||\n            string.IsNullOrWhiteSpace(uri.Host) ||\n            !uri.Host.Contains(\u0027.\u0027))\n        {\n            yield return new ValidationResult(\n                \u0022Please enter a valid website link for the sponsor (for example, https://sponsor.com).\u0022,\n                new[] { nameof(TargetUrl) });\n        }",
++            "protectedSnippet": "T:System.Uri",
++            "label": "T:System.Uri",
++            "properties": {
++              "CharCount": "4176"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 99,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "1031c4fd-949d-4495-9ed0-756fe65914f3",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "if (!Uri.TryCreate(TargetUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps) ||\n            string.IsNullOrWhiteSpace(uri.Host) ||\n            !uri.Host.Contains(\u0027.\u0027))\n        {\n            yield return new ValidationResult(\n                \u0022Please enter a valid website link for the sponsor (for example, https://sponsor.com).\u0022,\n                new[] { nameof(TargetUrl) });\n        }",
++              "protected": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)"
++            },
++            "kind": "File",
++            "path": "Models\\BannerAd.cs",
++            "snippet": "if (!Uri.TryCreate(TargetUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps) ||\n            string.IsNullOrWhiteSpace(uri.Host) ||\n            !uri.Host.Contains(\u0027.\u0027))\n        {\n            yield return new ValidationResult(\n                \u0022Please enter a valid website link for the sponsor (for example, https://sponsor.com).\u0022,\n                new[] { nameof(TargetUrl) });\n        }",
++            "protectedSnippet": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)",
++            "label": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)",
++            "properties": {
++              "CharCount": "4176"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 99,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "7f065d8c-b6e8-440d-adbd-78aabaa943b3",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "resolvedUrl = parsed.AbsoluteUri;",
++              "protected": "P:System.Uri.AbsoluteUri"
++            },
++            "kind": "File",
++            "path": "Controllers\\HomeController.cs",
++            "snippet": "resolvedUrl = parsed.AbsoluteUri;",
++            "protectedSnippet": "P:System.Uri.AbsoluteUri",
++            "label": "P:System.Uri.AbsoluteUri",
++            "properties": {
++              "CharCount": "6127"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 143,
++            "column": 12
++          }
++        },
++        {
++          "incidentId": "c35c7fc6-ecf5-4ccd-8a13-d4601368614a",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "if (Uri.TryCreate(targetUrl, UriKind.Absolute, out var parsed) \u0026\u0026\n                 (parsed.Scheme == Uri.UriSchemeHttp || parsed.Scheme == Uri.UriSchemeHttps) \u0026\u0026\n                 string.Equals(parsed.Authority, Request.Host.Value, StringComparison.OrdinalIgnoreCase))\n        {\n            resolvedUrl = parsed.AbsoluteUri;\n        }\n        else\n        {\n            return BadRequest(\u0022QR target URL must belong to this portal.\u0022);\n        }",
++              "protected": "T:System.Uri"
++            },
++            "kind": "File",
++            "path": "Controllers\\HomeController.cs",
++            "snippet": "if (Uri.TryCreate(targetUrl, UriKind.Absolute, out var parsed) \u0026\u0026\n                 (parsed.Scheme == Uri.UriSchemeHttp || parsed.Scheme == Uri.UriSchemeHttps) \u0026\u0026\n                 string.Equals(parsed.Authority, Request.Host.Value, StringComparison.OrdinalIgnoreCase))\n        {\n            resolvedUrl = parsed.AbsoluteUri;\n        }\n        else\n        {\n            return BadRequest(\u0022QR target URL must belong to this portal.\u0022);\n        }",
++            "protectedSnippet": "T:System.Uri",
++            "label": "T:System.Uri",
++            "properties": {
++              "CharCount": "6127"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 139,
++            "column": 13
++          }
++        },
++        {
++          "incidentId": "6b1cef72-3c91-4c16-b335-64864cc60751",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "if (Uri.TryCreate(targetUrl, UriKind.Absolute, out var parsed) \u0026\u0026\n                 (parsed.Scheme == Uri.UriSchemeHttp || parsed.Scheme == Uri.UriSchemeHttps) \u0026\u0026\n                 string.Equals(parsed.Authority, Request.Host.Value, StringComparison.OrdinalIgnoreCase))\n        {\n            resolvedUrl = parsed.AbsoluteUri;\n        }\n        else\n        {\n            return BadRequest(\u0022QR target URL must belong to this portal.\u0022);\n        }",
++              "protected": "T:System.Uri"
++            },
++            "kind": "File",
++            "path": "Controllers\\HomeController.cs",
++            "snippet": "if (Uri.TryCreate(targetUrl, UriKind.Absolute, out var parsed) \u0026\u0026\n                 (parsed.Scheme == Uri.UriSchemeHttp || parsed.Scheme == Uri.UriSchemeHttps) \u0026\u0026\n                 string.Equals(parsed.Authority, Request.Host.Value, StringComparison.OrdinalIgnoreCase))\n        {\n            resolvedUrl = parsed.AbsoluteUri;\n        }\n        else\n        {\n            return BadRequest(\u0022QR target URL must belong to this portal.\u0022);\n        }",
++            "protectedSnippet": "T:System.Uri",
++            "label": "T:System.Uri",
++            "properties": {
++              "CharCount": "6127"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 139,
++            "column": 13
++          }
++        },
++        {
++          "incidentId": "0fed9978-3fa1-49a1-b2aa-3a41f02c0dc5",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "if (Uri.TryCreate(targetUrl, UriKind.Absolute, out var parsed) \u0026\u0026\n                 (parsed.Scheme == Uri.UriSchemeHttp || parsed.Scheme == Uri.UriSchemeHttps) \u0026\u0026\n                 string.Equals(parsed.Authority, Request.Host.Value, StringComparison.OrdinalIgnoreCase))\n        {\n            resolvedUrl = parsed.AbsoluteUri;\n        }\n        else\n        {\n            return BadRequest(\u0022QR target URL must belong to this portal.\u0022);\n        }",
++              "protected": "T:System.Uri"
++            },
++            "kind": "File",
++            "path": "Controllers\\HomeController.cs",
++            "snippet": "if (Uri.TryCreate(targetUrl, UriKind.Absolute, out var parsed) \u0026\u0026\n                 (parsed.Scheme == Uri.UriSchemeHttp || parsed.Scheme == Uri.UriSchemeHttps) \u0026\u0026\n                 string.Equals(parsed.Authority, Request.Host.Value, StringComparison.OrdinalIgnoreCase))\n        {\n            resolvedUrl = parsed.AbsoluteUri;\n        }\n        else\n        {\n            return BadRequest(\u0022QR target URL must belong to this portal.\u0022);\n        }",
++            "protectedSnippet": "T:System.Uri",
++            "label": "T:System.Uri",
++            "properties": {
++              "CharCount": "6127"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 139,
++            "column": 13
++          }
++        },
++        {
++          "incidentId": "77dae257-bf86-45dd-823b-6a843f6895cc",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "if (Uri.TryCreate(targetUrl, UriKind.Absolute, out var parsed) \u0026\u0026\n                 (parsed.Scheme == Uri.UriSchemeHttp || parsed.Scheme == Uri.UriSchemeHttps) \u0026\u0026\n                 string.Equals(parsed.Authority, Request.Host.Value, StringComparison.OrdinalIgnoreCase))\n        {\n            resolvedUrl = parsed.AbsoluteUri;\n        }\n        else\n        {\n            return BadRequest(\u0022QR target URL must belong to this portal.\u0022);\n        }",
++              "protected": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)"
++            },
++            "kind": "File",
++            "path": "Controllers\\HomeController.cs",
++            "snippet": "if (Uri.TryCreate(targetUrl, UriKind.Absolute, out var parsed) \u0026\u0026\n                 (parsed.Scheme == Uri.UriSchemeHttp || parsed.Scheme == Uri.UriSchemeHttps) \u0026\u0026\n                 string.Equals(parsed.Authority, Request.Host.Value, StringComparison.OrdinalIgnoreCase))\n        {\n            resolvedUrl = parsed.AbsoluteUri;\n        }\n        else\n        {\n            return BadRequest(\u0022QR target URL must belong to this portal.\u0022);\n        }",
++            "protectedSnippet": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)",
++            "label": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)",
++            "properties": {
++              "CharCount": "6127"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 139,
++            "column": 13
++          }
++        },
++        {
++          "incidentId": "9067aa66-0462-46a0-bdc5-d23e2989757b",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "return Redirect(uri.AbsoluteUri);",
++              "protected": "P:System.Uri.AbsoluteUri"
++            },
++            "kind": "File",
++            "path": "Controllers\\HomeController.cs",
++            "snippet": "return Redirect(uri.AbsoluteUri);",
++            "protectedSnippet": "P:System.Uri.AbsoluteUri",
++            "label": "P:System.Uri.AbsoluteUri",
++            "properties": {
++              "CharCount": "6127"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 122,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "f614e5af-83e5-45bc-b258-e80714b7bdfc",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "if (!Uri.TryCreate(ad.TargetUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps))\n        {\n            return RedirectToAction(nameof(Index));\n        }",
++              "protected": "T:System.Uri"
++            },
++            "kind": "File",
++            "path": "Controllers\\HomeController.cs",
++            "snippet": "if (!Uri.TryCreate(ad.TargetUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps))\n        {\n            return RedirectToAction(nameof(Index));\n        }",
++            "protectedSnippet": "T:System.Uri",
++            "label": "T:System.Uri",
++            "properties": {
++              "CharCount": "6127"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 112,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "1b1bb8c2-c952-4e39-a54f-8d1b6fab584c",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "if (!Uri.TryCreate(ad.TargetUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps))\n        {\n            return RedirectToAction(nameof(Index));\n        }",
++              "protected": "T:System.Uri"
++            },
++            "kind": "File",
++            "path": "Controllers\\HomeController.cs",
++            "snippet": "if (!Uri.TryCreate(ad.TargetUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps))\n        {\n            return RedirectToAction(nameof(Index));\n        }",
++            "protectedSnippet": "T:System.Uri",
++            "label": "T:System.Uri",
++            "properties": {
++              "CharCount": "6127"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 112,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "4df86f02-3e6c-4e4a-a4f9-884abb89c0af",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "if (!Uri.TryCreate(ad.TargetUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps))\n        {\n            return RedirectToAction(nameof(Index));\n        }",
++              "protected": "T:System.Uri"
++            },
++            "kind": "File",
++            "path": "Controllers\\HomeController.cs",
++            "snippet": "if (!Uri.TryCreate(ad.TargetUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps))\n        {\n            return RedirectToAction(nameof(Index));\n        }",
++            "protectedSnippet": "T:System.Uri",
++            "label": "T:System.Uri",
++            "properties": {
++              "CharCount": "6127"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 112,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "5f7d996e-3675-4f60-ac01-a3d79b4edded",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "if (!Uri.TryCreate(ad.TargetUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps))\n        {\n            return RedirectToAction(nameof(Index));\n        }",
++              "protected": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)"
++            },
++            "kind": "File",
++            "path": "Controllers\\HomeController.cs",
++            "snippet": "if (!Uri.TryCreate(ad.TargetUrl, UriKind.Absolute, out var uri) ||\n            (uri.Scheme != Uri.UriSchemeHttp \u0026\u0026 uri.Scheme != Uri.UriSchemeHttps))\n        {\n            return RedirectToAction(nameof(Index));\n        }",
++            "protectedSnippet": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)",
++            "label": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)",
++            "properties": {
++              "CharCount": "6127"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 112,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "b8d98c60-d4d9-4062-ad98-4bbff6824e2e",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "return Uri.TryCreate(url, UriKind.Absolute, out var uri) \u0026\u0026\n               (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);",
++              "protected": "T:System.Uri"
++            },
++            "kind": "File",
++            "path": "Controllers\\AdminController.cs",
++            "snippet": "return Uri.TryCreate(url, UriKind.Absolute, out var uri) \u0026\u0026\n               (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);",
++            "protectedSnippet": "T:System.Uri",
++            "label": "T:System.Uri",
++            "properties": {
++              "CharCount": "32157"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 823,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "dda66f74-7c21-4495-a47d-dad5dfe365fd",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "return Uri.TryCreate(url, UriKind.Absolute, out var uri) \u0026\u0026\n               (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);",
++              "protected": "T:System.Uri"
++            },
++            "kind": "File",
++            "path": "Controllers\\AdminController.cs",
++            "snippet": "return Uri.TryCreate(url, UriKind.Absolute, out var uri) \u0026\u0026\n               (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);",
++            "protectedSnippet": "T:System.Uri",
++            "label": "T:System.Uri",
++            "properties": {
++              "CharCount": "32157"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 823,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "c2dc0945-ddd8-4a3a-b4a2-b06c5ef04024",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "return Uri.TryCreate(url, UriKind.Absolute, out var uri) \u0026\u0026\n               (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);",
++              "protected": "T:System.Uri"
++            },
++            "kind": "File",
++            "path": "Controllers\\AdminController.cs",
++            "snippet": "return Uri.TryCreate(url, UriKind.Absolute, out var uri) \u0026\u0026\n               (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);",
++            "protectedSnippet": "T:System.Uri",
++            "label": "T:System.Uri",
++            "properties": {
++              "CharCount": "32157"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 823,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "8a67d04c-887e-4180-b674-0b8ccf8c652b",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: URI length limits removed ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "return Uri.TryCreate(url, UriKind.Absolute, out var uri) \u0026\u0026\n               (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);",
++              "protected": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)"
++            },
++            "kind": "File",
++            "path": "Controllers\\AdminController.cs",
++            "snippet": "return Uri.TryCreate(url, UriKind.Absolute, out var uri) \u0026\u0026\n               (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);",
++            "protectedSnippet": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)",
++            "label": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)",
++            "properties": {
++              "CharCount": "32157"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 823,
++            "column": 8
++          }
++        },
++        {
++          "incidentId": "ec6ec48f-6d3b-4d19-afda-df2f2100c150",
++          "ruleId": "Api.0003",
++          "description": "Breaking change: Exception diagnostics are suppressed when IExceptionHandler.TryHandleAsync returns true ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "app.UseExceptionHandler(\u0022/Home/Error\u0022);",
++              "protected": "M:Microsoft.AspNetCore.Builder.ExceptionHandlerExtensions.UseExceptionHandler(Microsoft.AspNetCore.Builder.IApplicationBuilder,System.String)"
++            },
++            "kind": "File",
++            "path": "Program.cs",
++            "snippet": "app.UseExceptionHandler(\u0022/Home/Error\u0022);",
++            "protectedSnippet": "M:Microsoft.AspNetCore.Builder.ExceptionHandlerExtensions.UseExceptionHandler(Microsoft.AspNetCore.Builder.IApplicationBuilder,System.String)",
++            "label": "M:Microsoft.AspNetCore.Builder.ExceptionHandlerExtensions.UseExceptionHandler(Microsoft.AspNetCore.Builder.IApplicationBuilder,System.String)",
++            "properties": {
++              "CharCount": "3758"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/AspNetCore.Docs/blob/main/aspnetcore/breaking-changes/10/exception-handler-diagnostics-suppressed.md",
++                "isCustom": false
++              }
++            ],
++            "line": 95,
++            "column": 4
++          }
++        },
++        {
++          "incidentId": "ca1bf381-0400-4a90-aa93-25ec06cb46f8",
++          "ruleId": "Api.0003",
++          "description": "URI query redaction in IHttpClientFactory logs ",
++          "projectPath": "GeziraClubDine.csproj",
++          "state": "Active",
++          "location": {
++            "snippetModel": {
++              "unrestricted": "builder.Services.AddHttpClient();",
++              "protected": "M:Microsoft.Extensions.DependencyInjection.HttpClientFactoryServiceCollectionExtensions.AddHttpClient(Microsoft.Extensions.DependencyInjection.IServiceCollection)"
++            },
++            "kind": "File",
++            "path": "Program.cs",
++            "snippet": "builder.Services.AddHttpClient();",
++            "protectedSnippet": "M:Microsoft.Extensions.DependencyInjection.HttpClientFactoryServiceCollectionExtensions.AddHttpClient(Microsoft.Extensions.DependencyInjection.IServiceCollection)",
++            "label": "M:Microsoft.Extensions.DependencyInjection.HttpClientFactoryServiceCollectionExtensions.AddHttpClient(Microsoft.Extensions.DependencyInjection.IServiceCollection)",
++            "properties": {
++              "CharCount": "3758"
++            },
++            "links": [
++              {
++                "title": "API documentation",
++                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/9.0/query-redaction-logs.md",
++                "isCustom": false
++              }
++            ],
++            "line": 43,
++            "column": 0
++          }
++        }
++      ],
++      "features": []
++    }
++  ],
++  "rules": {
++    "NuGet.0002": {
++      "id": "NuGet.0002",
++      "isFeature": false,
++      "description": "NuGet package upgrade is recommended for selected target framework.\n\nStandard .NET packages are recommended to have versions matching version of .NET that project targets.\n\nSome other packages also are known to work better for selected target frameworks.",
++      "label": "NuGet package upgrade is recommended",
++      "severity": "Potential",
++      "effort": 1,
++      "links": [
++        {
++          "url": "https://go.microsoft.com/fwlink/?linkid=2262530",
++          "isCustom": false
++        }
++      ]
++    },
++    "Project.0002": {
++      "id": "Project.0002",
++      "isFeature": false,
++      "description": "Project\u0027s target framework(s) needs to be changed to the new target framework that you selected for this upgrade.\n\nDuring upgrade target framework will be adjusted to corresponding platform when applicable. In some cases project would result in multiple target frameworks after the upgrade if it was using features that now have their own platforms in modern .NET frameworks (windows, iOS, Android etc).",
++      "label": "Project\u0027s target framework(s) needs to be changed",
++      "severity": "Mandatory",
++      "effort": 1,
++      "links": [
++        {
++          "title": "Overview of porting from .NET Framework to .NET",
++          "url": "https://go.microsoft.com/fwlink/?linkid=2265227",
++          "isCustom": false
++        },
++        {
++          "title": ".NET project SDKs",
++          "url": "https://go.microsoft.com/fwlink/?linkid=2265226",
++          "isCustom": false
++        }
++      ]
++    },
++    "Api.0003": {
++      "id": "Api.0003",
++      "isFeature": false,
++      "description": "API has a behavioral change in selected .NET version: code and binaries may behave differently at runtime without needing recompilation, but the new behavior might be undesirable and require updates.",
++      "label": "Behavioral change in selected .NET version",
++      "severity": "Potential",
++      "effort": 1
++    },
++    "Api.0001": {
++      "id": "Api.0001",
++      "isFeature": false,
++      "description": "API is binary incompatible for selected .NET version: affects existing binaries, often requiring recompilation, because the API has changed in a way that prevents older binaries from loading or executing.",
++      "label": "Binary incompatible for selected .NET version",
++      "severity": "Mandatory",
++      "effort": 1,
++      "links": [
++        {
++          "title": "Breaking changes in .NET",
++          "url": "https://go.microsoft.com/fwlink/?linkid=2262679",
++          "isCustom": false
++        }
++      ]
++    }
++  }
++}

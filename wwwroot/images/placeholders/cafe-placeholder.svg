@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Cafe placeholder image">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7F1EB" />
+      <stop offset="100%" stop-color="#E7F3EE" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  <circle cx="400" cy="260" r="108" fill="#296A3F" opacity="0.10" />
+  <circle cx="400" cy="260" r="82" fill="#FFFFFF" stroke="#296A3F" stroke-width="5" />
+  <!-- Coffee cup -->
+  <g stroke="#296A3F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M362 246 h58 v32 a24 24 0 0 1 -24 24 h-10 a24 24 0 0 1 -24 -24 z" fill="#296A3F" fill-opacity="0.12" />
+    <path d="M420 254 h12 a12 12 0 0 1 0 24 h-12" />
+    <line x1="354" y1="312" x2="432" y2="312" />
+    <path d="M378 232 c-4 -8 4 -12 0 -20" stroke-width="5" />
+    <path d="M398 232 c-4 -8 4 -12 0 -20" stroke-width="5" />
+  </g>
+  <text x="400" y="405" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="#296A3F">Cafe Photo</text>
+  <text x="400" y="440" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="500" fill="#64748B">Gezira Sporting Club Cafes</text>
+</svg>

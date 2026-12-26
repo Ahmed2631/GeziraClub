@@ -1,0 +1,123 @@
+@using System.Globalization
+@model RestaurantMenuViewModel
+@{
+    ViewData["Title"] = Model.Restaurant.Name;
+    string FormatEgp(decimal amount) => amount % 1 == 0 ? amount.ToString("N0") : amount.ToString("N2");
+    var venuePlaceholder = GeziraClubDine.Data.DemoImageCatalog.GetVenuePlaceholder(Model.Restaurant.Category);
+    var venueImage = string.IsNullOrWhiteSpace(Model.Restaurant.LogoUrl) ? venuePlaceholder : Model.Restaurant.LogoUrl;
+    var itemPlaceholder = GeziraClubDine.Data.DemoImageCatalog.MenuItemPlaceholderUrl;
+}
+
+@await Html.PartialAsync("_AdBannerSlot", (Model.HeaderAds, "menuHeaderAds", true, true))
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card gsc-card p-4 mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <img src="@venueImage" alt="@Model.Restaurant.Name"
+                         class="rounded-3 border object-fit-cover flex-shrink-0"
+                         style="width: 104px; height: 78px;"
+                         onerror="this.onerror=null;this.src='@venuePlaceholder';" />
+                    <div>
+                        <span class="badge gsc-badge-blue mb-1">@Model.Restaurant.Category &bull; @Model.Restaurant.ClubZone</span>
+                        <h2 class="fw-bold mb-1">@Model.Restaurant.Name</h2>
+                        <p class="text-muted mb-0">@Model.Restaurant.Description</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <img src="@Model.VenueQrBase64" alt="Venue QR" width="90" height="90" class="rounded border p-1 bg-white d-block mx-auto" />
+                    <a href="/qr/download?targetUrl=@Uri.EscapeDataString($"/Menu/{Model.Restaurant.Id}")&label=@Uri.EscapeDataString(Model.Restaurant.Name)" class="btn btn-link btn-sm p-0 mt-1">Download QR</a>
+                </div>
+            </div>
+        </div>
+
+        @if (!Model.CategorizedMenu.Any())
+        {
+            <div class="card gsc-card p-5 text-center">
+                <h5 class="fw-bold mb-1">Menu currently unavailable</h5>
+                <p class="text-muted small mb-0">No items are currently available at @Model.Restaurant.Name. Please check back soon.</p>
+            </div>
+        }
+        else
+        {
+            @foreach (var group in Model.CategorizedMenu)
+            {
+                <h5 class="fw-bold text-primary mt-4 mb-3">@group.Key</h5>
+                <div class="row g-3">
+                    @foreach (var item in group)
+                    {
+                        var itemImage = string.IsNullOrWhiteSpace(item.ImageUrl) ? itemPlaceholder : item.ImageUrl;
+                        <div class="col-md-6">
+                            <div class="card gsc-card h-100 overflow-hidden">
+                                <div class="gsc-menu-item-photo">
+                                    <img src="@itemImage" alt="@item.Name" loading="lazy"
+                                         class="w-100 h-100 object-fit-cover"
+                                         onerror="this.onerror=null;this.src='@itemPlaceholder';" />
+                                </div>
+                                <div class="p-3 d-flex flex-column flex-grow-1">
+                                    <div class="d-flex justify-content-between gap-2">
+                                        <h6 class="fw-bold mb-1">
+                                            @item.Name
+                                            @if (item.IsPopular)
+                                            {
+                                                <span class="badge gsc-badge-gold ms-1">Popular</span>
+                                            }
+                                        </h6>
+                                        <span class="fw-bold text-success text-nowrap">@FormatEgp(item.PriceEGP) EGP</span>
+                                    </div>
+                                    <p class="small text-muted mb-3 flex-grow-1">@item.Description</p>
+                                    <button type="button" class="btn btn-outline-primary btn-sm mt-auto"
+                                            data-item-id="@item.Id"
+                                            data-item-name="@item.Name"
+                                            data-item-price="@item.PriceEGP.ToString(CultureInfo.InvariantCulture)"
+                                            onclick="gscCart.addFromButton(this)">
+                                        + Add to Order
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        }
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card gsc-card p-4 sticky-top" style="top: 84px;" id="cart-panel" data-service-fee="@Model.ServiceFeeEGP.ToString(CultureInfo.InvariantCulture)">
+            <h5 class="fw-bold mb-3">Your Club Order</h5>
+            <div id="cart-items" class="mb-3 small text-muted">No items added yet.</div>
+            <div class="border-top pt-2 mb-1 d-flex justify-content-between small text-muted">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">0 EGP</span>
+            </div>
+            <div class="mb-1 d-flex justify-content-between small text-muted">
+                <span>Service Fee</span>
+                <span id="cart-service-fee">0 EGP</span>
+            </div>
+            <div class="border-top pt-2 mb-3 d-flex justify-content-between fw-bold">
+                <span>Total</span>
+                <span id="cart-total">0 EGP</span>
+            </div>
+
+            <form id="checkout-form" onsubmit="gscCart.submit(event, @Model.Restaurant.Id)">
+                @Html.AntiForgeryToken()
+                <div class="mb-2"><input id="memberId" class="form-control form-control-sm" maxlength="40" placeholder="GSC Member ID (e.g. GSC-40219)" required /></div>
+                <div class="mb-2"><input id="memberName" class="form-control form-control-sm" maxlength="100" placeholder="Member Full Name" required /></div>
+                <div class="mb-2"><input id="phone" class="form-control form-control-sm" maxlength="30" placeholder="Mobile Number" required /></div>
+                <div class="mb-2"><input id="deliveryLocation" class="form-control form-control-sm" maxlength="120" placeholder="Zone / Table (e.g. Poolside Lounger 12)" required /></div>
+                <div class="mb-3">
+                    <select id="paymentMethod" class="form-select form-select-sm">
+                        <option>Member Card</option>
+                        <option>Cash on Delivery</option>
+                        <option>Credit / Debit Card</option>
+                    </select>
+                </div>
+                <button id="checkout-submit-btn" type="submit" class="btn btn-success w-100">Place Club Order</button>
+            </form>
+            <div id="order-feedback" class="mt-3"></div>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("_AdBannerSlot", (Model.BottomAds, "menuBottomAds", false, true))

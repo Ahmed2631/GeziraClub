@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Gezira Sporting Club Dining</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="gsc-body">
+    <nav class="navbar navbar-expand-lg gsc-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+                <img src="~/images/gsc-logo.png" alt="Gezira Sporting Club Logo" height="42" />
+                <div>
+                    <div class="fw-bold gsc-brand-title">Gezira Sporting Club</div>
+                    <div class="small text-muted" style="font-size:0.72rem;">Official Club Dining &amp; Cafes</div>
+                </div>
+            </a>
+            <div class="d-flex align-items-center gap-2">
+                <a class="btn btn-outline-primary btn-sm rounded-pill px-3" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-cup-hot me-1"></i>Dining Portal
+                </a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    @if (User.IsInRole("ClubAdmin"))
+                    {
+                        <a class="btn btn-primary btn-sm rounded-pill px-3" asp-controller="Admin" asp-action="Index">
+                            <i class="bi bi-grid-1x2-fill me-1"></i>Management Portal
+                        </a>
+                    }
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-outline-secondary btn-sm rounded-pill px-3">Sign Out</button>
+                    </form>
+                }
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success gsc-alert-premium alert-dismissible fade show">@TempData["Success"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger gsc-alert-premium alert-dismissible fade show">@TempData["Error"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="gsc-footer py-4 mt-5">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="text-muted small">&copy; @DateTime.UtcNow.Year Gezira Sporting Club &mdash; Official Dining &amp; Hospitality Services</span>
+            <div class="d-flex align-items-center gap-3">
+                <button type="button" class="btn btn-link btn-sm text-decoration-none p-0 fw-semibold" data-bs-toggle="modal" data-bs-target="#gscSponsorshipModal">
+                    <i class="bi bi-megaphone me-1"></i>Advertise With Gezira Club
+                </button>
+                <span class="badge gsc-badge-gold">Zamalek, Cairo &bull; Members Exclusive</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Club Commercial Sponsorship Packages Modal -->
+    <div class="modal fade" id="gscSponsorshipModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg overflow-hidden">
+                <div class="modal-header gsc-sponsor-modal-head text-white border-0 p-4">
+                    <div>
+                        <span class="badge bg-warning text-dark fw-bold mb-2">GEZIRA SPORTING CLUB COMMERCIAL</span>
+                        <h4 class="modal-title fw-bold mb-1">Advertise to Cairo's Premier Club Community</h4>
+                        <div class="small text-white-50">High-visibility digital banner placements across member dining &amp; ordering portals</div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white align-self-start" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="border rounded-4 p-3 h-100 bg-light">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge gsc-badge-blue">TOP PLACEMENT</span>
+                                    <span class="fw-bold text-primary">25,000 EGP / mo</span>
+                                </div>
+                                <h6 class="fw-bold mb-1">Header Spotlight Banner</h6>
+                                <p class="small text-muted mb-2">Prime above-the-fold visibility on the Dining Portal homepage and every club restaurant menu.</p>
+                                <ul class="small text-muted ps-3 mb-0">
+                                    <li>Guaranteed top-of-page brand showcase</li>
+                                    <li>Direct click-through to your offer page</li>
+                                    <li>Monthly views &amp; click performance report</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border rounded-4 p-3 h-100 bg-light">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge gsc-badge-green">PARTNER SHOWCASE</span>
+                                    <span class="fw-bold text-success">15,000 EGP / mo</span>
+                                </div>
+                                <h6 class="fw-bold mb-1">Bottom Partner Banner</h6>
+                                <p class="small text-muted mb-2">High-engagement footer placement seen by members completing venue browsing and dining orders.</p>
+                                <ul class="small text-muted ps-3 mb-0">
+                                    <li>Exclusive member-offer presentation</li>
+                                    <li>Custom brand accent &amp; creative artwork</li>
+                                    <li>Verified member engagement tracking</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rounded-4 p-3 d-flex flex-wrap justify-content-between align-items-center gap-3" style="background: #EEF4FC; border: 1px solid #D6E4F7;">
+                        <div>
+                            <div class="fw-bold text-primary">Ready to Reserve a Sponsorship Slot?</div>
+                            <div class="small text-muted">Contact the Gezira Sporting Club Commercial &amp; Sponsorship Office</div>
+                        </div>
+                        <a href="mailto:sponsorship@geziraclub.com?subject=Gezira%20Club%20Banner%20Sponsorship%20Inquiry" class="btn btn-primary rounded-pill px-4">
+                            <i class="bi bi-envelope-fill me-2"></i>sponsorship@geziraclub.com
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

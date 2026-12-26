@@ -1,0 +1,29 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Club Management Sign In";
+}
+<div class="row justify-content-center py-5">
+    <div class="col-md-5">
+        <div class="card gsc-card p-4 p-md-5">
+            <div class="text-center mb-4">
+                <img src="~/images/gsc-logo.png" height="68" alt="Gezira Sporting Club Logo" />
+                <h4 class="fw-bold mt-3 mb-1">Club Management Sign In</h4>
+                <div class="small text-muted">Gezira Sporting Club Hospitality &amp; Sponsorship Portal</div>
+            </div>
+            <form method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+                <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label small fw-semibold">Work Email</label>
+                    <input asp-for="Email" class="form-control" placeholder="manager@geziraclub.com" autocomplete="username" />
+                </div>
+                <div class="mb-4">
+                    <label asp-for="Password" class="form-label small fw-semibold">Password</label>
+                    <input asp-for="Password" class="form-control" placeholder="Enter your password" autocomplete="current-password" />
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Sign In to Management Portal</button>
+            </form>
+        </div>
+    </div>
+</div>

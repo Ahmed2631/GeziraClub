@@ -1,0 +1,520 @@
+{
+  "reportConfigHash": "7bd1dfef",
+  "createdAtUtc": "2026-12-24T12:17:16.6644278Z",
+  "entries": [
+    {
+      "packageName": "Humanizer.Core",
+      "packageVersion": "2.14.1",
+      "insightsName": "Humanizer.Core",
+      "insightsCurrentVersion": "2.14.1",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.Bcl.AsyncInterfaces",
+      "packageVersion": "6.0.0",
+      "insightsName": "Microsoft.Bcl.AsyncInterfaces",
+      "insightsCurrentVersion": "6.0.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.CodeAnalysis.Analyzers",
+      "packageVersion": "3.3.3",
+      "insightsName": "Microsoft.CodeAnalysis.Analyzers",
+      "insightsCurrentVersion": "3.3.3",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.CodeAnalysis.Common",
+      "packageVersion": "4.5.0",
+      "insightsName": "Microsoft.CodeAnalysis.Common",
+      "insightsCurrentVersion": "4.5.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.CodeAnalysis.CSharp",
+      "packageVersion": "4.5.0",
+      "insightsName": "Microsoft.CodeAnalysis.CSharp",
+      "insightsCurrentVersion": "4.5.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.CodeAnalysis.CSharp.Workspaces",
+      "packageVersion": "4.5.0",
+      "insightsName": "Microsoft.CodeAnalysis.CSharp.Workspaces",
+      "insightsCurrentVersion": "4.5.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.CodeAnalysis.Workspaces.Common",
+      "packageVersion": "4.5.0",
+      "insightsName": "Microsoft.CodeAnalysis.Workspaces.Common",
+      "insightsCurrentVersion": "4.5.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.Data.Sqlite.Core",
+      "packageVersion": "8.0.10",
+      "insightsName": "Microsoft.Data.Sqlite.Core",
+      "insightsCurrentVersion": "8.0.10",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.EntityFrameworkCore",
+      "packageVersion": "8.0.10",
+      "insightsName": "Microsoft.EntityFrameworkCore",
+      "insightsCurrentVersion": "8.0.10",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.EntityFrameworkCore.Abstractions",
+      "packageVersion": "8.0.10",
+      "insightsName": "Microsoft.EntityFrameworkCore.Abstractions",
+      "insightsCurrentVersion": "8.0.10",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.EntityFrameworkCore.Analyzers",
+      "packageVersion": "8.0.10",
+      "insightsName": "Microsoft.EntityFrameworkCore.Analyzers",
+      "insightsCurrentVersion": "8.0.10",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.EntityFrameworkCore.Design",
+      "packageVersion": "8.0.10",
+      "insightsName": "Microsoft.EntityFrameworkCore.Design",
+      "insightsCurrentVersion": "8.0.10",
+      "insightsNewVersion": "10.0.16",
+      "insightsDescription": "NuGet package upgrade is recommended",
+      "insightsIsCompatible": true,
+      "insightsProjects": [
+        "GeziraClubDine.csproj"
+      ]
+    },
+    {
+      "packageName": "Microsoft.EntityFrameworkCore.Relational",
+      "packageVersion": "8.0.10",
+      "insightsName": "Microsoft.EntityFrameworkCore.Relational",
+      "insightsCurrentVersion": "8.0.10",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.EntityFrameworkCore.Sqlite",
+      "packageVersion": "8.0.10",
+      "insightsName": "Microsoft.EntityFrameworkCore.Sqlite",
+      "insightsCurrentVersion": "8.0.10",
+      "insightsNewVersion": "10.0.16",
+      "insightsDescription": "NuGet package upgrade is recommended",
+      "insightsIsCompatible": true,
+      "insightsProjects": [
+        "GeziraClubDine.csproj"
+      ]
+    },
+    {
+      "packageName": "Microsoft.EntityFrameworkCore.Sqlite.Core",
+      "packageVersion": "8.0.10",
+      "insightsName": "Microsoft.EntityFrameworkCore.Sqlite.Core",
+      "insightsCurrentVersion": "8.0.10",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.Extensions.ApiDescription.Server",
+      "packageVersion": "6.0.5",
+      "insightsName": "Microsoft.Extensions.ApiDescription.Server",
+      "insightsCurrentVersion": "6.0.5",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.Extensions.Caching.Abstractions",
+      "packageVersion": "8.0.0",
+      "insightsName": "Microsoft.Extensions.Caching.Abstractions",
+      "insightsCurrentVersion": "8.0.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.Extensions.Caching.Memory",
+      "packageVersion": "8.0.1",
+      "insightsName": "Microsoft.Extensions.Caching.Memory",
+      "insightsCurrentVersion": "8.0.1",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.Extensions.Configuration.Abstractions",
+      "packageVersion": "8.0.0",
+      "insightsName": "Microsoft.Extensions.Configuration.Abstractions",
+      "insightsCurrentVersion": "8.0.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.Extensions.DependencyInjection",
+      "packageVersion": "8.0.1",
+      "insightsName": "Microsoft.Extensions.DependencyInjection",
+      "insightsCurrentVersion": "8.0.1",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "packageVersion": "8.0.2",
+      "insightsName": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "insightsCurrentVersion": "8.0.2",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.Extensions.DependencyModel",
+      "packageVersion": "8.0.2",
+      "insightsName": "Microsoft.Extensions.DependencyModel",
+      "insightsCurrentVersion": "8.0.2",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.Extensions.Logging",
+      "packageVersion": "8.0.1",
+      "insightsName": "Microsoft.Extensions.Logging",
+      "insightsCurrentVersion": "8.0.1",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.Extensions.Logging.Abstractions",
+      "packageVersion": "8.0.2",
+      "insightsName": "Microsoft.Extensions.Logging.Abstractions",
+      "insightsCurrentVersion": "8.0.2",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.Extensions.Options",
+      "packageVersion": "8.0.2",
+      "insightsName": "Microsoft.Extensions.Options",
+      "insightsCurrentVersion": "8.0.2",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.Extensions.Primitives",
+      "packageVersion": "8.0.0",
+      "insightsName": "Microsoft.Extensions.Primitives",
+      "insightsCurrentVersion": "8.0.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.OpenApi",
+      "packageVersion": "1.6.14",
+      "insightsName": "Microsoft.OpenApi",
+      "insightsCurrentVersion": "1.6.14",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Mono.TextTemplating",
+      "packageVersion": "2.2.1",
+      "insightsName": "Mono.TextTemplating",
+      "insightsCurrentVersion": "2.2.1",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "QRCoder",
+      "packageVersion": "1.6.0",
+      "insightsName": "QRCoder",
+      "insightsCurrentVersion": "1.6.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "SQLitePCLRaw.bundle_e_sqlite3",
+      "packageVersion": "2.1.6",
+      "insightsName": "SQLitePCLRaw.bundle_e_sqlite3",
+      "insightsCurrentVersion": "2.1.6",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "SQLitePCLRaw.core",
+      "packageVersion": "2.1.6",
+      "insightsName": "SQLitePCLRaw.core",
+      "insightsCurrentVersion": "2.1.6",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "SQLitePCLRaw.lib.e_sqlite3",
+      "packageVersion": "3.53.4.1-pre1",
+      "insightsName": "SQLitePCLRaw.lib.e_sqlite3",
+      "insightsCurrentVersion": "3.53.4.1-pre1",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "SQLitePCLRaw.provider.e_sqlite3",
+      "packageVersion": "2.1.6",
+      "insightsName": "SQLitePCLRaw.provider.e_sqlite3",
+      "insightsCurrentVersion": "2.1.6",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Swashbuckle.AspNetCore",
+      "packageVersion": "6.8.1",
+      "insightsName": "Swashbuckle.AspNetCore",
+      "insightsCurrentVersion": "6.8.1",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Swashbuckle.AspNetCore.Swagger",
+      "packageVersion": "6.8.1",
+      "insightsName": "Swashbuckle.AspNetCore.Swagger",
+      "insightsCurrentVersion": "6.8.1",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Swashbuckle.AspNetCore.SwaggerGen",
+      "packageVersion": "6.8.1",
+      "insightsName": "Swashbuckle.AspNetCore.SwaggerGen",
+      "insightsCurrentVersion": "6.8.1",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Swashbuckle.AspNetCore.SwaggerUI",
+      "packageVersion": "6.8.1",
+      "insightsName": "Swashbuckle.AspNetCore.SwaggerUI",
+      "insightsCurrentVersion": "6.8.1",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "System.CodeDom",
+      "packageVersion": "4.4.0",
+      "insightsName": "System.CodeDom",
+      "insightsCurrentVersion": "4.4.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "System.Collections.Immutable",
+      "packageVersion": "6.0.0",
+      "insightsName": "System.Collections.Immutable",
+      "insightsCurrentVersion": "6.0.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "System.Composition",
+      "packageVersion": "6.0.0",
+      "insightsName": "System.Composition",
+      "insightsCurrentVersion": "6.0.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "System.Composition.AttributedModel",
+      "packageVersion": "6.0.0",
+      "insightsName": "System.Composition.AttributedModel",
+      "insightsCurrentVersion": "6.0.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "System.Composition.Convention",
+      "packageVersion": "6.0.0",
+      "insightsName": "System.Composition.Convention",
+      "insightsCurrentVersion": "6.0.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "System.Composition.Hosting",
+      "packageVersion": "6.0.0",
+      "insightsName": "System.Composition.Hosting",
+      "insightsCurrentVersion": "6.0.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "System.Composition.Runtime",
+      "packageVersion": "6.0.0",
+      "insightsName": "System.Composition.Runtime",
+      "insightsCurrentVersion": "6.0.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "System.Composition.TypedParts",
+      "packageVersion": "6.0.0",
+      "insightsName": "System.Composition.TypedParts",
+      "insightsCurrentVersion": "6.0.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "System.IO.Pipelines",
+      "packageVersion": "6.0.3",
+      "insightsName": "System.IO.Pipelines",
+      "insightsCurrentVersion": "6.0.3",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "System.Memory",
+      "packageVersion": "4.5.3",
+      "insightsName": "System.Memory",
+      "insightsCurrentVersion": "4.5.3",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "System.Reflection.Metadata",
+      "packageVersion": "6.0.1",
+      "insightsName": "System.Reflection.Metadata",
+      "insightsCurrentVersion": "6.0.1",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "System.Runtime.CompilerServices.Unsafe",
+      "packageVersion": "6.0.0",
+      "insightsName": "System.Runtime.CompilerServices.Unsafe",
+      "insightsCurrentVersion": "6.0.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "System.Text.Encoding.CodePages",
+      "packageVersion": "6.0.0",
+      "insightsName": "System.Text.Encoding.CodePages",
+      "insightsCurrentVersion": "6.0.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "System.Threading.Channels",
+      "packageVersion": "6.0.0",
+      "insightsName": "System.Threading.Channels",
+      "insightsCurrentVersion": "6.0.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    }
+  ]
+}

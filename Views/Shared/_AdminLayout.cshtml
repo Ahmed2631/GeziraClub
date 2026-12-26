@@ -1,0 +1,177 @@
+@{
+    var activeNav = (ViewData["ActiveAdminNav"] as string) ?? "Overview";
+    var pageTitle = (ViewData["Title"] as string) ?? "Club Management Portal";
+    var pageSubtitle = ViewData["PageSubtitle"] as string;
+    var venuesCount = ViewBag.SidebarVenuesCount as int? ?? 0;
+    var liveAdsCount = ViewBag.SidebarLiveAdsCount as int? ?? 0;
+    var pendingOrdersCount = ViewBag.SidebarPendingOrdersCount as int? ?? 0;
+    var managerEmail = User.Identity?.Name ?? "Club Manager";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@pageTitle - Gezira Sporting Club Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="gsc-admin-body">
+    <div class="gsc-admin-shell">
+        <!-- Mobile Backdrop -->
+        <div class="gsc-sidebar-backdrop" id="gscSidebarBackdrop" onclick="gscAdminShell.closeSidebar()"></div>
+
+        <!-- Left Navigation Sidebar -->
+        <aside class="gsc-admin-sidebar" id="gscAdminSidebar" aria-label="Club Management Navigation">
+            <div class="gsc-sidebar-brand">
+                <a asp-controller="Admin" asp-action="Index" class="d-flex align-items-center gap-3 text-decoration-none text-white">
+                    <div class="gsc-sidebar-logo-wrap">
+                        <img src="~/images/gsc-logo.png" alt="Gezira Sporting Club" />
+                    </div>
+                    <div>
+                        <div class="fw-bold gsc-sidebar-title">Gezira Club</div>
+                        <div class="gsc-sidebar-subtitle">Management Portal</div>
+                    </div>
+                </a>
+                <button type="button" class="btn btn-sm text-white-50 d-lg-none ms-auto" onclick="gscAdminShell.closeSidebar()" aria-label="Close navigation">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <div class="gsc-sidebar-nav-wrap">
+                <div class="gsc-sidebar-section-label">Executive Suite</div>
+                <nav class="nav flex-column gsc-sidebar-nav">
+                    <a asp-controller="Admin" asp-action="Index"
+                       class="gsc-sidebar-link @(activeNav == "Overview" ? "active" : "")">
+                        <i class="bi bi-grid-1x2-fill"></i>
+                        <span>Executive Overview</span>
+                    </a>
+                    <a asp-controller="Admin" asp-action="Orders"
+                       class="gsc-sidebar-link @(activeNav == "Orders" ? "active" : "")">
+                        <i class="bi bi-receipt-cutoff"></i>
+                        <span>Member Orders</span>
+                        @if (pendingOrdersCount > 0)
+                        {
+                            <span class="gsc-nav-pill gsc-nav-pill-gold ms-auto">@pendingOrdersCount</span>
+                        }
+                    </a>
+                </nav>
+
+                <div class="gsc-sidebar-section-label mt-4">Hospitality &amp; Revenue</div>
+                <nav class="nav flex-column gsc-sidebar-nav">
+                    <a asp-controller="Admin" asp-action="Restaurants"
+                       class="gsc-sidebar-link @(activeNav == "Restaurants" ? "active" : "")">
+                        <i class="bi bi-shop-window"></i>
+                        <span>Restaurants &amp; Cafes</span>
+                        <span class="gsc-nav-pill ms-auto">@venuesCount</span>
+                    </a>
+                    <a asp-controller="Admin" asp-action="Ads"
+                       class="gsc-sidebar-link @(activeNav == "Ads" ? "active" : "")">
+                        <i class="bi bi-megaphone-fill"></i>
+                        <span>Header &amp; Bottom Ads</span>
+                        <span class="gsc-nav-pill gsc-nav-pill-green ms-auto">@liveAdsCount</span>
+                    </a>
+                </nav>
+
+                <div class="gsc-sidebar-section-label mt-4">Member Experience</div>
+                <nav class="nav flex-column gsc-sidebar-nav">
+                    <a asp-controller="Home" asp-action="Index" target="_blank" rel="noopener"
+                       class="gsc-sidebar-link">
+                        <i class="bi bi-box-arrow-up-right"></i>
+                        <span>View Member Portal</span>
+                    </a>
+                    <a href="/qr/download" class="gsc-sidebar-link">
+                        <i class="bi bi-qr-code"></i>
+                        <span>Download Club QR</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="gsc-sidebar-footer">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <div class="gsc-avatar-circle">
+                        <i class="bi bi-person-badge-fill"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="small fw-semibold text-white text-truncate">Club Management</div>
+                        <div class="gsc-sidebar-user-email text-truncate">@managerEmail</div>
+                    </div>
+                </div>
+                <form asp-controller="Account" asp-action="Logout" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn gsc-sidebar-signout w-100 btn-sm">
+                        <i class="bi bi-box-arrow-left me-2"></i>Sign Out
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="gsc-admin-main">
+            <header class="gsc-admin-topbar">
+                <div class="d-flex align-items-center gap-3 min-w-0">
+                    <button type="button" class="btn btn-light border d-lg-none" onclick="gscAdminShell.openSidebar()" aria-label="Open menu">
+                        <i class="bi bi-list fs-5"></i>
+                    </button>
+                    <div class="min-w-0">
+                        <h1 class="h5 fw-bold mb-0 text-truncate gsc-topbar-title">@pageTitle</h1>
+                        @if (!string.IsNullOrWhiteSpace(pageSubtitle))
+                        {
+                            <div class="small text-muted text-truncate">@pageSubtitle</div>
+                        }
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                    <span class="d-none d-md-inline-flex align-items-center gap-1 small text-muted bg-light border rounded-pill px-3 py-1">
+                        <i class="bi bi-calendar3 text-primary"></i>
+                        @DateTime.Now.ToString("ddd, dd MMM yyyy")
+                    </span>
+                    <a asp-controller="Home" asp-action="Index" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                        <i class="bi bi-eye me-1"></i><span class="d-none d-sm-inline">Member Portal</span>
+                    </a>
+                </div>
+            </header>
+
+            <main class="gsc-admin-content">
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success gsc-alert-premium alert-dismissible fade show d-flex align-items-center gap-2 mb-4" role="alert">
+                        <i class="bi bi-check-circle-fill fs-5"></i>
+                        <div>@TempData["Success"]</div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger gsc-alert-premium alert-dismissible fade show d-flex align-items-center gap-2 mb-4" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+                        <div>@TempData["Error"]</div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const gscAdminShell = {
+            openSidebar() {
+                document.getElementById('gscAdminSidebar')?.classList.add('open');
+                document.getElementById('gscSidebarBackdrop')?.classList.add('show');
+            },
+            closeSidebar() {
+                document.getElementById('gscAdminSidebar')?.classList.remove('open');
+                document.getElementById('gscSidebarBackdrop')?.classList.remove('show');
+            }
+        };
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

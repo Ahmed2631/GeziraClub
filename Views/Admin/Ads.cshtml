@@ -1,0 +1,399 @@
+@using System.Globalization
+@model AdminAdsViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Header & Bottom Banner Ads";
+    ViewData["PageSubtitle"] = "Monetize prime club digital placements with paid brand sponsorships";
+    var today = DateTime.UtcNow.Date;
+}
+
+<!-- Commercial Advertising KPI Strip -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="gsc-kpi-card gsc-kpi-royal h-100">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="gsc-kpi-label">Monthly Sponsorship Income</span>
+                <span class="gsc-kpi-icon"><i class="bi bi-currency-exchange"></i></span>
+            </div>
+            <div class="gsc-kpi-value">@Model.MonthlyAdRevenueEGP.ToString("N0") <span class="gsc-kpi-currency">EGP</span></div>
+            <div class="gsc-kpi-foot">Header: @Model.HeaderAdRevenueEGP.ToString("N0") · Bottom: @Model.BottomAdRevenueEGP.ToString("N0")</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="gsc-kpi-card h-100">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="gsc-kpi-label">Live Placements</span>
+                <span class="gsc-kpi-icon gsc-icon-green"><i class="bi bi-broadcast"></i></span>
+            </div>
+            <div class="gsc-kpi-value text-success">@Model.LiveAdsCount</div>
+            <div class="gsc-kpi-foot">@Model.HeaderLiveCount Header · @Model.BottomLiveCount Bottom banners</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="gsc-kpi-card h-100">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="gsc-kpi-label">Member Ad Views</span>
+                <span class="gsc-kpi-icon gsc-icon-blue"><i class="bi bi-eye-fill"></i></span>
+            </div>
+            <div class="gsc-kpi-value text-primary">@Model.TotalImpressions.ToString("N0")</div>
+            <div class="gsc-kpi-foot">Across member portal &amp; venue menus</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="gsc-kpi-card h-100">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="gsc-kpi-label">Sponsor Engagement</span>
+                <span class="gsc-kpi-icon gsc-icon-gold"><i class="bi bi-cursor-fill"></i></span>
+            </div>
+            <div class="gsc-kpi-value" style="color:#8A6D00;">@Model.TotalClicks.ToString("N0") <span class="fs-6 fw-semibold">(@Model.AverageCtr%)</span></div>
+            <div class="gsc-kpi-foot">Verified sponsor link clicks &amp; click rate</div>
+        </div>
+    </div>
+</div>
+
+<!-- Publish New Sponsorship Banner -->
+<div class="gsc-admin-card mb-4">
+    <div class="gsc-card-head">
+        <div>
+            <h5 class="fw-bold mb-0"><i class="bi bi-megaphone-fill text-success me-2"></i>Publish New Sponsorship Banner</h5>
+            <div class="small text-muted">Launch a Header Spotlight or Bottom Partner banner campaign for club members</div>
+        </div>
+        <button class="btn btn-outline-secondary btn-sm rounded-pill px-3" type="button" data-bs-toggle="collapse" data-bs-target="#addAdCollapse" aria-expanded="true">
+            Toggle Form
+        </button>
+    </div>
+    <div class="collapse show" id="addAdCollapse">
+        <div class="p-4">
+            <form asp-action="SaveAd" method="post" enctype="multipart/form-data" class="row g-3" id="newAdForm">
+                @Html.AntiForgeryToken()
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Campaign Headline *</label>
+                    <input id="newAdTitle" name="Title" class="form-control" maxlength="120" placeholder="e.g. CIB Platinum 15% Dining Cashback" required oninput="gscAdAdmin.updatePreview()" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold">Sponsor / Brand Name *</label>
+                    <input id="newAdSponsor" name="SponsorName" class="form-control" maxlength="100" placeholder="e.g. CIB Egypt" required oninput="gscAdAdmin.updatePreview()" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold">Banner Placement *</label>
+                    <select id="newAdPlacement" name="Placement" class="form-select" onchange="gscAdAdmin.updatePreview()">
+                        <option value="1">Header Banner (Top Spotlight)</option>
+                        <option value="2">Bottom Banner (Footer Showcase)</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-semibold">Monthly Fee (EGP) *</label>
+                    <input name="MonthlyFeeEGP" type="number" min="0" max="1000000" step="0.01" value="20000" class="form-control" required />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Sponsor Website Link *</label>
+                    <input name="TargetUrl" type="text" class="form-control" maxlength="400" placeholder="https://www.sponsor-website.com" required />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Promotional Offer Text</label>
+                    <input id="newAdTagline" name="Tagline" class="form-control" maxlength="220" placeholder="Exclusive offer message shown to Gezira Club members..." oninput="gscAdAdmin.updatePreview()" />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-semibold">Start Date</label>
+                    <input name="StartDate" type="date" value="@today.ToString("yyyy-MM-dd")" class="form-control" required />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-semibold">End Date</label>
+                    <input name="EndDate" type="date" value="@today.AddMonths(1).ToString("yyyy-MM-dd")" class="form-control" required />
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label small fw-semibold">Banner Artwork Image (Recommended: Wide 1200&times;320)</label>
+                    <input id="newAdFile" name="bannerFile" type="file" accept="image/*" class="form-control" onchange="gscAdAdmin.previewImage(this)" />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-semibold">Brand Accent</label>
+                    <input id="newAdColor" name="ThemeColor" type="color" value="#1C5499" class="form-control form-control-color w-100" oninput="gscAdAdmin.updatePreview()" />
+                </div>
+                <div class="col-md-5 d-flex align-items-end justify-content-end">
+                    <button type="submit" class="btn btn-success px-4 w-100 w-md-auto">
+                        <i class="bi bi-rocket-takeoff-fill me-1"></i>Publish Ad Campaign
+                    </button>
+                </div>
+
+                <!-- Live Visual Preview -->
+                <div class="col-12">
+                    <div class="border rounded-4 p-3 bg-light">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="small fw-semibold text-muted"><i class="bi bi-eye me-1"></i>Live Member Portal Preview</span>
+                            <span id="previewPlacementLabel" class="badge gsc-badge-blue">Header Banner</span>
+                        </div>
+                        <div id="adLivePreviewCard" class="gsc-ad-commercial" style="--ad-accent: #1C5499;">
+                            <div class="gsc-ad-commercial-media d-none" id="previewMediaWrap">
+                                <img id="previewImg" src="" alt="Banner Preview" />
+                            </div>
+                            <div class="gsc-ad-commercial-body">
+                                <div class="min-w-0">
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <span class="gsc-ad-sponsored-pill">SPONSORED</span>
+                                        <span class="small fw-semibold text-uppercase text-muted" id="previewSponsor">Sponsor Name</span>
+                                    </div>
+                                    <div class="h5 fw-bold text-dark mb-1" id="previewTitle">Your Campaign Headline Appears Here</div>
+                                    <div class="small text-muted" id="previewTagline">Your exclusive member offer tagline will appear here.</div>
+                                </div>
+                                <span class="btn btn-primary btn-sm rounded-pill px-4 py-2 flex-shrink-0">Explore Offer &rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Campaigns Table -->
+<div class="gsc-admin-card">
+    <div class="gsc-card-head flex-wrap gap-3">
+        <div>
+            <h5 class="fw-bold mb-0">Active &amp; Scheduled Advertising Campaigns</h5>
+            <div class="small text-muted">Monitor sponsorship fees, visibility schedule, and member engagement</div>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-action="Ads" class="btn btn-sm @(string.IsNullOrEmpty(Model.FilterPlacement) ? "btn-primary" : "btn-outline-secondary") rounded-pill px-3">All</a>
+            <a asp-action="Ads" asp-route-placement="Header" class="btn btn-sm @(Model.FilterPlacement == "Header" ? "btn-primary" : "btn-outline-secondary") rounded-pill px-3">Header Banners</a>
+            <a asp-action="Ads" asp-route-placement="Bottom" class="btn btn-sm @(Model.FilterPlacement == "Bottom" ? "btn-primary" : "btn-outline-secondary") rounded-pill px-3">Bottom Banners</a>
+        </div>
+    </div>
+
+    @if (!Model.Ads.Any())
+    {
+        <div class="p-5 text-center text-muted">
+            <i class="bi bi-megaphone fs-1 d-block mb-2 opacity-50"></i>
+            <div class="fw-semibold">No advertising campaigns found</div>
+            <div class="small">Publish a Header or Bottom sponsorship banner above to start generating ad revenue.</div>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table gsc-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Artwork</th>
+                        <th>Campaign &amp; Schedule</th>
+                        <th>Sponsor</th>
+                        <th>Placement</th>
+                        <th>Monthly Fee</th>
+                        <th>Performance</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ad in Model.Ads)
+                    {
+                        var statusBadge = ad.CampaignStatus switch
+                        {
+                            "Live" => "gsc-badge-green",
+                            "Scheduled" => "gsc-badge-blue",
+                            "Expired" => "bg-warning text-dark",
+                            _ => "bg-secondary text-white"
+                        };
+                        <tr>
+                            <td>
+                                @if (!string.IsNullOrEmpty(ad.BannerImageUrl))
+                                {
+                                    <img src="@ad.BannerImageUrl" alt="@ad.Title" class="rounded-3 border object-fit-cover" style="width: 84px; height: 44px;" />
+                                }
+                                else
+                                {
+                                    <div class="gsc-ad-swatch" style="background: @ad.ThemeColor;">
+                                        <span>Branded</span>
+                                    </div>
+                                }
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">@ad.Title</div>
+                                <div class="small text-muted">@ad.StartDate.ToString("dd MMM yyyy") &rarr; @ad.EndDate.ToString("dd MMM yyyy")</div>
+                            </td>
+                            <td class="fw-medium">@ad.SponsorName</td>
+                            <td>
+                                <span class="badge @(ad.Placement == AdPlacement.Header ? "gsc-badge-blue" : "gsc-badge-green")">
+                                    @(ad.Placement == AdPlacement.Header ? "Header Spotlight" : "Bottom Showcase")
+                                </span>
+                            </td>
+                            <td class="fw-bold text-dark">@ad.MonthlyFeeEGP.ToString("N0") EGP</td>
+                            <td>
+                                <div class="small fw-semibold">@ad.Impressions.ToString("N0") views &bull; @ad.Clicks clicks</div>
+                                <div class="small text-muted">Click rate: @ad.ClickThroughRate%</div>
+                            </td>
+                            <td>
+                                <form asp-action="ToggleAd" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@ad.Id" />
+                                    <button type="submit" class="btn btn-sm border-0 p-0 bg-transparent" title="Click to Pause or Resume campaign">
+                                        <span class="badge @statusBadge px-2 py-1">@ad.CampaignStatus</span>
+                                    </button>
+                                </form>
+                            </td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-1">
+                                    <button type="button"
+                                            class="btn btn-outline-secondary btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#editAdModal"
+                                            data-id="@ad.Id"
+                                            data-title="@ad.Title"
+                                            data-sponsor="@ad.SponsorName"
+                                            data-tagline="@ad.Tagline"
+                                            data-placement="@((int)ad.Placement)"
+                                            data-url="@ad.TargetUrl"
+                                            data-color="@ad.ThemeColor"
+                                            data-fee="@ad.MonthlyFeeEGP.ToString(CultureInfo.InvariantCulture)"
+                                            data-start="@ad.StartDate.ToString("yyyy-MM-dd")"
+                                            data-end="@ad.EndDate.ToString("yyyy-MM-dd")"
+                                            data-active="@ad.IsActive.ToString().ToLowerInvariant()"
+                                            onclick="gscAdAdmin.openEdit(this)">
+                                        <i class="bi bi-pencil-square me-1"></i>Edit
+                                    </button>
+                                    <form asp-action="DeleteAd" method="post" class="d-inline"
+                                          onsubmit="return confirm('Remove this advertising campaign?');">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@ad.Id" />
+                                        <button type="submit" class="btn btn-outline-danger btn-sm" title="Remove Campaign">
+                                            <i class="bi bi-trash3"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<!-- Edit Banner Ad Modal -->
+<div class="modal fade" id="editAdModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <form asp-action="SaveAd" method="post" enctype="multipart/form-data" class="modal-content border-0 shadow-lg">
+            @Html.AntiForgeryToken()
+            <input type="hidden" id="editAdId" name="Id" value="0" />
+            <div class="modal-header bg-light">
+                <h5 class="modal-title fw-bold"><i class="bi bi-megaphone-fill text-success me-2"></i>Edit Sponsorship Campaign</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body row g-3 p-4">
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Campaign Headline *</label>
+                    <input id="editAdTitle" name="Title" class="form-control" maxlength="120" required />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold">Sponsor Name *</label>
+                    <input id="editAdSponsor" name="SponsorName" class="form-control" maxlength="100" required />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold">Placement</label>
+                    <select id="editAdPlacement" name="Placement" class="form-select">
+                        <option value="1">Header Banner</option>
+                        <option value="2">Bottom Banner</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Sponsor Website Link *</label>
+                    <input id="editAdUrl" name="TargetUrl" type="text" class="form-control" maxlength="400" required />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-semibold">Fee (EGP)</label>
+                    <input id="editAdFee" name="MonthlyFeeEGP" type="number" min="0" max="1000000" step="0.01" class="form-control" />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-semibold">Start Date</label>
+                    <input id="editAdStart" name="StartDate" type="date" class="form-control" />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-semibold">End Date</label>
+                    <input id="editAdEnd" name="EndDate" type="date" class="form-control" />
+                </div>
+                <div class="col-md-10">
+                    <label class="form-label small fw-semibold">Promotional Offer Text</label>
+                    <input id="editAdTagline" name="Tagline" class="form-control" maxlength="220" />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-semibold">Brand Color</label>
+                    <input id="editAdColor" name="ThemeColor" type="color" class="form-control form-control-color w-100" />
+                </div>
+                <div class="col-md-7">
+                    <label class="form-label small fw-semibold">Replace Banner Artwork</label>
+                    <input name="bannerFile" type="file" accept="image/*" class="form-control" />
+                </div>
+                <div class="col-md-5 d-flex align-items-end pb-1">
+                    <div class="form-check form-switch">
+                        <input id="editAdActive" name="IsActive" type="checkbox" value="true" class="form-check-input" />
+                        <input name="IsActive" type="hidden" value="false" />
+                        <label class="form-check-label small fw-semibold" for="editAdActive">Campaign Active</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer bg-light">
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-success btn-sm px-4">Save Campaign</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const gscAdAdmin = {
+            normalizeHexColor(val, fallback) {
+                if (!val) return fallback;
+                const trimmed = val.trim();
+                if (/^#[0-9a-fA-F]{6}$/.test(trimmed)) return trimmed;
+                if (/^#[0-9a-fA-F]{3}$/.test(trimmed)) {
+                    return '#' + trimmed[1] + trimmed[1] + trimmed[2] + trimmed[2] + trimmed[3] + trimmed[3];
+                }
+                return fallback;
+            },
+            updatePreview() {
+                const title = document.getElementById('newAdTitle')?.value.trim() || 'Your Campaign Headline Appears Here';
+                const sponsor = document.getElementById('newAdSponsor')?.value.trim() || 'Sponsor Name';
+                const tagline = document.getElementById('newAdTagline')?.value.trim() || 'Your exclusive member offer tagline will appear here.';
+                const placement = document.getElementById('newAdPlacement')?.value || '1';
+                const color = document.getElementById('newAdColor')?.value || '#1C5499';
+
+                document.getElementById('previewTitle').textContent = title;
+                document.getElementById('previewSponsor').textContent = sponsor;
+                document.getElementById('previewTagline').textContent = tagline;
+                document.getElementById('adLivePreviewCard').style.setProperty('--ad-accent', color);
+
+                const badge = document.getElementById('previewPlacementLabel');
+                badge.textContent = placement === '1' ? 'Header Spotlight' : 'Bottom Showcase';
+                badge.className = placement === '1' ? 'badge gsc-badge-blue' : 'badge gsc-badge-green';
+            },
+            previewImage(input) {
+                const wrap = document.getElementById('previewMediaWrap');
+                const img = document.getElementById('previewImg');
+                if (input.files && input.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = e => {
+                        img.src = e.target.result;
+                        wrap.classList.remove('d-none');
+                    };
+                    reader.readAsDataURL(input.files[0]);
+                } else {
+                    img.src = '';
+                    wrap.classList.add('d-none');
+                }
+            },
+            openEdit(btn) {
+                document.getElementById('editAdId').value = btn.dataset.id || '0';
+                document.getElementById('editAdTitle').value = btn.dataset.title || '';
+                document.getElementById('editAdSponsor').value = btn.dataset.sponsor || '';
+                document.getElementById('editAdTagline').value = btn.dataset.tagline || '';
+                document.getElementById('editAdPlacement').value = btn.dataset.placement || '1';
+                document.getElementById('editAdUrl').value = btn.dataset.url || '';
+                document.getElementById('editAdColor').value = this.normalizeHexColor(btn.dataset.color, '#1C5499');
+                document.getElementById('editAdFee').value = btn.dataset.fee || '0';
+                document.getElementById('editAdStart').value = btn.dataset.start || '';
+                document.getElementById('editAdEnd').value = btn.dataset.end || '';
+                document.getElementById('editAdActive').checked = btn.dataset.active === 'true';
+            }
+        };
+    </script>
+}
