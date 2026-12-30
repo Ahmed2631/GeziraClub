@@ -1,46 +1,20 @@
-@model (List<BannerAd> Ads, string SlotId, bool IsHeader, bool Compact)
+@model (List<BannerAd> Ads, string SlotId, bool IsHeader, bool Compact, string OfferLabel)
 @{
+    if (!Model.Ads.Any())
+    {
+        return;
+    }
+
     var wrapClass = Model.IsHeader ? "gsc-ad-slot-header mb-4" : "gsc-ad-slot-bottom mt-5";
-    var slotLabel = Model.IsHeader ? "FEATURED CLUB SPONSOR" : "OFFICIAL CLUB PARTNER";
+    var offerLabel = string.IsNullOrWhiteSpace(Model.OfferLabel) ? "Special Offer" : Model.OfferLabel;
     var ctaText = Model.IsHeader ? "Explore Offer" : "Learn More";
     var ctaBtnClass = Model.IsHeader
         ? "btn btn-primary rounded-pill px-4 py-2 fw-semibold flex-shrink-0 gsc-ad-cta"
         : "btn btn-success rounded-pill px-4 py-2 fw-semibold flex-shrink-0 gsc-ad-cta";
 }
 
-<section class="gsc-ad-slot @wrapClass" aria-label="@(Model.IsHeader ? "Header Sponsored Banner" : "Bottom Partner Banner")">
-    <div class="gsc-ad-slot-topbar">
-        <span class="gsc-ad-slot-eyebrow">
-            <span class="gsc-ad-dot @(Model.IsHeader ? "is-gold" : "is-green")"></span>
-            @slotLabel
-        </span>
-        <button type="button" class="gsc-ad-inquire-link" data-bs-toggle="modal" data-bs-target="#gscSponsorshipModal">
-            <i class="bi bi-megaphone me-1"></i>Advertise With Gezira Club
-        </button>
-    </div>
-
-    @if (!Model.Ads.Any())
-    {
-        <div class="gsc-ad-house-banner @(Model.IsHeader ? "is-header" : "is-bottom")">
-            <div class="gsc-ad-house-content">
-                <div>
-                    <span class="gsc-ad-sponsored-pill mb-2 d-inline-block">PRIME PLACEMENT AVAILABLE</span>
-                    <h5 class="fw-bold mb-1 text-white">
-                        @(Model.IsHeader
-                            ? "Showcase Your Brand at the Top of Gezira Club Dining"
-                            : "Reach Gezira Sporting Club Members Daily")
-                    </h5>
-                    <p class="mb-0 text-white-50 small">
-                        Connect with Cairo's premier private club community across dining, sports, and social zones.
-                    </p>
-                </div>
-                <button type="button" class="btn btn-warning fw-bold rounded-pill px-4 py-2 flex-shrink-0" data-bs-toggle="modal" data-bs-target="#gscSponsorshipModal">
-                    Sponsor This Space &rarr;
-                </button>
-            </div>
-        </div>
-    }
-    else if (Model.Ads.Count == 1)
+<section class="gsc-ad-slot @wrapClass" aria-label="@offerLabel">
+    @if (Model.Ads.Count == 1)
     {
         var ad = Model.Ads[0];
         var hasImage = !string.IsNullOrEmpty(ad.BannerImageUrl);
@@ -55,7 +29,7 @@
                 <div class="gsc-ad-commercial-body">
                     <div class="min-w-0">
                         <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                            <span class="gsc-ad-sponsored-pill">@(Model.IsHeader ? "SPONSORED" : "PARTNER OFFER")</span>
+                            <span class="gsc-ad-sponsored-pill">@offerLabel</span>
                             <span class="gsc-ad-sponsor-name">@ad.SponsorName</span>
                         </div>
                         @if (Model.Compact)
@@ -100,7 +74,7 @@
                                 <div class="gsc-ad-commercial-body">
                                     <div class="min-w-0">
                                         <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                                            <span class="gsc-ad-sponsored-pill">@(Model.IsHeader ? "SPONSORED" : "PARTNER OFFER")</span>
+                                            <span class="gsc-ad-sponsored-pill">@offerLabel</span>
                                             <span class="gsc-ad-sponsor-name">@ad.SponsorName</span>
                                         </div>
                                         @if (Model.Compact)
@@ -127,10 +101,10 @@
                     </div>
                 }
             </div>
-            <button class="carousel-control-prev gsc-ad-nav-btn" type="button" data-bs-target="#@Model.SlotId" data-bs-slide="prev" aria-label="Previous sponsor">
+            <button class="carousel-control-prev gsc-ad-nav-btn" type="button" data-bs-target="#@Model.SlotId" data-bs-slide="prev" aria-label="Previous offer">
                 <span class="gsc-ad-nav-circle"><i class="bi bi-chevron-left"></i></span>
             </button>
-            <button class="carousel-control-next gsc-ad-nav-btn" type="button" data-bs-target="#@Model.SlotId" data-bs-slide="next" aria-label="Next sponsor">
+            <button class="carousel-control-next gsc-ad-nav-btn" type="button" data-bs-target="#@Model.SlotId" data-bs-slide="next" aria-label="Next offer">
                 <span class="gsc-ad-nav-circle"><i class="bi bi-chevron-right"></i></span>
             </button>
             <div class="gsc-ad-indicators">
@@ -141,7 +115,7 @@
                             data-bs-slide-to="@i"
                             class="@(i == 0 ? "active" : "")"
                             aria-current="@(i == 0 ? "true" : "false")"
-                            aria-label="Sponsor @(i + 1)"></button>
+                            aria-label="Offer @(i + 1)"></button>
                 }
             </div>
         </div>

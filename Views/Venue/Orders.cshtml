@@ -1,0 +1,355 @@
+@model VenueOrdersViewModel
+@{
+    Layout = "_VenueLayout";
+    ViewData["Title"] = "Venue Orders";
+    ViewData["PageSubtitle"] = $"Manage live orders for {Model.Restaurant.Name}";
+    var statuses = new[] { "Awaiting Payment Verification", "Pending", "Preparing", "Delivering", "Completed", "Cancelled" };
+}
+
+<!-- KPI Strip -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3">
+        <div class="gsc-kpi-card h-100">
+            <div class="gsc-kpi-label mb-1">Total Orders</div>
+            <div class="h3 fw-bold mb-0">@Model.TotalOrders</div>
+            <div class="small text-muted">Active (non-deleted)</div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="gsc-kpi-card h-100">
+            <div class="gsc-kpi-label mb-1">Pending</div>
+            <div class="h3 fw-bold mb-0 text-warning">@Model.PendingCount</div>
+            <div class="small text-muted">Awaiting action</div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="gsc-kpi-card h-100">
+            <div class="gsc-kpi-label mb-1">In Progress</div>
+            <div class="h3 fw-bold mb-0 text-primary">@Model.ActiveCount</div>
+            <div class="small text-muted">Preparing or delivering</div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="gsc-kpi-card h-100">
+            <div class="gsc-kpi-label mb-1">Completed</div>
+            <div class="h3 fw-bold mb-0 text-success">@Model.CompletedCount</div>
+            <div class="small text-muted">Delivered orders</div>
+        </div>
+    </div>
+</div>
+
+<!-- Orders Table -->
+<div class="gsc-admin-card">
+    <div class="gsc-card-head flex-wrap gap-3">
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-action="Orders" class="btn btn-sm @(string.IsNullOrEmpty(Model.SelectedStatus) ? "btn-primary" : "btn-outline-secondary") rounded-pill px-3">All</a>
+            @foreach (var s in statuses)
+            {
+                <a asp-action="Orders" asp-route-status="@s" asp-route-q="@Model.SearchQuery"
+                   class="btn btn-sm @(Model.SelectedStatus == s ? "btn-primary" : "btn-outline-secondary") rounded-pill px-3">@s</a>
+            }
+        </div>
+        <form method="get" asp-action="Orders" class="d-flex gap-2">
+            @if (!string.IsNullOrWhiteSpace(Model.SelectedStatus))
+            {
+                <input type="hidden" name="status" value="@Model.SelectedStatus" />
+            }
+            <input name="q" value="@Model.SearchQuery" class="form-control form-control-sm" style="width: 220px;" placeholder="Search order #, member, zone..." />
+            <button type="submit" class="btn btn-outline-primary btn-sm">Search</button>
+        </form>
+    </div>
+
+    @if (!Model.Orders.Any())
+    {
+        <div class="p-5 text-center text-muted">
+            <i class="bi bi-receipt-cutoff fs-1 d-block mb-2 opacity-50"></i>
+            <div class="fw-semibold">No matching orders found</div>
+            <div class="small">Orders placed for @Model.Restaurant.Name will appear here.</div>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table gsc-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Order #</th>
+                        <th>Member &amp; Delivery Location</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Fulfillment Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var o in Model.Orders)
+                    {
+                        <tr>
+                            <td>
+                                <div class="fw-bold">@o.OrderNumber</div>
+                                <div class="small text-muted">@o.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</div>
+                            </td>
+                            <td>
+                                <div class="fw-semibold">@o.MemberName <span class="text-muted fw-normal">(@o.MemberId)</span></div>
+                                <div class="small text-muted">@o.DeliveryLocation &bull; @o.Phone &bull; @o.PaymentMethod</div>
+                                <div class="mt-1">
+                                    @if (o.IsPaymentConfirmed)
+                                    {
+                                        <span class="badge gsc-badge-green">Payment Confirmed</span>
+                                    }
+                                    else if (string.Equals(o.PaymentStatus, "PendingVerification", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <span class="badge gsc-badge-gold">Pending Verification</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-light text-secondary border">Unpaid</span>
+                                    }
+                                </div>
+                            </td>
+                            <td class="small">
+                                @foreach (var item in o.Items)
+                                {
+                                    <div>@item.Quantity&times; @item.ItemName</div>
+                                }
+                            </td>
+                            <td>
+                                <div class="fw-bold text-success">@o.TotalEGP.ToString("N2") EGP</div>
+                                <div class="small text-muted">Subtotal: @o.SubtotalEGP.ToString("N2") EGP</div>
+                            </td>
+                            <td>
+                                <form asp-action="UpdateOrderStatus" method="post" class="d-flex gap-1 align-items-center">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@o.Id" />
+                                    <input type="hidden" name="returnPage" value="Orders" />
+                                    <select name="status" class="form-select form-select-sm" style="min-width: 155px;">
+                                        @foreach (var s in statuses)
+                                        {
+                                            var blocked = o.RequiresPaymentProof && !o.IsPaymentConfirmed &&
+                                                          (s == "Pending" || s == "Preparing" || s == "Delivering" || s == "Completed");
+                                            <option value="@s" selected="@(o.Status == s)" disabled="@blocked">@s</option>
+                                        }
+                                    </select>
+                                    <button type="submit" class="btn btn-outline-primary btn-sm">Save</button>
+                                </form>
+                            </td>
+                            <td class="text-end">
+                                @{
+                                    var activeProof = o.PaymentProofs.OrderByDescending(p => p.UploadedAt).FirstOrDefault(p => !p.IsDeleted);
+                                }
+                                <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+                                    @if (activeProof != null)
+                                    {
+                                        <button type="button"
+                                                class="btn @(o.IsPaymentConfirmed ? "btn-outline-secondary" : "btn-primary") btn-sm"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#venueProofModal"
+                                                data-order-id="@o.Id"
+                                                data-order-number="@o.OrderNumber"
+                                                data-member="@o.MemberName (@o.MemberId)"
+                                                data-method="@o.PaymentMethod"
+                                                data-total="@o.TotalEGP.ToString("N2") EGP"
+                                                data-proof-url="/payment-proofs/@activeProof.Id"
+                                                data-uploaded-at="@activeProof.UploadedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")"
+                                                data-can-confirm="@((!o.IsPaymentConfirmed && !o.IsCancelled).ToString().ToLowerInvariant())"
+                                                onclick="gscVenueOrders.openProofModal(this)">
+                                            <i class="bi bi-image me-1"></i>@(o.IsPaymentConfirmed ? "View Proof" : "Review Proof")
+                                        </button>
+                                    }
+                                    @if (o.IsCancelled)
+                                    {
+                                        <button type="button"
+                                                class="btn btn-outline-danger btn-sm"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#venueDeleteOrderModal"
+                                                data-order-id="@o.Id"
+                                                data-order-number="@o.OrderNumber"
+                                                data-order-amount="@o.TotalEGP.ToString("N2") EGP"
+                                                onclick="gscVenueOrders.openDeleteModal(this)">
+                                            <i class="bi bi-trash3 me-1"></i>Delete
+                                        </button>
+                                    }
+                                    @if (activeProof == null && !o.IsCancelled)
+                                    {
+                                        <span class="small text-muted">&mdash;</span>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<!-- Deleted Orders Audit Trail (Own Venue Only, Read-Only) -->
+<div class="gsc-admin-card mt-4 gsc-audit-card" id="venue-deleted-orders-section">
+    <div class="gsc-card-head flex-wrap gap-2">
+        <div>
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-shield-lock-fill text-danger me-2"></i>Deleted Orders
+                <span class="badge gsc-badge-danger ms-2">@Model.DeletedOrders.Count</span>
+            </h5>
+            <div class="small text-muted">Read-only audit log of deleted cancelled orders for @Model.Restaurant.Name</div>
+        </div>
+        <span class="badge bg-light text-secondary border rounded-pill px-3 py-2">
+            <i class="bi bi-lock-fill me-1"></i>Immutable Audit Log
+        </span>
+    </div>
+
+    @if (!Model.DeletedOrders.Any())
+    {
+        <div class="p-4 text-center text-muted">
+            <i class="bi bi-archive fs-2 d-block mb-2 opacity-50"></i>
+            <div class="fw-semibold">No deleted orders recorded</div>
+            <div class="small">Cancelled orders that are deleted will appear here permanently.</div>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table gsc-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Order #</th>
+                        <th>Amount</th>
+                        <th>Deleted By</th>
+                        <th>Deletion Date</th>
+                        <th>Reason</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var d in Model.DeletedOrders)
+                    {
+                        var roleBadge = string.Equals(d.DeletedByRole, "RestaurantAdmin", StringComparison.OrdinalIgnoreCase)
+                            ? "Venue Admin"
+                            : "Club Admin";
+                        <tr class="gsc-deleted-order-row">
+                            <td>
+                                <div class="fw-bold text-secondary">@d.OrderNumber</div>
+                                <div class="small text-muted">Placed @d.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">@d.TotalEGP.ToString("N2") EGP</div>
+                                <div class="small text-muted">Subtotal: @d.SubtotalEGP.ToString("N2") EGP</div>
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-dark border">
+                                    <i class="bi bi-person-fill me-1"></i>@(d.DeletedBy ?? "Unknown")
+                                </span>
+                                <div class="small text-muted mt-1">@roleBadge</div>
+                            </td>
+                            <td class="small text-muted">
+                                @(d.DeletedAt?.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt") ?? "—")
+                            </td>
+                            <td class="small" style="max-width: 260px;">
+                                @(string.IsNullOrWhiteSpace(d.DeleteReason) ? "—" : d.DeleteReason)
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<!-- Payment Proof Review Modal (Venue: View & Confirm Only) -->
+<div class="modal fade" id="venueProofModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title fw-bold"><i class="bi bi-receipt text-primary me-2"></i>Payment Proof &mdash; <span id="vProofOrderNum"></span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="row g-3 mb-3 small">
+                    <div class="col-sm-4"><span class="text-muted d-block">Member</span><strong id="vProofMember"></strong></div>
+                    <div class="col-sm-4"><span class="text-muted d-block">Method &amp; Total</span><strong id="vProofMethodTotal"></strong></div>
+                    <div class="col-sm-4"><span class="text-muted d-block">Uploaded</span><strong id="vProofUploadedAt"></strong></div>
+                </div>
+                <div class="text-center border rounded-4 p-2 bg-light mb-3">
+                    <img id="vProofImg" src="" alt="Payment transfer screenshot" class="img-fluid rounded-3" style="max-height: 55vh;" />
+                </div>
+                <div id="vProofConfirmSection">
+                    <form asp-action="ConfirmPayment" method="post" class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" id="vProofConfirmOrderId" name="orderId" value="0" />
+                        <input type="hidden" name="returnPage" value="Orders" />
+                        <div class="small text-muted">Confirm only after verifying the funds arrived in your account.</div>
+                        <button type="submit" class="btn btn-success px-4">
+                            <i class="bi bi-check2-circle me-1"></i>Confirm Payment &amp; Start Preparation
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirm Delete Cancelled Order Modal -->
+<div class="modal fade" id="venueDeleteOrderModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form asp-action="DeleteOrder" method="post" class="modal-content border-0 shadow-lg">
+            @Html.AntiForgeryToken()
+            <input type="hidden" id="venueDeleteOrderId" name="id" value="0" />
+            <div class="modal-header bg-light">
+                <h5 class="modal-title fw-bold text-danger">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>Delete Cancelled Order
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <p class="mb-3">Are you sure you want to soft-delete this cancelled order?</p>
+                <div class="rounded-3 border bg-light p-3 mb-3 small">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Order Number</span>
+                        <strong id="venueDeleteOrderNumber">—</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Amount</span>
+                        <strong id="venueDeleteOrderAmount">—</strong>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="venueDeleteOrderReason" class="form-label small fw-semibold">Reason for Deletion *</label>
+                    <textarea id="venueDeleteOrderReason" name="reason" rows="3" class="form-control" minlength="3" maxlength="500"
+                              placeholder="Explain why this cancelled order is being deleted (required for audit log)..." required></textarea>
+                </div>
+                <div class="alert alert-warning small mb-0 d-flex align-items-start gap-2">
+                    <i class="bi bi-shield-exclamation flex-shrink-0 mt-1"></i>
+                    <div>This action cannot be undone. Who, when, and why will be permanently logged in the audit trail.</div>
+                </div>
+            </div>
+            <div class="modal-footer bg-light">
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-danger btn-sm px-4">
+                    <i class="bi bi-trash3 me-1"></i>Confirm Delete
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const gscVenueOrders = {
+            openDeleteModal(btn) {
+                document.getElementById('venueDeleteOrderId').value = btn.dataset.orderId || '0';
+                document.getElementById('venueDeleteOrderNumber').textContent = btn.dataset.orderNumber || '—';
+                document.getElementById('venueDeleteOrderAmount').textContent = btn.dataset.orderAmount || '—';
+                const reasonEl = document.getElementById('venueDeleteOrderReason');
+                if (reasonEl) reasonEl.value = '';
+            },
+            openProofModal(btn) {
+                document.getElementById('vProofOrderNum').textContent = btn.dataset.orderNumber || '';
+                document.getElementById('vProofMember').textContent = btn.dataset.member || '';
+                document.getElementById('vProofMethodTotal').textContent = `${btn.dataset.method || ''} · ${btn.dataset.total || ''}`;
+                document.getElementById('vProofUploadedAt').textContent = btn.dataset.uploadedAt || '';
+                document.getElementById('vProofImg').src = btn.dataset.proofUrl || '';
+                document.getElementById('vProofConfirmOrderId').value = btn.dataset.orderId || '0';
+                document.getElementById('vProofConfirmSection').classList.toggle('d-none', btn.dataset.canConfirm !== 'true');
+            }
+        };
+    </script>
+}

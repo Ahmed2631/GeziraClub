@@ -160,7 +160,6 @@ C:\Users\Ahmed\Downloads\GeziraClubDine_AspNetMvc (1)\GeziraClubDine\obj\Debug\n
 C:\Users\Ahmed\Downloads\GeziraClubDine_AspNetMvc (1)\GeziraClubDine\obj\Debug\net10.0\scopedcss\bundle\GeziraClubDine.styles.css
 C:\Users\Ahmed\Downloads\GeziraClubDine_AspNetMvc (1)\GeziraClubDine\obj\Debug\net10.0\compressed\cuvnzfomji-{0}-rjdcloqhyr-rjdcloqhyr.gz
 C:\Users\Ahmed\Downloads\GeziraClubDine_AspNetMvc (1)\GeziraClubDine\obj\Debug\net10.0\compressed\dv10uh1es0-{0}-rkzdssllml-rkzdssllml.gz
-C:\Users\Ahmed\Downloads\GeziraClubDine_AspNetMvc (1)\GeziraClubDine\obj\Debug\net10.0\compressed\bvsvwhkx9q-{0}-vxg8venx6j-vxg8venx6j.gz
 C:\Users\Ahmed\Downloads\GeziraClubDine_AspNetMvc (1)\GeziraClubDine\obj\Debug\net10.0\compressed\4fp14gwd92-{0}-j1ysqm8v3j-j1ysqm8v3j.gz
 C:\Users\Ahmed\Downloads\GeziraClubDine_AspNetMvc (1)\GeziraClubDine\obj\Debug\net10.0\compressed\ygrn2ic9f0-{0}-s4lgjzma9z-s4lgjzma9z.gz
 C:\Users\Ahmed\Downloads\GeziraClubDine_AspNetMvc (1)\GeziraClubDine\obj\Debug\net10.0\staticwebassets.build.json
@@ -196,3 +195,41 @@ C:\Users\Ahmed\Downloads\GeziraClubDine_AspNetMvc (1)\GeziraClubDine\obj\Debug\n
 C:\Users\Ahmed\Downloads\GeziraClubDine_AspNetMvc (1)\GeziraClubDine\obj\Debug\net10.0\compressed\psrgphwwqp-{0}-n9gkgievv2-n9gkgievv2.gz
 C:\Users\Ahmed\Downloads\GeziraClubDine_AspNetMvc (1)\GeziraClubDine\obj\Debug\net10.0\compressed\djrl52f55r-{0}-cpd1776y5q-cpd1776y5q.gz
 C:\Users\Ahmed\Downloads\GeziraClubDine_AspNetMvc (1)\GeziraClubDine\obj\Debug\net10.0\compressed\3kb57a155k-{0}-q26d24nbh0-q26d24nbh0.gz
+C:\Users\Ahmed\Downloads\GeziraClubDine_AspNetMvc (1)\GeziraClubDine\obj\Debug\net10.0\GeziraClubDine.sourcelink.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f2\appsettings.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f2\GeziraClubDine.staticwebassets.runtime.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f2\GeziraClubDine.staticwebassets.endpoints.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f2\GeziraClubDine.exe
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f2\GeziraClubDine.deps.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f2\GeziraClubDine.runtimeconfig.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f2\GeziraClubDine.runtimeconfig.dev.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f2\GeziraClubDine.dll
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f2\GeziraClubDine.pdb
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f3\appsettings.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f3\GeziraClubDine.staticwebassets.runtime.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f3\GeziraClubDine.staticwebassets.endpoints.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f3\GeziraClubDine.exe
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f3\GeziraClubDine.deps.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f3\GeziraClubDine.runtimeconfig.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f3\GeziraClubDine.runtimeconfig.dev.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f3\GeziraClubDine.dll
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f3\GeziraClubDine.pdb
+C:\Users\Ahmed\Downloads\GeziraClubDine_AspNetMvc (1)\GeziraClubDine\obj\Debug\net10.0\compressed\bvsvwhkx9q-{0}-91ry7fxvf8-91ry7fxvf8.gz
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f4\appsettings.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f4\GeziraClubDine.staticwebassets.runtime.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f4\GeziraClubDine.staticwebassets.endpoints.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f4\GeziraClubDine.exe
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f4\GeziraClubDine.deps.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f4\GeziraClubDine.runtimeconfig.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f4\GeziraClubDine.runtimeconfig.dev.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f4\GeziraClubDine.dll
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f4\GeziraClubDine.pdb
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f5\appsettings.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f5\GeziraClubDine.staticwebassets.runtime.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f5\GeziraClubDine.staticwebassets.endpoints.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f5\GeziraClubDine.exe
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f5\GeziraClubDine.deps.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f5\GeziraClubDine.runtimeconfig.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f5\GeziraClubDine.runtimeconfig.dev.json
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f5\GeziraClubDine.dll
+C:\Users\Ahmed\.gemini\antigravity\brain\008aa0da-e943-4d16-aea1-6d7d5d51ef44\scratch\build_f5\GeziraClubDine.pdb

@@ -40,6 +40,10 @@ public sealed class GracefulAntiforgeryFilter : Attribute, IAlwaysRunResultFilte
         {
             target = refUri.PathAndQuery;
         }
+        else if (context.HttpContext.Request.Path.StartsWithSegments("/venue", StringComparison.OrdinalIgnoreCase))
+        {
+            target = "/venue";
+        }
         else if (context.HttpContext.Request.Path.StartsWithSegments("/Account", StringComparison.OrdinalIgnoreCase))
         {
             target = "/Account/Login";

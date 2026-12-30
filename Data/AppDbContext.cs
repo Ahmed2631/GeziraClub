@@ -12,6 +12,13 @@ public class AppDbContext : DbContext
     public DbSet<BannerAd> BannerAds => Set<BannerAd>();
     public DbSet<ClubOrder> ClubOrders => Set<ClubOrder>();
     public DbSet<ClubOrderItem> ClubOrderItems => Set<ClubOrderItem>();
+    public DbSet<AdminUser> AdminUsers => Set<AdminUser>();
+    public DbSet<VenueAccount> VenueAccounts => Set<VenueAccount>();
+    public DbSet<OrderDeletionLog> OrderDeletionLogs => Set<OrderDeletionLog>();
+    public DbSet<PaymentProof> PaymentProofs => Set<PaymentProof>();
+    public DbSet<VenuePaymentSettingLog> VenuePaymentSettingLogs => Set<VenuePaymentSettingLog>();
+    public DbSet<PaymentProofDeletionLog> PaymentProofDeletionLogs => Set<PaymentProofDeletionLog>();
+    public DbSet<SiteSetting> SiteSettings => Set<SiteSetting>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -22,6 +29,24 @@ public class AppDbContext : DbContext
             .WithOne(m => m.Restaurant)
             .HasForeignKey(m => m.RestaurantId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Restaurant>()
+            .HasOne(r => r.Account)
+            .WithOne(a => a.Restaurant)
+            .HasForeignKey<VenueAccount>(a => a.RestaurantId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<VenueAccount>()
+            .HasIndex(a => a.RestaurantId)
+            .IsUnique();
+
+        modelBuilder.Entity<VenueAccount>()
+            .HasIndex(a => a.NormalizedEmail)
+            .IsUnique();
+
+        modelBuilder.Entity<AdminUser>()
+            .HasIndex(u => u.NormalizedEmail)
+            .IsUnique();
 
         modelBuilder.Entity<ClubOrder>()
             .HasOne(o => o.Restaurant)
@@ -36,19 +61,131 @@ public class AppDbContext : DbContext
             .OnDelete(DeleteBehavior.Cascade);
 
         modelBuilder.Entity<ClubOrder>()
+            .HasMany(o => o.PaymentProofs)
+            .WithOne(p => p.ClubOrder)
+            .HasForeignKey(p => p.ClubOrderId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<ClubOrder>()
+            .HasIndex(o => o.RestaurantId);
+
+        modelBuilder.Entity<ClubOrder>()
             .HasIndex(o => o.IsDeleted);
+
+        modelBuilder.Entity<ClubOrder>()
+            .HasIndex(o => o.CreatedAt);
+
+        modelBuilder.Entity<ClubOrder>()
+            .HasIndex(o => new { o.RestaurantId, o.CreatedAt });
+
+        modelBuilder.Entity<ClubOrder>()
+            .HasIndex(o => o.PaymentStatus);
+
+        modelBuilder.Entity<PaymentProof>()
+            .HasIndex(p => p.ClubOrderId);
+
+        modelBuilder.Entity<PaymentProof>()
+            .HasIndex(p => p.IsDeleted);
+
+        modelBuilder.Entity<OrderDeletionLog>()
+            .HasIndex(l => l.ClubOrderId);
+
+        modelBuilder.Entity<OrderDeletionLog>()
+            .HasIndex(l => l.RestaurantId);
+
+        modelBuilder.Entity<VenuePaymentSettingLog>()
+            .HasIndex(l => l.RestaurantId);
+
+        modelBuilder.Entity<VenuePaymentSettingLog>()
+            .HasIndex(l => l.ChangedAt);
+
+        modelBuilder.Entity<PaymentProofDeletionLog>()
+            .HasIndex(l => l.ClubOrderId);
+
+        modelBuilder.Entity<PaymentProofDeletionLog>()
+            .HasIndex(l => l.DeletedAt);
     }
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)
     {
+        EnforceAuditLogImmutability();
         EnforceDeletedOrderInvariants();
+        EnforcePaymentProofInvariants();
         return base.SaveChanges(acceptAllChangesOnSuccess);
     }
 
     public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
     {
+        EnforceAuditLogImmutability();
         EnforceDeletedOrderInvariants();
+        EnforcePaymentProofInvariants();
         return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+    }
+
+    private void EnforceAuditLogImmutability()
+    {
+        foreach (var entry in ChangeTracker.Entries<OrderDeletionLog>())
+        {
+            if (entry.State is EntityState.Modified or EntityState.Deleted)
+            {
+                throw new InvalidOperationException(
+                    "Audit log entries are immutable and cannot be edited or deleted.");
+            }
+        }
+
+        foreach (var entry in ChangeTracker.Entries<VenuePaymentSettingLog>())
+        {
+            if (entry.State is EntityState.Modified or EntityState.Deleted)
+            {
+                throw new InvalidOperationException(
+                    "Payment setting audit logs are immutable and cannot be edited or deleted.");
+            }
+        }
+
+        foreach (var entry in ChangeTracker.Entries<PaymentProofDeletionLog>())
+        {
+            if (entry.State is EntityState.Modified or EntityState.Deleted)
+            {
+                throw new InvalidOperationException(
+                    "Payment proof deletion logs are immutable and cannot be edited or deleted.");
+            }
+        }
+    }
+
+    private void EnforcePaymentProofInvariants()
+    {
+        foreach (var entry in ChangeTracker.Entries<PaymentProof>())
+        {
+            if (entry.State is EntityState.Modified or EntityState.Deleted)
+            {
+                var wasDeleted = entry.OriginalValues.GetValue<bool>(nameof(PaymentProof.IsDeleted));
+                if (wasDeleted)
+                {
+                    throw new InvalidOperationException(
+                        "Soft-deleted payment proofs are read-only and cannot be modified, restored, or removed.");
+                }
+
+                if (entry.State == EntityState.Deleted)
+                {
+                    throw new InvalidOperationException(
+                        "Payment proofs must be soft-deleted with a reason and cannot be hard-deleted.");
+                }
+
+                var nowDeleted = entry.CurrentValues.GetValue<bool>(nameof(PaymentProof.IsDeleted));
+                if (!wasDeleted && nowDeleted)
+                {
+                    var deletedBy = entry.CurrentValues.GetValue<string?>(nameof(PaymentProof.DeletedBy));
+                    var deletedAt = entry.CurrentValues.GetValue<DateTime?>(nameof(PaymentProof.DeletedAt));
+                    var reason = entry.CurrentValues.GetValue<string?>(nameof(PaymentProof.DeleteReason));
+
+                    if (string.IsNullOrWhiteSpace(deletedBy) || !deletedAt.HasValue || string.IsNullOrWhiteSpace(reason))
+                    {
+                        throw new InvalidOperationException(
+                            "DeletedBy, DeletedAt, and DeleteReason are required when soft-deleting a payment proof.");
+                    }
+                }
+            }
+        }
     }
 
     private void EnforceDeletedOrderInvariants()
@@ -84,10 +221,11 @@ public class AppDbContext : DbContext
 
                     var deletedBy = entry.CurrentValues.GetValue<string?>(nameof(ClubOrder.DeletedBy));
                     var deletedAt = entry.CurrentValues.GetValue<DateTime?>(nameof(ClubOrder.DeletedAt));
-                    if (string.IsNullOrWhiteSpace(deletedBy) || !deletedAt.HasValue)
+                    var deleteReason = entry.CurrentValues.GetValue<string?>(nameof(ClubOrder.DeleteReason));
+                    if (string.IsNullOrWhiteSpace(deletedBy) || !deletedAt.HasValue || string.IsNullOrWhiteSpace(deleteReason))
                     {
                         throw new InvalidOperationException(
-                            "DeletedBy and DeletedAt must be recorded when soft-deleting an order.");
+                            "DeletedBy, DeletedAt, and DeleteReason must be recorded when soft-deleting an order.");
                     }
                 }
             }

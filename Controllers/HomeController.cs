@@ -12,11 +12,13 @@ public class HomeController : Controller
     private static readonly string[] DefaultCategories = { "Restaurant", "Cafe", "Juice & Healthy", "Bakery & Desserts" };
     private readonly AppDbContext _db;
     private readonly IQrCodeService _qr;
+    private readonly ISiteSettingsService _siteSettings;
 
-    public HomeController(AppDbContext db, IQrCodeService qr)
+    public HomeController(AppDbContext db, IQrCodeService qr, ISiteSettingsService siteSettings)
     {
         _db = db;
         _qr = qr;
+        _siteSettings = siteSettings;
     }
 
     public async Task<IActionResult> Index(string? category, string? zone, string? q)
@@ -86,6 +88,7 @@ public class HomeController : Controller
             }
         }
 
+        var bannerLabels = await _siteSettings.GetBannerLabelsAsync();
         var publicUrl = $"{Request.Scheme}://{Request.Host}";
         var vm = new StorefrontViewModel
         {
@@ -98,7 +101,8 @@ public class HomeController : Controller
             SelectedZone = zone,
             SearchQuery = q,
             PublicUrl = publicUrl,
-            PortalQrBase64 = _qr.GeneratePngBase64(publicUrl, 8)
+            PortalQrBase64 = _qr.GeneratePngBase64(publicUrl, 8),
+            SpecialOfferLabel = bannerLabels.SpecialOfferLabel
         };
 
         return View(vm);

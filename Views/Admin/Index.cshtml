@@ -3,7 +3,7 @@
     Layout = "_AdminLayout";
     ViewData["Title"] = "Executive Overview";
     ViewData["PageSubtitle"] = "Gezira Sporting Club · Dining & Sponsorship Revenue Performance";
-    var statuses = new[] { "Pending", "Preparing", "Delivering", "Completed", "Cancelled" };
+    var statuses = new[] { "Awaiting Payment Verification", "Pending", "Preparing", "Delivering", "Completed", "Cancelled" };
     var totalRev = Model.TotalClubRevenueEGP;
     var commPct = totalRev > 0 ? Math.Round((double)(Model.TotalCommissionRevenueEGP / totalRev * 100m), 1) : 0;
     var adPct = totalRev > 0 ? Math.Round(100.0 - commPct, 1) : 0;
@@ -110,6 +110,14 @@
                 </div>
             </div>
             <div class="p-4 d-flex flex-column gap-3">
+                <a asp-action="Analytics" class="gsc-quick-tile">
+                    <div class="gsc-quick-tile-icon gsc-icon-blue"><i class="bi bi-bar-chart-line-fill"></i></div>
+                    <div class="flex-grow-1">
+                        <div class="fw-bold text-dark">Revenue &amp; Order Analytics</div>
+                        <div class="small text-muted">Filter confirmed revenue combined or per venue (day/week/month/year)</div>
+                    </div>
+                    <i class="bi bi-chevron-right text-muted"></i>
+                </a>
                 <a asp-action="Restaurants" class="gsc-quick-tile">
                     <div class="gsc-quick-tile-icon gsc-icon-blue"><i class="bi bi-shop-window"></i></div>
                     <div class="flex-grow-1">
@@ -193,10 +201,12 @@
                                             @Html.AntiForgeryToken()
                                             <input type="hidden" name="id" value="@o.Id" />
                                             <input type="hidden" name="returnPage" value="Overview" />
-                                            <select name="status" class="form-select form-select-sm" style="min-width: 112px;">
+                                            <select name="status" class="form-select form-select-sm" style="min-width: 145px;">
                                                 @foreach (var s in statuses)
                                                 {
-                                                    <option value="@s" selected="@(o.Status == s)">@s</option>
+                                                    var blocked = o.RequiresPaymentProof && !o.IsPaymentConfirmed &&
+                                                                  (s == "Pending" || s == "Preparing" || s == "Delivering" || s == "Completed");
+                                                    <option value="@s" selected="@(o.Status == s)" disabled="@blocked">@s</option>
                                                 }
                                             </select>
                                             <button type="submit" class="btn btn-outline-primary btn-sm">Update</button>

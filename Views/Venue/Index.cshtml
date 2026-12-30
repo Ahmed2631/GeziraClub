@@ -1,0 +1,189 @@
+@model VenueDashboardViewModel
+@{
+    Layout = "_VenueLayout";
+    ViewData["Title"] = $"{Model.Restaurant.Name} Dashboard";
+    ViewData["PageSubtitle"] = $"{Model.Restaurant.Category} · {Model.Restaurant.ClubZone}";
+    var statuses = new[] { "Awaiting Payment Verification", "Pending", "Preparing", "Delivering", "Completed", "Cancelled" };
+    var venuePlaceholder = GeziraClubDine.Data.DemoImageCatalog.GetVenuePlaceholder(Model.Restaurant.Category);
+    var venueImage = string.IsNullOrWhiteSpace(Model.Restaurant.LogoUrl) ? venuePlaceholder : Model.Restaurant.LogoUrl;
+    var advertiseText = (ViewBag.AdvertiseWithClubText as string) ?? "Advertise With Gezira Club";
+    var advertiseSubtitle = (ViewBag.AdvertiseWithClubSubtitle as string) ?? "Promote your restaurant or cafe to Gezira Sporting Club members with high-visibility banner placements.";
+}
+
+<!-- Venue-Only Promotional Advertising Banner -->
+<div class="gsc-ad-house-banner is-header rounded-4 mb-4">
+    <div class="gsc-ad-house-content">
+        <div>
+            <span class="gsc-ad-sponsored-pill mb-2 d-inline-block">FEATURED CLUB SPONSOR</span>
+            <h5 class="fw-bold mb-1 text-white">@advertiseText</h5>
+            <p class="mb-0 text-white-50 small">@advertiseSubtitle</p>
+        </div>
+        <button type="button" class="btn btn-warning fw-bold rounded-pill px-4 py-2 flex-shrink-0"
+                data-bs-toggle="modal" data-bs-target="#gscVenueSponsorshipModal">
+            <i class="bi bi-megaphone-fill me-1"></i>@advertiseText &rarr;
+        </button>
+    </div>
+</div>
+
+<!-- KPI Strip -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="gsc-kpi-card gsc-kpi-royal h-100">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="gsc-kpi-label">Total Orders</span>
+                <span class="gsc-kpi-icon"><i class="bi bi-receipt-cutoff"></i></span>
+            </div>
+            <div class="gsc-kpi-value">@Model.TotalOrders</div>
+            <div class="gsc-kpi-foot">@Model.PendingOrdersCount pending &bull; @Model.ActiveOrdersCount active</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="gsc-kpi-card h-100">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="gsc-kpi-label">Completed Orders</span>
+                <span class="gsc-kpi-icon gsc-icon-green"><i class="bi bi-check2-circle"></i></span>
+            </div>
+            <div class="gsc-kpi-value text-success">@Model.CompletedOrdersCount</div>
+            <div class="gsc-kpi-foot">Successfully fulfilled</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="gsc-kpi-card h-100">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="gsc-kpi-label">Menu Items</span>
+                <span class="gsc-kpi-icon gsc-icon-blue"><i class="bi bi-journal-text"></i></span>
+            </div>
+            <div class="gsc-kpi-value text-primary">@Model.AvailableMenuItems <span class="fs-6 fw-normal text-muted">/ @Model.TotalMenuItems</span></div>
+            <div class="gsc-kpi-foot">Available to club members</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="gsc-kpi-card h-100">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="gsc-kpi-label">Venue Status</span>
+                <span class="gsc-kpi-icon gsc-icon-gold"><i class="bi bi-shop-window"></i></span>
+            </div>
+            <div class="h4 fw-bold mb-1 @(Model.Restaurant.IsActive ? "text-success" : "text-secondary")">
+                @(Model.Restaurant.IsActive ? "Visible" : "Hidden")
+            </div>
+            <div class="gsc-kpi-foot">@Model.Restaurant.OpeningHours</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Recent Venue Orders -->
+    <div class="col-xl-8">
+        <div class="gsc-admin-card">
+            <div class="gsc-card-head">
+                <div>
+                    <h5 class="fw-bold mb-0">Recent Orders</h5>
+                    <div class="small text-muted">Latest orders placed for @Model.Restaurant.Name</div>
+                </div>
+                <a asp-action="Orders" class="btn btn-outline-primary btn-sm rounded-pill px-3">Manage All Orders</a>
+            </div>
+            @if (!Model.RecentOrders.Any())
+            {
+                <div class="p-5 text-center text-muted">
+                    <i class="bi bi-receipt fs-1 d-block mb-2 opacity-50"></i>
+                    <div class="fw-semibold">No orders yet</div>
+                    <div class="small">Orders for @Model.Restaurant.Name will appear here in real time.</div>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table gsc-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Order #</th>
+                                <th>Member &amp; Zone</th>
+                                <th>Total</th>
+                                <th>Fulfillment Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var o in Model.RecentOrders)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="fw-semibold">@o.OrderNumber</div>
+                                        <div class="small text-muted">@o.CreatedAt.ToLocalTime().ToString("dd MMM, hh:mm tt")</div>
+                                    </td>
+                                    <td>
+                                        <div class="fw-semibold">@o.MemberName</div>
+                                        <div class="small text-muted">@o.DeliveryLocation</div>
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold text-success">@o.TotalEGP.ToString("N2") EGP</div>
+                                        <div class="small text-muted">@o.PaymentMethod</div>
+                                    </td>
+                                    <td>
+                                        <form asp-action="UpdateOrderStatus" method="post" class="d-flex gap-1 align-items-center">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@o.Id" />
+                                            <input type="hidden" name="returnPage" value="Overview" />
+                                            <select name="status" class="form-select form-select-sm" style="min-width: 145px;">
+                                                @foreach (var s in statuses)
+                                                {
+                                                    var blocked = o.RequiresPaymentProof && !o.IsPaymentConfirmed &&
+                                                                  (s == "Pending" || s == "Preparing" || s == "Delivering" || s == "Completed");
+                                                    <option value="@s" selected="@(o.Status == s)" disabled="@blocked">@s</option>
+                                                }
+                                            </select>
+                                            <button type="submit" class="btn btn-outline-primary btn-sm">Update</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Venue Summary & Quick Actions -->
+    <div class="col-xl-4">
+        <div class="gsc-admin-card mb-4">
+            <div class="gsc-card-head">
+                <h5 class="fw-bold mb-0">Venue Snapshot</h5>
+                <a asp-action="Profile" class="btn btn-outline-secondary btn-sm rounded-pill px-3">Edit Photo</a>
+            </div>
+            <div class="p-4">
+                <div class="rounded-3 overflow-hidden border mb-3" style="height: 150px;">
+                    <img src="@venueImage" alt="@Model.Restaurant.Name" class="w-100 h-100 object-fit-cover"
+                         onerror="this.onerror=null;this.src='@venuePlaceholder';" />
+                </div>
+                <h6 class="fw-bold mb-1">@Model.Restaurant.Name</h6>
+                <p class="small text-muted mb-3">@Model.Restaurant.Description</p>
+                <div class="d-flex flex-column gap-2">
+                    <a asp-action="Analytics" class="gsc-quick-tile">
+                        <div class="gsc-quick-tile-icon gsc-icon-gold"><i class="bi bi-bar-chart-line-fill"></i></div>
+                        <div class="flex-grow-1">
+                            <div class="fw-bold text-dark">Venue Analytics</div>
+                            <div class="small text-muted">Confirmed sales &amp; net payout by day/week/month/year</div>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </a>
+                    <a asp-action="Menu" class="gsc-quick-tile">
+                        <div class="gsc-quick-tile-icon gsc-icon-blue"><i class="bi bi-journal-text"></i></div>
+                        <div class="flex-grow-1">
+                            <div class="fw-bold text-dark">Menu &amp; Dish Photos</div>
+                            <div class="small text-muted">Update dish photos, prices &amp; availability</div>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </a>
+                    <a asp-action="Orders" class="gsc-quick-tile">
+                        <div class="gsc-quick-tile-icon gsc-icon-green"><i class="bi bi-receipt-cutoff"></i></div>
+                        <div class="flex-grow-1">
+                            <div class="fw-bold text-dark">Orders Queue</div>
+                            <div class="small text-muted">Update statuses or archive cancelled orders</div>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

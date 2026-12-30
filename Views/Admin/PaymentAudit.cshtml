@@ -1,0 +1,162 @@
+@model AdminPaymentAuditViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Payment Audit & Deleted Proofs";
+    ViewData["PageSubtitle"] = "Club Admin-only immutable log of deleted payment proof images and venue payment setting changes";
+}
+
+<!-- Deleted Payment Proofs (Club Admin Only) -->
+<div class="gsc-admin-card gsc-audit-card mb-4">
+    <div class="gsc-card-head flex-wrap gap-2">
+        <div>
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-shield-exclamation text-danger me-2"></i>Deleted Payment Proof Images
+                <span class="badge gsc-badge-danger ms-2">@Model.ProofDeletionLogs.Count</span>
+            </h5>
+            <div class="small text-muted">Soft-deleted proof images remain privately archived for Club Admin review only &mdash; venues cannot view deleted proofs</div>
+        </div>
+        <span class="badge bg-light text-secondary border rounded-pill px-3 py-2">
+            <i class="bi bi-lock-fill me-1"></i>Club Admin Only · Immutable
+        </span>
+    </div>
+
+    @if (!Model.ProofDeletionLogs.Any())
+    {
+        <div class="p-4 text-center text-muted">
+            <i class="bi bi-images fs-2 d-block mb-2 opacity-50"></i>
+            <div class="fw-semibold">No payment proof images have been deleted</div>
+            <div class="small">If a fake or unrelated screenshot is soft-deleted from Orders, the image, order, actor, timestamp, and reason appear here.</div>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table gsc-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Deleted Image</th>
+                        <th>Order &amp; Venue</th>
+                        <th>Deleted By</th>
+                        <th>Deleted At</th>
+                        <th>Reason</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var log in Model.ProofDeletionLogs)
+                    {
+                        var imgUrl = $"/payment-proofs/{log.PaymentProofId}";
+                        <tr>
+                            <td>
+                                <button type="button" class="btn p-0 border rounded-3 overflow-hidden"
+                                        data-bs-toggle="modal" data-bs-target="#deletedProofPreviewModal"
+                                        onclick="gscAuditModal.show('@imgUrl', '@log.OrderNumber', '@log.Reason.Replace("'", "\\'")')"
+                                        title="Click to inspect full image">
+                                    <img src="@imgUrl" alt="Deleted proof for @log.OrderNumber"
+                                         class="object-fit-cover" style="width: 78px; height: 56px;" />
+                                </button>
+                            </td>
+                            <td>
+                                <div class="fw-bold">@log.OrderNumber</div>
+                                <div class="small text-muted">@log.RestaurantName</div>
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-dark border">
+                                    <i class="bi bi-person-fill me-1"></i>@log.DeletedBy
+                                </span>
+                            </td>
+                            <td class="small text-muted">@log.DeletedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</td>
+                            <td class="small" style="max-width: 280px;">@log.Reason</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<!-- Venue Payment Settings Change Log -->
+<div class="gsc-admin-card gsc-audit-card">
+    <div class="gsc-card-head flex-wrap gap-2">
+        <div>
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-clock-history text-primary me-2"></i>Venue Payment Settings Change Log
+                <span class="badge gsc-badge-blue ms-2">@Model.PaymentSettingLogs.Count</span>
+            </h5>
+            <div class="small text-muted">Immutable history of all Digital Wallet and InstaPay account edits across all club venues</div>
+        </div>
+        <span class="badge bg-light text-secondary border rounded-pill px-3 py-2">
+            <i class="bi bi-lock-fill me-1"></i>Immutable Log
+        </span>
+    </div>
+
+    @if (!Model.PaymentSettingLogs.Any())
+    {
+        <div class="p-4 text-center text-muted">
+            <div class="fw-semibold">No venue payment setting changes recorded yet</div>
+            <div class="small">Whenever a venue edits its wallet number, InstaPay details, or account holder names, the change is logged here.</div>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table gsc-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Date &amp; Time</th>
+                        <th>Venue</th>
+                        <th>Field</th>
+                        <th>Previous Value</th>
+                        <th>New Value</th>
+                        <th>Changed By</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var log in Model.PaymentSettingLogs)
+                    {
+                        <tr>
+                            <td class="small text-muted">@log.ChangedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</td>
+                            <td class="fw-semibold">@log.RestaurantName</td>
+                            <td>@log.FieldName</td>
+                            <td class="small text-muted">@log.OldValue</td>
+                            <td class="small fw-semibold text-primary">@log.NewValue</td>
+                            <td>
+                                <span class="badge bg-light text-dark border">@log.ChangedBy</span>
+                                <div class="small text-muted">@log.ChangedByRole</div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<!-- Full Image Preview Modal -->
+<div class="modal fade" id="deletedProofPreviewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title fw-bold">Deleted Proof Image &mdash; <span id="auditProofOrder"></span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center p-4">
+                <img id="auditProofImg" src="" alt="Deleted payment proof" class="img-fluid rounded-3 border mb-3" style="max-height: 70vh;" />
+                <div class="alert alert-danger small text-start mb-0">
+                    <strong>Deletion Reason:</strong> <span id="auditProofReason"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const gscAuditModal = {
+            show(url, orderNum, reason) {
+                document.getElementById('auditProofImg').src = url;
+                document.getElementById('auditProofOrder').textContent = orderNum;
+                document.getElementById('auditProofReason').textContent = reason;
+            }
+        };
+    </script>
+}

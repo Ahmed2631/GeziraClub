@@ -1,0 +1,110 @@
+@model VenuePaymentSettingsViewModel
+@{
+    Layout = "_VenueLayout";
+    ViewData["Title"] = "Payment Settings";
+    ViewData["PageSubtitle"] = $"Configure {Model.Restaurant.Name}'s Digital Wallet & InstaPay details (every change is logged)";
+}
+
+<div class="gsc-admin-card mb-4">
+    <div class="gsc-card-head">
+        <div>
+            <h5 class="fw-bold mb-0"><i class="bi bi-wallet2 text-primary me-2"></i>Receiving Account Details</h5>
+            <div class="small text-muted">These details are displayed to club members during checkout when paying by Digital Wallet or InstaPay</div>
+        </div>
+        <span class="badge gsc-badge-blue"><i class="bi bi-shield-check me-1"></i>Audit Logged</span>
+    </div>
+    <div class="p-4">
+        <form asp-action="SavePaymentSettings" method="post" class="row g-4">
+            @Html.AntiForgeryToken()
+
+            <div class="col-lg-6">
+                <div class="border rounded-4 p-4 h-100 bg-light">
+                    <h6 class="fw-bold text-primary mb-3"><i class="bi bi-phone-fill me-1"></i>Digital Wallet</h6>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Wallet Mobile Number</label>
+                        <input name="WalletNumber" value="@Model.Restaurant.WalletNumber" class="form-control" maxlength="40" placeholder="e.g. 01001234567" />
+                    </div>
+                    <div class="mb-0">
+                        <label class="form-label small fw-semibold">Wallet Account Holder Name</label>
+                        <input name="WalletAccountHolderName" value="@Model.Restaurant.WalletAccountHolderName" class="form-control" maxlength="120" placeholder="Account holder full name" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="border rounded-4 p-4 h-100 bg-light">
+                    <h6 class="fw-bold text-success mb-3"><i class="bi bi-lightning-charge-fill me-1"></i>InstaPay</h6>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">InstaPay Mobile Number</label>
+                        <input name="InstaPayNumber" value="@Model.Restaurant.InstaPayNumber" class="form-control" maxlength="40" placeholder="e.g. 01112345678" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">InstaPay Address (IPA)</label>
+                        <input name="InstaPayAddress" value="@Model.Restaurant.InstaPayAddress" class="form-control" maxlength="120" placeholder="e.g. myvenue@instapay" />
+                    </div>
+                    <div class="mb-0">
+                        <label class="form-label small fw-semibold">InstaPay Account Holder Name</label>
+                        <input name="InstaPayAccountHolderName" value="@Model.Restaurant.InstaPayAccountHolderName" class="form-control" maxlength="120" placeholder="Account holder full name" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 d-flex justify-content-end">
+                <button type="submit" class="btn btn-primary px-4">
+                    <i class="bi bi-check2-circle me-1"></i>Save Payment Settings
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Immutable Change Log -->
+<div class="gsc-admin-card gsc-audit-card">
+    <div class="gsc-card-head">
+        <div>
+            <h5 class="fw-bold mb-0"><i class="bi bi-clock-history text-primary me-2"></i>Payment Settings Change Log</h5>
+            <div class="small text-muted">Permanent, read-only history of all edits to @Model.Restaurant.Name's payment accounts</div>
+        </div>
+        <span class="badge bg-light text-secondary border rounded-pill px-3 py-2">
+            <i class="bi bi-lock-fill me-1"></i>Immutable Log
+        </span>
+    </div>
+
+    @if (!Model.ChangeLogs.Any())
+    {
+        <div class="p-4 text-center text-muted">
+            <div class="fw-semibold">No changes recorded yet</div>
+            <div class="small">Every update to your wallet or InstaPay fields will be logged here permanently.</div>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table gsc-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Date &amp; Time</th>
+                        <th>Field</th>
+                        <th>Previous Value</th>
+                        <th>New Value</th>
+                        <th>Changed By</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var log in Model.ChangeLogs)
+                    {
+                        <tr>
+                            <td class="small text-muted">@log.ChangedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</td>
+                            <td class="fw-semibold">@log.FieldName</td>
+                            <td class="small text-muted">@log.OldValue</td>
+                            <td class="small fw-semibold text-primary">@log.NewValue</td>
+                            <td>
+                                <span class="badge bg-light text-dark border">@log.ChangedBy</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

@@ -31,12 +31,20 @@ build_property._RazorSourceGeneratorDebug =
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
+[C:/Users/Ahmed/Downloads/GeziraClubDine_AspNetMvc (1)/GeziraClubDine/Views/Account/AccessDenied.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxBY2Nlc3NEZW5pZWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/Ahmed/Downloads/GeziraClubDine_AspNetMvc (1)/GeziraClubDine/Views/Account/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/Ahmed/Downloads/GeziraClubDine_AspNetMvc (1)/GeziraClubDine/Views/Admin/Ads.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQWRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Downloads/GeziraClubDine_AspNetMvc (1)/GeziraClubDine/Views/Admin/Analytics.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQW5hbHl0aWNzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/Ahmed/Downloads/GeziraClubDine_AspNetMvc (1)/GeziraClubDine/Views/Admin/Index.cshtml]
@@ -49,6 +57,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/Ahmed/Downloads/GeziraClubDine_AspNetMvc (1)/GeziraClubDine/Views/Admin/Orders.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cT3JkZXJzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Downloads/GeziraClubDine_AspNetMvc (1)/GeziraClubDine/Views/Admin/PaymentAudit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUGF5bWVudEF1ZGl0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/Ahmed/Downloads/GeziraClubDine_AspNetMvc (1)/GeziraClubDine/Views/Admin/Restaurants.cshtml]
@@ -67,6 +79,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVudVxEZXRhaWxzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/Ahmed/Downloads/GeziraClubDine_AspNetMvc (1)/GeziraClubDine/Views/Menu/TrackOrder.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVudVxUcmFja09yZGVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/Ahmed/Downloads/GeziraClubDine_AspNetMvc (1)/GeziraClubDine/Views/Shared/_AdBannerSlot.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9BZEJhbm5lclNsb3QuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
@@ -77,6 +93,34 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/Ahmed/Downloads/GeziraClubDine_AspNetMvc (1)/GeziraClubDine/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Downloads/GeziraClubDine_AspNetMvc (1)/GeziraClubDine/Views/Shared/_VenueLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WZW51ZUxheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Downloads/GeziraClubDine_AspNetMvc (1)/GeziraClubDine/Views/Venue/Analytics.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVudWVcQW5hbHl0aWNzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Downloads/GeziraClubDine_AspNetMvc (1)/GeziraClubDine/Views/Venue/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVudWVcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Downloads/GeziraClubDine_AspNetMvc (1)/GeziraClubDine/Views/Venue/Menu.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVudWVcTWVudS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Downloads/GeziraClubDine_AspNetMvc (1)/GeziraClubDine/Views/Venue/Orders.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVudWVcT3JkZXJzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Downloads/GeziraClubDine_AspNetMvc (1)/GeziraClubDine/Views/Venue/PaymentSettings.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVudWVcUGF5bWVudFNldHRpbmdzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Ahmed/Downloads/GeziraClubDine_AspNetMvc (1)/GeziraClubDine/Views/Venue/Profile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVudWVcUHJvZmlsZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/Ahmed/Downloads/GeziraClubDine_AspNetMvc (1)/GeziraClubDine/Views/_ViewImports.cshtml]

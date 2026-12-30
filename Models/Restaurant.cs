@@ -58,5 +58,23 @@ public class Restaurant
     // External Accounting Reference
     public int? OdooPartnerId { get; set; }
 
+    // Venue Payment Receiving Details (Digital Wallet & InstaPay)
+    [StringLength(40)]
+    public string? WalletNumber { get; set; }
+
+    [StringLength(120)]
+    public string? WalletAccountHolderName { get; set; }
+
+    [StringLength(40)]
+    public string? InstaPayNumber { get; set; }
+
+    [StringLength(120)]
+    public string? InstaPayAddress { get; set; }
+
+    [StringLength(120)]
+    public string? InstaPayAccountHolderName { get; set; }
+
+    public VenueAccount? Account { get; set; }
+
     public ICollection<MenuItem> MenuItems { get; set; } = new List<MenuItem>();
 }

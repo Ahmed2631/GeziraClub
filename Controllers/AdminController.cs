@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using GeziraClubDine.Data;
 using GeziraClubDine.Filters;
 using GeziraClubDine.Models;
@@ -14,8 +15,11 @@ namespace GeziraClubDine.Controllers;
 [Route("admin/admin/club")]
 public class AdminController : Controller
 {
+    private static readonly EmailAddressAttribute EmailValidator = new();
+
     private static readonly HashSet<string> AllowedOrderStatuses = new(StringComparer.Ordinal)
     {
+        "Awaiting Payment Verification",
         "Pending",
         "Preparing",
         "Delivering",
@@ -26,17 +30,26 @@ public class AdminController : Controller
     private readonly AppDbContext _db;
     private readonly IOrderManagementService _orderManagement;
     private readonly IImageUploadService _images;
+    private readonly IPasswordHashingService _passwordHasher;
+    private readonly IAnalyticsService _analytics;
+    private readonly ISiteSettingsService _siteSettings;
     private readonly ILogger<AdminController> _logger;
 
     public AdminController(
         AppDbContext db,
         IOrderManagementService orderManagement,
         IImageUploadService images,
+        IPasswordHashingService passwordHasher,
+        IAnalyticsService analytics,
+        ISiteSettingsService siteSettings,
         ILogger<AdminController> logger)
     {
         _db = db;
         _orderManagement = orderManagement;
         _images = images;
+        _passwordHasher = passwordHasher;
+        _analytics = analytics;
+        _siteSettings = siteSettings;
         _logger = logger;
     }
 
@@ -49,7 +62,9 @@ public class AdminController : Controller
                 var today = DateTime.UtcNow.Date;
                 ViewBag.SidebarVenuesCount = await _db.Restaurants.CountAsync(r => r.IsActive);
                 ViewBag.SidebarLiveAdsCount = await _db.BannerAds.CountAsync(a => a.IsActive && a.StartDate <= today && a.EndDate >= today);
-                ViewBag.SidebarPendingOrdersCount = await _db.ClubOrders.CountAsync(o => !o.IsDeleted && (o.Status == "Pending" || o.Status == "Preparing"));
+                ViewBag.SidebarPendingOrdersCount = await _db.ClubOrders.CountAsync(o =>
+                    !o.IsDeleted &&
+                    (o.Status == "Awaiting Payment Verification" || o.Status == "Pending" || o.Status == "Preparing"));
             }
             catch (Exception ex)
             {
@@ -88,10 +103,11 @@ public class AdminController : Controller
             .Where(o => !o.IsDeleted)
             .Include(o => o.Restaurant)
             .Include(o => o.Items)
+            .Include(o => o.PaymentProofs)
             .OrderByDescending(o => o.CreatedAt)
             .ToListAsync();
 
-        var nonCancelledOrders = orders.Where(o => !o.IsDeleted && !o.IsCancelled).ToList();
+        var confirmedOrders = orders.Where(o => o.CountsTowardRevenue).ToList();
         var liveAds = ads.Where(a => a.IsActive && a.StartDate.Date <= today && a.EndDate.Date >= today).ToList();
 
         var vm = new AdminDashboardViewModel
@@ -102,9 +118,10 @@ public class AdminController : Controller
             ActiveAdsCount = liveAds.Count,
             TotalAdsCount = ads.Count,
             TotalOrders = orders.Count,
-            PendingOrdersCount = orders.Count(o => o.Status == "Pending" || o.Status == "Preparing"),
-            TotalGmvEGP = nonCancelledOrders.Sum(o => o.SubtotalEGP),
-            TotalCommissionRevenueEGP = nonCancelledOrders.Sum(o => o.ClubCommissionEGP),
+            PendingOrdersCount = orders.Count(o =>
+                o.Status == "Awaiting Payment Verification" || o.Status == "Pending" || o.Status == "Preparing"),
+            TotalGmvEGP = confirmedOrders.Sum(o => o.SubtotalEGP),
+            TotalCommissionRevenueEGP = confirmedOrders.Sum(o => o.ClubCommissionEGP),
             MonthlyAdRevenueEGP = ads.Where(a => a.IsActive && a.EndDate.Date >= today).Sum(a => a.MonthlyFeeEGP),
             TotalAdViews = ads.Sum(a => a.Impressions),
             TotalAdClicks = ads.Sum(a => a.Clicks),
@@ -113,6 +130,15 @@ public class AdminController : Controller
             TopAds = ads.Take(5).ToList()
         };
 
+        return View(vm);
+    }
+
+    // ===================== ANALYTICS (COMBINED & PER VENUE) =====================
+    [HttpGet("analytics")]
+    public async Task<IActionResult> Analytics(string? period = "month", DateTime? date = null, int? restaurantId = null)
+    {
+        ViewData["ActiveAdminNav"] = "Analytics";
+        var vm = await _analytics.GetClubAnalyticsAsync(period, date, restaurantId);
         return View(vm);
     }
 
@@ -125,6 +151,7 @@ public class AdminController : Controller
         var allRestaurants = await _db.Restaurants
             .AsNoTracking()
             .Include(r => r.MenuItems)
+            .Include(r => r.Account)
             .OrderBy(r => r.DisplayOrder)
             .ThenBy(r => r.Name)
             .ToListAsync();
@@ -162,7 +189,11 @@ public class AdminController : Controller
 
     [HttpPost("save-restaurant")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> SaveRestaurant(Restaurant model, IFormFile? logoFile)
+    public async Task<IActionResult> SaveRestaurant(
+        Restaurant model,
+        IFormFile? logoFile,
+        string? accountEmail,
+        string? accountPassword)
     {
         if (model == null)
         {
@@ -192,6 +223,54 @@ public class AdminController : Controller
             return RedirectToAction(nameof(Restaurants));
         }
 
+        var isNew = model.Id == 0;
+        var trimmedEmail = accountEmail?.Trim() ?? string.Empty;
+        var normalizedEmail = trimmedEmail.ToUpperInvariant();
+        var rawPassword = accountPassword ?? string.Empty;
+
+        // Validate venue login credentials
+        if (isNew)
+        {
+            if (string.IsNullOrWhiteSpace(trimmedEmail) || !EmailValidator.IsValid(trimmedEmail) || trimmedEmail.Length > 160)
+            {
+                TempData["Error"] = "Please enter a valid login email address for the new venue.";
+                return RedirectToAction(nameof(Restaurants));
+            }
+
+            if (rawPassword.Length < 6)
+            {
+                TempData["Error"] = "Please set a venue login password of at least 6 characters.";
+                return RedirectToAction(nameof(Restaurants));
+            }
+        }
+        else
+        {
+            if (!string.IsNullOrWhiteSpace(trimmedEmail) && (!EmailValidator.IsValid(trimmedEmail) || trimmedEmail.Length > 160))
+            {
+                TempData["Error"] = "Please enter a valid login email address for this venue.";
+                return RedirectToAction(nameof(Restaurants));
+            }
+
+            if (!string.IsNullOrEmpty(rawPassword) && rawPassword.Length < 6)
+            {
+                TempData["Error"] = "New venue password must be at least 6 characters.";
+                return RedirectToAction(nameof(Restaurants));
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(normalizedEmail))
+        {
+            var collidesWithAdmin = await _db.AdminUsers.AnyAsync(u => u.NormalizedEmail == normalizedEmail);
+            var collidesWithOtherVenue = await _db.VenueAccounts.AnyAsync(a =>
+                a.NormalizedEmail == normalizedEmail && a.RestaurantId != model.Id);
+
+            if (collidesWithAdmin || collidesWithOtherVenue)
+            {
+                TempData["Error"] = $"The login email '{trimmedEmail}' is already assigned to another account.";
+                return RedirectToAction(nameof(Restaurants));
+            }
+        }
+
         string? uploadedLogoUrl = null;
         try
         {
@@ -204,17 +283,27 @@ public class AdminController : Controller
         }
 
         string? replacedLogoUrl = null;
-        var isNew = model.Id == 0;
         if (isNew)
         {
             if (!string.IsNullOrEmpty(uploadedLogoUrl))
                 model.LogoUrl = uploadedLogoUrl;
             model.CreatedAt = DateTime.UtcNow;
+            model.Account = new VenueAccount
+            {
+                Email = trimmedEmail,
+                NormalizedEmail = normalizedEmail,
+                PasswordHash = _passwordHasher.HashPassword(rawPassword),
+                IsActive = true,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
             _db.Restaurants.Add(model);
         }
         else
         {
-            var existing = await _db.Restaurants.FindAsync(model.Id);
+            var existing = await _db.Restaurants
+                .Include(r => r.Account)
+                .FirstOrDefaultAsync(r => r.Id == model.Id);
             if (existing == null)
             {
                 _images.DeleteImage(uploadedLogoUrl);
@@ -243,6 +332,35 @@ public class AdminController : Controller
             {
                 existing.LogoUrl = model.LogoUrl;
             }
+
+            if (existing.Account != null)
+            {
+                if (!string.IsNullOrWhiteSpace(trimmedEmail))
+                {
+                    existing.Account.Email = trimmedEmail;
+                    existing.Account.NormalizedEmail = normalizedEmail;
+                    existing.Account.UpdatedAt = DateTime.UtcNow;
+                }
+
+                if (!string.IsNullOrEmpty(rawPassword))
+                {
+                    existing.Account.PasswordHash = _passwordHasher.HashPassword(rawPassword);
+                    existing.Account.UpdatedAt = DateTime.UtcNow;
+                }
+            }
+            else if (!string.IsNullOrWhiteSpace(trimmedEmail) && !string.IsNullOrEmpty(rawPassword))
+            {
+                existing.Account = new VenueAccount
+                {
+                    RestaurantId = existing.Id,
+                    Email = trimmedEmail,
+                    NormalizedEmail = normalizedEmail,
+                    PasswordHash = _passwordHasher.HashPassword(rawPassword),
+                    IsActive = true,
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                };
+            }
         }
 
         try
@@ -250,7 +368,7 @@ public class AdminController : Controller
             await _db.SaveChangesAsync();
             _images.DeleteImage(replacedLogoUrl);
             TempData["Success"] = isNew
-                ? $"'{model.Name}' has been added to the club dining directory."
+                ? $"'{model.Name}' and its login account ({trimmedEmail}) have been added to the club dining directory."
                 : $"'{model.Name}' details have been updated.";
         }
         catch (Exception ex)
@@ -526,6 +644,8 @@ public class AdminController : Controller
         var activeRunningOrScheduled = allAds.Where(a => a.IsActive && a.EndDate.Date >= today).ToList();
         var liveAds = allAds.Where(a => a.CampaignStatus == "Live").ToList();
 
+        var bannerLabels = await _siteSettings.GetBannerLabelsAsync();
+
         var vm = new AdminAdsViewModel
         {
             Ads = filtered.ToList(),
@@ -538,10 +658,45 @@ public class AdminController : Controller
             TotalImpressions = allAds.Sum(a => a.Impressions),
             TotalClicks = allAds.Sum(a => a.Clicks),
             FilterPlacement = placement,
-            FilterStatus = status
+            FilterStatus = status,
+            SpecialOfferLabel = bannerLabels.SpecialOfferLabel,
+            AdvertiseWithClubText = bannerLabels.AdvertiseWithClubText,
+            AdvertiseWithClubSubtitle = bannerLabels.AdvertiseWithClubSubtitle
         };
 
         return View(vm);
+    }
+
+    [HttpPost("save-banner-labels")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SaveBannerLabels(
+        string? specialOfferLabel,
+        string? advertiseWithClubText,
+        string? advertiseWithClubSubtitle)
+    {
+        try
+        {
+            var updatedBy = User.Identity?.Name ?? "ClubAdmin";
+            await _siteSettings.UpdateBannerLabelsAsync(new BannerLabelSettings
+            {
+                SpecialOfferLabel = specialOfferLabel ?? string.Empty,
+                AdvertiseWithClubText = advertiseWithClubText ?? string.Empty,
+                AdvertiseWithClubSubtitle = advertiseWithClubSubtitle ?? string.Empty
+            }, updatedBy);
+
+            TempData["Success"] = "Banner and promotional label texts have been updated.";
+        }
+        catch (InvalidOperationException ex)
+        {
+            TempData["Error"] = ex.Message;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed to update banner label settings.");
+            TempData["Error"] = "Unable to save label settings right now. Please try again.";
+        }
+
+        return RedirectToAction(nameof(Ads));
     }
 
     [HttpPost("save-ad")]
@@ -705,6 +860,7 @@ public class AdminController : Controller
             .Where(o => !o.IsDeleted)
             .Include(o => o.Restaurant)
             .Include(o => o.Items)
+            .Include(o => o.PaymentProofs)
             .OrderByDescending(o => o.CreatedAt)
             .ToListAsync();
 
@@ -732,17 +888,17 @@ public class AdminController : Controller
                 (o.Restaurant != null && o.Restaurant.Name.Contains(term, StringComparison.OrdinalIgnoreCase)));
         }
 
-        var nonCancelled = activeOrders.Where(o => !o.IsDeleted && !o.IsCancelled).ToList();
+        var confirmed = activeOrders.Where(o => o.CountsTowardRevenue).ToList();
         var vm = new AdminOrdersViewModel
         {
             Orders = filtered.ToList(),
             DeletedOrders = deletedOrders,
             TotalOrders = activeOrders.Count,
-            PendingCount = activeOrders.Count(o => o.Status == "Pending"),
+            PendingCount = activeOrders.Count(o => o.Status == "Awaiting Payment Verification" || o.Status == "Pending"),
             ActiveCount = activeOrders.Count(o => o.Status == "Preparing" || o.Status == "Delivering"),
             CompletedCount = activeOrders.Count(o => o.Status == "Completed"),
-            TotalSalesEGP = nonCancelled.Sum(o => o.SubtotalEGP),
-            TotalCommissionEGP = nonCancelled.Sum(o => o.ClubCommissionEGP),
+            TotalSalesEGP = confirmed.Sum(o => o.SubtotalEGP),
+            TotalCommissionEGP = confirmed.Sum(o => o.ClubCommissionEGP),
             SelectedStatus = status,
             SearchQuery = q
         };
@@ -760,7 +916,8 @@ public class AdminController : Controller
 
         try
         {
-            var result = await _orderManagement.UpdateStatusAsync(id, status);
+            var actor = User.Identity?.Name ?? "ClubAdmin";
+            var result = await _orderManagement.UpdateStatusAsync(id, status, actor: actor);
             TempData[result.Succeeded ? "Success" : "Error"] = result.Message;
         }
         catch (Exception ex)
@@ -774,12 +931,16 @@ public class AdminController : Controller
 
     [HttpPost("delete-order")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteOrder(int id)
+    public async Task<IActionResult> DeleteOrder(int id, string? reason)
     {
         try
         {
             var deletedBy = User.Identity?.Name ?? "ClubAdmin";
-            var result = await _orderManagement.SoftDeleteCancelledOrderAsync(id, deletedBy);
+            var result = await _orderManagement.SoftDeleteCancelledOrderAsync(
+                id,
+                deletedBy,
+                deletedByRole: "ClubAdmin",
+                reason: reason ?? string.Empty);
             TempData[result.Succeeded ? "Success" : "Error"] = result.Message;
         }
         catch (Exception ex)
@@ -789,6 +950,72 @@ public class AdminController : Controller
         }
 
         return RedirectToAction(nameof(Orders));
+    }
+
+    [HttpPost("confirm-payment")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ConfirmPayment(int orderId, string? returnPage)
+    {
+        var targetAction = string.Equals(returnPage, "Overview", StringComparison.OrdinalIgnoreCase)
+            ? nameof(Index)
+            : nameof(Orders);
+
+        try
+        {
+            var actor = User.Identity?.Name ?? "ClubAdmin";
+            var result = await _orderManagement.ConfirmPaymentAsync(orderId, actor);
+            TempData[result.Succeeded ? "Success" : "Error"] = result.Message;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "ClubAdmin failed to confirm payment for OrderId={OrderId}.", orderId);
+            TempData["Error"] = "Unable to confirm payment right now. Please try again.";
+        }
+
+        return RedirectToAction(targetAction);
+    }
+
+    [HttpPost("delete-payment-proof")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeletePaymentProof(int proofId, string? reason)
+    {
+        try
+        {
+            var deletedBy = User.Identity?.Name ?? "ClubAdmin";
+            var result = await _orderManagement.SoftDeletePaymentProofAsync(proofId, deletedBy, reason ?? string.Empty);
+            TempData[result.Succeeded ? "Success" : "Error"] = result.Message;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "ClubAdmin failed to soft-delete payment proof Id={ProofId}.", proofId);
+            TempData["Error"] = "Unable to delete this payment proof right now. Please try again.";
+        }
+
+        return RedirectToAction(nameof(Orders));
+    }
+
+    [HttpGet("payment-audit")]
+    public async Task<IActionResult> PaymentAudit()
+    {
+        ViewData["ActiveAdminNav"] = "PaymentAudit";
+
+        var proofLogs = await _db.PaymentProofDeletionLogs
+            .AsNoTracking()
+            .OrderByDescending(l => l.DeletedAt)
+            .Take(100)
+            .ToListAsync();
+
+        var settingLogs = await _db.VenuePaymentSettingLogs
+            .AsNoTracking()
+            .OrderByDescending(l => l.ChangedAt)
+            .Take(100)
+            .ToListAsync();
+
+        return View(new AdminPaymentAuditViewModel
+        {
+            ProofDeletionLogs = proofLogs,
+            PaymentSettingLogs = settingLogs
+        });
     }
 
     [HttpPost("sync-order-odoo")]

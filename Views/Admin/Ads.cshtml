@@ -51,6 +51,45 @@
     </div>
 </div>
 
+<!-- Banner & Promotional Labels Editor (Club Admin Editable Texts) -->
+<div class="gsc-admin-card mb-4">
+    <div class="gsc-card-head">
+        <div>
+            <h5 class="fw-bold mb-0"><i class="bi bi-fonts text-primary me-2"></i>Banner &amp; Promotional Labels</h5>
+            <div class="small text-muted">Customize the client banner offer badge and the venue-only advertising heading</div>
+        </div>
+        <span class="badge gsc-badge-blue">Live Portal Copy</span>
+    </div>
+    <div class="p-4">
+        <form asp-action="SaveBannerLabels" method="post" class="row g-3 align-items-end">
+            @Html.AntiForgeryToken()
+            <div class="col-md-4">
+                <label for="specialOfferLabelInput" class="form-label small fw-semibold">Client Banner Label (e.g. Special Offer) *</label>
+                <input id="specialOfferLabelInput" name="specialOfferLabel" value="@Model.SpecialOfferLabel"
+                       class="form-control" maxlength="60" required oninput="gscAdAdmin.updateOfferLabel(this.value)" />
+                <div class="form-text">Displayed on client-side Header &amp; Bottom banners.</div>
+            </div>
+            <div class="col-md-4">
+                <label for="advertiseWithClubInput" class="form-label small fw-semibold">Venue Advertising Heading *</label>
+                <input id="advertiseWithClubInput" name="advertiseWithClubText" value="@Model.AdvertiseWithClubText"
+                       class="form-control" maxlength="100" required />
+                <div class="form-text">Displayed on Restaurant/Cafe Admin portal only.</div>
+            </div>
+            <div class="col-md-4">
+                <label for="advertiseSubtitleInput" class="form-label small fw-semibold">Venue Advertising Subtitle</label>
+                <input id="advertiseSubtitleInput" name="advertiseWithClubSubtitle" value="@Model.AdvertiseWithClubSubtitle"
+                       class="form-control" maxlength="300" />
+                <div class="form-text">Short description shown inside the venue banner &amp; modal.</div>
+            </div>
+            <div class="col-12 d-flex justify-content-end">
+                <button type="submit" class="btn btn-primary btn-sm px-4">
+                    <i class="bi bi-check2-circle me-1"></i>Save Label Texts
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <!-- Publish New Sponsorship Banner -->
 <div class="gsc-admin-card mb-4">
     <div class="gsc-card-head">
@@ -129,7 +168,7 @@
                             <div class="gsc-ad-commercial-body">
                                 <div class="min-w-0">
                                     <div class="d-flex align-items-center gap-2 mb-1">
-                                        <span class="gsc-ad-sponsored-pill">SPONSORED</span>
+                                        <span class="gsc-ad-sponsored-pill" id="previewOfferLabel">@Model.SpecialOfferLabel</span>
                                         <span class="small fw-semibold text-uppercase text-muted" id="previewSponsor">Sponsor Name</span>
                                     </div>
                                     <div class="h5 fw-bold text-dark mb-1" id="previewTitle">Your Campaign Headline Appears Here</div>
@@ -365,6 +404,10 @@
                 const badge = document.getElementById('previewPlacementLabel');
                 badge.textContent = placement === '1' ? 'Header Spotlight' : 'Bottom Showcase';
                 badge.className = placement === '1' ? 'badge gsc-badge-blue' : 'badge gsc-badge-green';
+            },
+            updateOfferLabel(val) {
+                const el = document.getElementById('previewOfferLabel');
+                if (el) el.textContent = (val && val.trim()) ? val.trim() : 'Special Offer';
             },
             previewImage(input) {
                 const wrap = document.getElementById('previewMediaWrap');

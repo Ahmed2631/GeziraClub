@@ -87,17 +87,20 @@ var resolvedConnectionString = sqliteBuilder.ToString();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(resolvedConnectionString));
 
+builder.Services.AddSingleton<IPasswordHashingService, PasswordHashingService>();
 builder.Services.AddScoped<IQrCodeService, QrCodeService>();
 builder.Services.AddScoped<IOdooIntegrationService, OdooIntegrationService>();
 builder.Services.AddScoped<IImageUploadService, ImageUploadService>();
 builder.Services.AddScoped<IOrderManagementService, OrderManagementService>();
+builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
+builder.Services.AddScoped<ISiteSettingsService, SiteSettingsService>();
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
         options.Cookie.Name = "GscDine.Auth.v2";
         options.LoginPath = "/Account/Login";
-        options.AccessDeniedPath = "/Account/Login";
+        options.AccessDeniedPath = "/Account/AccessDenied";
         options.ExpireTimeSpan = TimeSpan.FromHours(8);
         options.SlidingExpiration = true;
         options.Cookie.HttpOnly = true;
@@ -110,7 +113,8 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    DbSeeder.Seed(db, builder.Environment.ContentRootPath);
+    var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHashingService>();
+    DbSeeder.Seed(db, builder.Environment.ContentRootPath, builder.Configuration, hasher);
 }
 
 if (app.Environment.IsDevelopment())

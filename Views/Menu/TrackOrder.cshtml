@@ -1,0 +1,149 @@
+@model ClientOrderTrackViewModel
+@{
+    ViewData["Title"] = "Track Club Order";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card gsc-card p-4 mb-4">
+            <h4 class="fw-bold mb-1"><i class="bi bi-receipt-cutoff text-primary me-2"></i>Track Your Club Order</h4>
+            <p class="text-muted small mb-3">Check live order progress and payment verification status.</p>
+
+            <form method="get" action="/Order/Track" class="row g-2">
+                <div class="col-md-5">
+                    <input name="orderNumber" value="@Model.SearchOrderNumber" class="form-control" placeholder="Order Number (e.g. GSC-261226-ABC123)" required />
+                </div>
+                <div class="col-md-5">
+                    <input name="phone" value="@Model.SearchPhone" class="form-control" placeholder="Mobile Number used at checkout" />
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">Find</button>
+                </div>
+            </form>
+
+            @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+            {
+                <div class="alert alert-warning small mt-3 mb-0">@Model.ErrorMessage</div>
+            }
+        </div>
+
+        @if (Model.Order != null)
+        {
+            var o = Model.Order;
+            var activeProof = o.PaymentProofs.FirstOrDefault(p => !p.IsDeleted);
+            var statusBadge = o.Status switch
+            {
+                "Completed" => "gsc-badge-green",
+                "Cancelled" => "bg-danger text-white",
+                "Awaiting Payment Verification" => "gsc-badge-gold",
+                _ => "gsc-badge-blue"
+            };
+
+            <div class="card gsc-card p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 border-bottom pb-3 mb-3">
+                    <div>
+                        <div class="small text-muted">Order Number</div>
+                        <h4 class="fw-bold mb-0">@o.OrderNumber</h4>
+                        <div class="small text-muted">@(o.Restaurant?.Name ?? "Club Venue") &bull; Placed @o.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</div>
+                    </div>
+                    <div class="text-end">
+                        <span class="badge @statusBadge px-3 py-2">@o.Status</span>
+                        <div class="small text-muted mt-1">
+                            Payment:
+                            <strong>@(o.IsPaymentConfirmed ? "Confirmed" : o.PaymentStatus == "PendingVerification" ? "Awaiting Verification" : "Unpaid")</strong>
+                        </div>
+                    </div>
+                </div>
+
+                @if (o.RequiresPaymentProof && !o.IsPaymentConfirmed && !o.IsCancelled)
+                {
+                    if (activeProof != null)
+                    {
+                        <div class="alert alert-info small d-flex align-items-start gap-2 mb-3">
+                            <i class="bi bi-hourglass-split fs-5 flex-shrink-0"></i>
+                            <div>
+                                <strong>Transfer Screenshot Received (@activeProof.UploadedAt.ToLocalTime().ToString("hh:mm tt"))</strong><br />
+                                Your payment proof is currently being reviewed by @(o.Restaurant?.Name ?? "the venue"). Preparation will start right after staff confirm your transfer.
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        var isWallet = string.Equals(o.PaymentMethod, "Digital Wallet", StringComparison.OrdinalIgnoreCase);
+                        <div class="alert alert-warning small d-flex align-items-start gap-2 mb-3">
+                            <i class="bi bi-exclamation-triangle-fill fs-5 flex-shrink-0"></i>
+                            <div>
+                                <strong>Order Returned to Unpaid &mdash; New Transfer Screenshot Required</strong><br />
+                                Please upload a clear, valid transfer screenshot so @(o.Restaurant?.Name ?? "the venue") can verify your payment and begin preparation.
+                            </div>
+                        </div>
+
+                        @if (o.Restaurant != null)
+                        {
+                            <div class="rounded-3 border bg-light p-3 mb-3 small">
+                                <div class="fw-bold text-primary mb-2">@o.PaymentMethod Transfer Details</div>
+                                @if (isWallet)
+                                {
+                                    <div><span class="text-muted">Wallet Number:</span> <strong>@o.Restaurant.WalletNumber</strong></div>
+                                    <div><span class="text-muted">Account Holder:</span> <strong>@o.Restaurant.WalletAccountHolderName</strong></div>
+                                }
+                                else
+                                {
+                                    <div><span class="text-muted">InstaPay Mobile Number:</span> <strong>@o.Restaurant.InstaPayNumber</strong></div>
+                                    <div><span class="text-muted">InstaPay Address:</span> <strong>@o.Restaurant.InstaPayAddress</strong></div>
+                                    <div><span class="text-muted">Account Holder:</span> <strong>@o.Restaurant.InstaPayAccountHolderName</strong></div>
+                                }
+                            </div>
+                        }
+
+                        <form method="post" action="/Order/ReuploadProof" enctype="multipart/form-data" class="rounded-3 border p-3 mb-3 bg-white">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="orderNumber" value="@o.OrderNumber" />
+                            <input type="hidden" name="token" value="@Model.AccessToken" />
+                            <input type="hidden" name="phone" value="@Model.SearchPhone" />
+                            <label class="form-label small fw-semibold">Upload New Transfer Screenshot *</label>
+                            <div class="d-flex flex-wrap gap-2 align-items-center">
+                                <input name="proofFile" type="file" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm flex-grow-1" style="max-width: 360px;" required />
+                                <button type="submit" class="btn btn-success btn-sm px-4">
+                                    <i class="bi bi-cloud-arrow-up-fill me-1"></i>Submit New Proof
+                                </button>
+                            </div>
+                            <div class="form-text small">JPG, PNG, or WEBP (max 5 MB).</div>
+                        </form>
+                    }
+                }
+
+                <div class="row g-3 mb-3 small">
+                    <div class="col-md-6">
+                        <div class="rounded-3 border bg-light p-3 h-100">
+                            <div class="fw-bold mb-2">Delivery Details</div>
+                            <div><span class="text-muted">Member:</span> @o.MemberName (@o.MemberId)</div>
+                            <div><span class="text-muted">Zone / Table:</span> @o.DeliveryLocation</div>
+                            <div><span class="text-muted">Payment Method:</span> @o.PaymentMethod</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="rounded-3 border bg-light p-3 h-100">
+                            <div class="fw-bold mb-2">Order Summary</div>
+                            @foreach (var item in o.Items)
+                            {
+                                <div class="d-flex justify-content-between">
+                                    <span>@item.Quantity&times; @item.ItemName</span>
+                                    <span>@((item.UnitPriceEGP * item.Quantity).ToString("N2")) EGP</span>
+                                </div>
+                            }
+                            <div class="border-top mt-2 pt-2 d-flex justify-content-between text-muted">
+                                <span>Service Fee</span>
+                                <span>@o.ServiceFeeEGP.ToString("N2") EGP</span>
+                            </div>
+                            <div class="d-flex justify-content-between fw-bold mt-1">
+                                <span>Total</span>
+                                <span class="text-success">@o.TotalEGP.ToString("N2") EGP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -3,7 +3,7 @@
     ViewData["Title"] = "Club Restaurants & Cafes";
 }
 
-@await Html.PartialAsync("_AdBannerSlot", (Model.HeaderAds, "homeHeaderAds", true, false))
+@await Html.PartialAsync("_AdBannerSlot", (Model.HeaderAds, "homeHeaderAds", true, false, Model.SpecialOfferLabel))
 
 <div class="gsc-hero p-4 p-md-5 mb-4">
     <div class="row align-items-center g-4">
@@ -91,4 +91,4 @@ else
 </div>
 }
 
-@await Html.PartialAsync("_AdBannerSlot", (Model.BottomAds, "homeBottomAds", false, false))
+@await Html.PartialAsync("_AdBannerSlot", (Model.BottomAds, "homeBottomAds", false, false, Model.SpecialOfferLabel))

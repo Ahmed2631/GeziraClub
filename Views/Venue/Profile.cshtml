@@ -1,0 +1,83 @@
+@model Restaurant
+@{
+    Layout = "_VenueLayout";
+    ViewData["Title"] = "Venue Profile & Photo";
+    ViewData["PageSubtitle"] = $"Update {Model.Name}'s storefront photo, hours, and description";
+    var venuePlaceholder = GeziraClubDine.Data.DemoImageCatalog.GetVenuePlaceholder(Model.Category);
+    var venueImage = string.IsNullOrWhiteSpace(Model.LogoUrl) ? venuePlaceholder : Model.LogoUrl;
+}
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="gsc-admin-card p-4 h-100">
+            <h5 class="fw-bold mb-3">Current Venue Photo</h5>
+            <div class="rounded-4 overflow-hidden border mb-3" style="height: 200px;">
+                <img id="venuePhotoPreview" src="@venueImage" alt="@Model.Name"
+                     class="w-100 h-100 object-fit-cover"
+                     onerror="this.onerror=null;this.src='@venuePlaceholder';" />
+            </div>
+            <div class="fw-bold fs-5 mb-1">@Model.Name</div>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="badge gsc-badge-blue">@Model.Category</span>
+                <span class="badge bg-light text-dark border"><i class="bi bi-geo-alt me-1"></i>@Model.ClubZone</span>
+            </div>
+            <div class="small text-muted border-top pt-3">
+                <div class="d-flex justify-content-between mb-1">
+                    <span>Portal Login</span>
+                    <strong class="text-dark">@(Model.Account?.Email ?? User.Identity?.Name)</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-1">
+                    <span>Club Commission</span>
+                    <strong class="text-dark">@Model.CommissionRatePercent%</strong>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span>Visibility</span>
+                    <strong class="@(Model.IsActive ? "text-success" : "text-secondary")">@(Model.IsActive ? "Visible to Members" : "Hidden")</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="gsc-admin-card">
+            <div class="gsc-card-head">
+                <div>
+                    <h5 class="fw-bold mb-0"><i class="bi bi-camera-fill text-primary me-2"></i>Update Venue Photo &amp; Details</h5>
+                    <div class="small text-muted">Changes appear immediately on the Gezira Club member dining portal</div>
+                </div>
+            </div>
+            <div class="p-4">
+                <form asp-action="SaveProfile" method="post" enctype="multipart/form-data" class="row g-3">
+                    @Html.AntiForgeryToken()
+                    <div class="col-12">
+                        <label class="form-label small fw-semibold">Upload New Venue Photo / Logo</label>
+                        <input name="logoFile" type="file" accept="image/*" class="form-control"
+                               onchange="if(this.files && this.files[0]){ const r=new FileReader(); r.onload=e=>document.getElementById('venuePhotoPreview').src=e.target.result; r.readAsDataURL(this.files[0]); }" />
+                        <div class="form-text">Supported formats: JPG, PNG, WEBP, GIF, BMP (max 10 MB).</div>
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label small fw-semibold">Opening Hours</label>
+                        <input name="OpeningHours" value="@Model.OpeningHours" class="form-control" maxlength="60" placeholder="08:00 AM - 11:30 PM" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-semibold">Avg. Prep Time (minutes)</label>
+                        <input name="AvgPrepMinutes" type="number" min="5" max="120" value="@Model.AvgPrepMinutes" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small fw-semibold">Brand Accent Color</label>
+                        <input name="AccentColor" type="color" value="@Model.AccentColor" class="form-control form-control-color w-100" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-semibold">Venue Description</label>
+                        <textarea name="Description" rows="3" maxlength="500" class="form-control" placeholder="Describe your venue's cuisine and specialties...">@Model.Description</textarea>
+                    </div>
+                    <div class="col-12 d-flex justify-content-end pt-2">
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="bi bi-check2-circle me-1"></i>Save Venue Profile
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

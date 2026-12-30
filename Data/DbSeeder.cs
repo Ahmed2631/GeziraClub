@@ -1,4 +1,6 @@
+using System.Text.RegularExpressions;
 using GeziraClubDine.Models;
+using GeziraClubDine.Services;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,7 +16,11 @@ public static class DbSeeder
         "Tennis Court Vitality Bar"
     };
 
-    public static void Seed(AppDbContext db, string? contentRootPath = null)
+    public static void Seed(
+        AppDbContext db,
+        string? contentRootPath = null,
+        IConfiguration? config = null,
+        IPasswordHashingService? passwordHasher = null)
     {
         var connectionString = db.Database.GetConnectionString();
         if (!string.IsNullOrWhiteSpace(connectionString))
@@ -73,6 +79,9 @@ public static class DbSeeder
 
         SeedRestaurants(db, contentRootPath);
         SeedBannerAds(db);
+        SeedAccounts(db, config, passwordHasher ?? new PasswordHashingService());
+        SeedVenuePaymentDetails(db);
+        SeedSiteSettings(db);
     }
 
     private static readonly string[] LegacyTestUploadFileNames =
@@ -761,5 +770,184 @@ public static class DbSeeder
             );
             db.SaveChanges();
         }
+    }
+
+    public const string DemoVenuePassword = "Venue@2026";
+
+    private static readonly Dictionary<string, string> DemoVenueEmails = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Nile Grill & Mashawi"] = "nilegrill@geziraclub.com",
+        ["Zamalek Trattoria"] = "zamalektrattoria@geziraclub.com",
+        ["El Gezira Seafood Pavilion"] = "seafoodpavilion@geziraclub.com",
+        ["Cairo Smash & Burger Co."] = "cairosmash@geziraclub.com",
+        ["Qahwa & Croissant Zamalek"] = "qahwacroissant@geziraclub.com",
+        ["Lotus Garden Tea & Cafe"] = "lotusgarden@geziraclub.com",
+        ["Nile Breeze Juice & Acai Bar"] = "nilebreeze@geziraclub.com",
+        ["Khedivial Coffee House"] = "khedivial@geziraclub.com",
+        ["Nile Garden Grill"] = "nilegarden@geziraclub.com",
+        ["Lido Italian Kitchen"] = "lidoitalian@geziraclub.com",
+        ["Clubhouse Burger"] = "clubhouseburger@geziraclub.com",
+        ["Koshary El Nady"] = "kosharyelnady@geziraclub.com",
+        ["Lotus Cafe"] = "lotuscafe@geziraclub.com",
+        ["Tennis Court Cafe"] = "tenniscourt@geziraclub.com",
+        ["Palm Terrace"] = "palmterrace@geziraclub.com",
+        ["Croquet Corner"] = "croquetcorner@geziraclub.com"
+    };
+
+    private static void SeedAccounts(
+        AppDbContext db,
+        IConfiguration? config,
+        IPasswordHashingService hasher)
+    {
+        // 1. Seed hashed Club Admin account if none exists yet
+        if (!db.AdminUsers.Any())
+        {
+            var adminEmail = config?["AdminAuth:Username"]?.Trim();
+            var adminPassword = config?["AdminAuth:Password"];
+            if (string.IsNullOrWhiteSpace(adminEmail))
+                adminEmail = "admin@geziraclub.com";
+            if (string.IsNullOrEmpty(adminPassword))
+                adminPassword = "GscAdmin@2026";
+
+            db.AdminUsers.Add(new AdminUser
+            {
+                Email = adminEmail,
+                NormalizedEmail = adminEmail.ToUpperInvariant(),
+                PasswordHash = hasher.HashPassword(adminPassword),
+                Role = "ClubAdmin",
+                IsActive = true,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            });
+            db.SaveChanges();
+        }
+
+        // 2. Seed demo venue accounts (hashed passwords) for any seeded venue missing an account
+        var existingAccountVenueIds = db.VenueAccounts
+            .Select(a => a.RestaurantId)
+            .ToHashSet();
+
+        var usedNormalizedEmails = db.VenueAccounts
+            .Select(a => a.NormalizedEmail)
+            .Concat(db.AdminUsers.Select(u => u.NormalizedEmail))
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        var venuesWithoutAccounts = db.Restaurants
+            .Where(r => !existingAccountVenueIds.Contains(r.Id))
+            .OrderBy(r => r.Id)
+            .ToList();
+
+        if (venuesWithoutAccounts.Count == 0)
+            return;
+
+        foreach (var venue in venuesWithoutAccounts)
+        {
+            var candidateEmail = DemoVenueEmails.TryGetValue(venue.Name, out var mapped)
+                ? mapped
+                : $"{SlugifyEmailPart(venue.Name)}@geziraclub.com";
+
+            var normalized = candidateEmail.ToUpperInvariant();
+            if (usedNormalizedEmails.Contains(normalized))
+            {
+                var localPart = candidateEmail.Split('@')[0];
+                candidateEmail = $"{localPart}.{venue.Id}@geziraclub.com";
+                normalized = candidateEmail.ToUpperInvariant();
+            }
+
+            usedNormalizedEmails.Add(normalized);
+            db.VenueAccounts.Add(new VenueAccount
+            {
+                RestaurantId = venue.Id,
+                Email = candidateEmail,
+                NormalizedEmail = normalized,
+                PasswordHash = hasher.HashPassword(DemoVenuePassword),
+                IsActive = true,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            });
+        }
+
+        db.SaveChanges();
+    }
+
+    private static string SlugifyEmailPart(string name)
+    {
+        var slug = Regex.Replace(name.Trim().ToLowerInvariant(), @"[^a-z0-9]+", "");
+        return string.IsNullOrEmpty(slug) ? "venue" : slug[..Math.Min(slug.Length, 30)];
+    }
+
+    private static void SeedVenuePaymentDetails(AppDbContext db)
+    {
+        var venues = db.Restaurants.OrderBy(r => r.DisplayOrder).ThenBy(r => r.Id).ToList();
+        var changed = false;
+        var index = 1;
+
+        foreach (var venue in venues)
+        {
+            var slug = DemoVenueEmails.TryGetValue(venue.Name, out var email)
+                ? email.Split('@')[0]
+                : SlugifyEmailPart(venue.Name);
+
+            if (string.IsNullOrWhiteSpace(venue.WalletNumber))
+            {
+                venue.WalletNumber = $"0100202{1000 + index:D4}";
+                changed = true;
+            }
+            if (string.IsNullOrWhiteSpace(venue.WalletAccountHolderName))
+            {
+                venue.WalletAccountHolderName = $"{venue.Name} (GSC)";
+                changed = true;
+            }
+            if (string.IsNullOrWhiteSpace(venue.InstaPayNumber))
+            {
+                venue.InstaPayNumber = $"0111303{2000 + index:D4}";
+                changed = true;
+            }
+            if (string.IsNullOrWhiteSpace(venue.InstaPayAddress))
+            {
+                venue.InstaPayAddress = $"{slug}@instapay";
+                changed = true;
+            }
+            if (string.IsNullOrWhiteSpace(venue.InstaPayAccountHolderName))
+            {
+                venue.InstaPayAccountHolderName = $"{venue.Name} - Gezira Club";
+                changed = true;
+            }
+
+            index++;
+        }
+
+        if (changed)
+            db.SaveChanges();
+    }
+
+    private static void SeedSiteSettings(AppDbContext db)
+    {
+        var defaults = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [SiteSettingsService.KeySpecialOfferLabel] = SiteSettingsService.DefaultSpecialOfferLabel,
+            [SiteSettingsService.KeyAdvertiseWithClubText] = SiteSettingsService.DefaultAdvertiseWithClubText,
+            [SiteSettingsService.KeyAdvertiseWithClubSubtitle] = SiteSettingsService.DefaultAdvertiseWithClubSubtitle
+        };
+
+        var existingKeys = db.SiteSettings.Select(s => s.Key).ToHashSet(StringComparer.Ordinal);
+        var added = false;
+        foreach (var kv in defaults)
+        {
+            if (!existingKeys.Contains(kv.Key))
+            {
+                db.SiteSettings.Add(new SiteSetting
+                {
+                    Key = kv.Key,
+                    Value = kv.Value,
+                    UpdatedAt = DateTime.UtcNow,
+                    UpdatedBy = "System Seed"
+                });
+                added = true;
+            }
+        }
+
+        if (added)
+            db.SaveChanges();
     }
 }

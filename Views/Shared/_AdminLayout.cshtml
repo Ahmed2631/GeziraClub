@@ -50,6 +50,11 @@
                         <i class="bi bi-grid-1x2-fill"></i>
                         <span>Executive Overview</span>
                     </a>
+                    <a asp-controller="Admin" asp-action="Analytics"
+                       class="gsc-sidebar-link @(activeNav == "Analytics" ? "active" : "")">
+                        <i class="bi bi-bar-chart-line-fill"></i>
+                        <span>Analytics</span>
+                    </a>
                     <a asp-controller="Admin" asp-action="Orders"
                        class="gsc-sidebar-link @(activeNav == "Orders" ? "active" : "")">
                         <i class="bi bi-receipt-cutoff"></i>
@@ -58,6 +63,11 @@
                         {
                             <span class="gsc-nav-pill gsc-nav-pill-gold ms-auto">@pendingOrdersCount</span>
                         }
+                    </a>
+                    <a asp-controller="Admin" asp-action="PaymentAudit"
+                       class="gsc-sidebar-link @(activeNav == "PaymentAudit" ? "active" : "")">
+                        <i class="bi bi-shield-check"></i>
+                        <span>Payment Audit Logs</span>
                     </a>
                 </nav>
 

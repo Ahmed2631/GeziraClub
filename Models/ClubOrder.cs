@@ -26,7 +26,7 @@ public class ClubOrder
     public string DeliveryLocation { get; set; } = string.Empty;
 
     [StringLength(40)]
-    public string PaymentMethod { get; set; } = "Member Card";
+    public string PaymentMethod { get; set; } = "Cash on Delivery";
 
     [Column(TypeName = "decimal(10,2)")]
     public decimal SubtotalEGP { get; set; }
@@ -40,8 +40,19 @@ public class ClubOrder
     [Column(TypeName = "decimal(10,2)")]
     public decimal TotalEGP { get; set; }
 
-    [StringLength(30)]
-    public string Status { get; set; } = "Pending"; // Pending, Preparing, Delivering, Completed, Cancelled
+    [StringLength(50)]
+    public string Status { get; set; } = "Pending"; // Pending, Awaiting Payment Verification, Preparing, Delivering, Completed, Cancelled
+
+    [Required, StringLength(30)]
+    public string PaymentStatus { get; set; } = "Unpaid"; // Unpaid, PendingVerification, Confirmed
+
+    public DateTime? PaymentConfirmedAt { get; set; }
+
+    [StringLength(160)]
+    public string? PaymentConfirmedBy { get; set; }
+
+    [StringLength(80)]
+    public string? ClientAccessToken { get; set; }
 
     [StringLength(30)]
     public string OdooSyncStatus { get; set; } = "Queued"; // Queued, Synced, Failed
@@ -53,10 +64,16 @@ public class ClubOrder
 
     public bool IsDeleted { get; set; } = false;
 
-    [StringLength(120)]
+    [StringLength(160)]
     public string? DeletedBy { get; set; }
 
+    [StringLength(40)]
+    public string? DeletedByRole { get; set; }
+
     public DateTime? DeletedAt { get; set; }
+
+    [StringLength(500)]
+    public string? DeleteReason { get; set; }
 
     [NotMapped]
     public bool IsCancelled =>
@@ -64,9 +81,22 @@ public class ClubOrder
         string.Equals(Status, "Canceled", StringComparison.OrdinalIgnoreCase);
 
     [NotMapped]
+    public bool RequiresPaymentProof =>
+        string.Equals(PaymentMethod, "Digital Wallet", StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(PaymentMethod, "InstaPay", StringComparison.OrdinalIgnoreCase);
+
+    [NotMapped]
+    public bool IsPaymentConfirmed =>
+        string.Equals(PaymentStatus, "Confirmed", StringComparison.OrdinalIgnoreCase);
+
+    [NotMapped]
+    public bool CountsTowardRevenue => !IsDeleted && !IsCancelled && IsPaymentConfirmed;
+
+    [NotMapped]
     public bool CanBeDeleted => !IsDeleted && IsCancelled;
 
     public ICollection<ClubOrderItem> Items { get; set; } = new List<ClubOrderItem>();
+    public ICollection<PaymentProof> PaymentProofs { get; set; } = new List<PaymentProof>();
 }
 
 public class ClubOrderItem

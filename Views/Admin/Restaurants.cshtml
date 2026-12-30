@@ -87,6 +87,18 @@
                     <label class="form-label small fw-semibold">Venue Photo / Logo</label>
                     <input name="logoFile" type="file" accept="image/*" class="form-control" />
                 </div>
+                <div class="col-12">
+                    <hr class="my-1" />
+                    <div class="small fw-bold text-primary"><i class="bi bi-key-fill me-1"></i>Venue Portal Login Credentials</div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Venue Login Email *</label>
+                    <input name="accountEmail" type="email" class="form-control" maxlength="160" placeholder="e.g. nilepavilion@geziraclub.com" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Venue Login Password *</label>
+                    <input name="accountPassword" type="password" class="form-control" minlength="6" maxlength="100" placeholder="Minimum 6 characters" autocomplete="new-password" required />
+                </div>
                 <div class="col-12 d-flex justify-content-end pt-1">
                     <button type="submit" class="btn btn-primary px-4">
                         <i class="bi bi-check2-circle me-1"></i>Add Venue to Directory
@@ -168,6 +180,18 @@
                                         {
                                             <div class="small text-muted text-truncate" style="max-width: 260px;">@r.Description</div>
                                         }
+                                        @if (r.Account != null)
+                                        {
+                                            <div class="small text-primary mt-1">
+                                                <i class="bi bi-person-lock me-1"></i>@r.Account.Email
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="small text-warning mt-1">
+                                                <i class="bi bi-exclamation-circle me-1"></i>No venue login configured
+                                            </div>
+                                        }
                                     </div>
                                 </div>
                             </td>
@@ -227,6 +251,7 @@
                                             data-accent="@r.AccentColor"
                                             data-active="@r.IsActive.ToString().ToLowerInvariant()"
                                             data-featured="@r.IsFeatured.ToString().ToLowerInvariant()"
+                                            data-account-email="@(r.Account?.Email ?? "")"
                                             onclick="gscVenueAdmin.openEdit(this)">
                                         <i class="bi bi-pencil-square me-1"></i>Edit
                                     </button>
@@ -316,6 +341,18 @@
                         <label class="form-check-label small fw-semibold" for="editRestFeatured">Featured Venue</label>
                     </div>
                 </div>
+                <div class="col-12">
+                    <hr class="my-1" />
+                    <div class="small fw-bold text-primary"><i class="bi bi-key-fill me-1"></i>Venue Portal Account</div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Venue Login Email</label>
+                    <input id="editRestAccountEmail" name="accountEmail" type="email" class="form-control" maxlength="160" placeholder="venue@geziraclub.com" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Reset Password (optional)</label>
+                    <input id="editRestAccountPassword" name="accountPassword" type="password" class="form-control" minlength="6" maxlength="100" placeholder="Leave blank to keep current password" autocomplete="new-password" />
+                </div>
             </div>
             <div class="modal-footer bg-light">
                 <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
@@ -358,6 +395,8 @@
                 document.getElementById('editRestAccent').value = this.normalizeHexColor(btn.dataset.accent, '#1C5499');
                 document.getElementById('editRestActive').checked = btn.dataset.active === 'true';
                 document.getElementById('editRestFeatured').checked = btn.dataset.featured === 'true';
+                document.getElementById('editRestAccountEmail').value = btn.dataset.accountEmail || '';
+                document.getElementById('editRestAccountPassword').value = '';
             }
         };
     </script>

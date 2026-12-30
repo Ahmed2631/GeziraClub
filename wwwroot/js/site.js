@@ -14,6 +14,58 @@ const gscCart = {
             : amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     },
 
+    onPaymentMethodChange() {
+        const method = document.getElementById('paymentMethod')?.value || '';
+        const walletBox = document.getElementById('wallet-payment-box');
+        const instaBox = document.getElementById('instapay-payment-box');
+        const proofBox = document.getElementById('proof-upload-box');
+        const proofInput = document.getElementById('paymentProofFile');
+
+        const isWallet = method === 'Digital Wallet';
+        const isInstaPay = method === 'InstaPay';
+        const needsProof = isWallet || isInstaPay;
+
+        walletBox?.classList.toggle('d-none', !isWallet);
+        instaBox?.classList.toggle('d-none', !isInstaPay);
+        proofBox?.classList.toggle('d-none', !needsProof);
+        if (proofInput) {
+            proofInput.required = needsProof;
+            if (!needsProof) {
+                proofInput.value = '';
+                this.previewProof(proofInput);
+            }
+        }
+    },
+
+    previewProof(input) {
+        const wrap = document.getElementById('proof-preview-wrap');
+        const img = document.getElementById('proof-preview-img');
+        if (!wrap || !img) return;
+        if (input?.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = e => {
+                img.src = e.target.result;
+                wrap.classList.remove('d-none');
+            };
+            reader.readAsDataURL(input.files[0]);
+        } else {
+            img.src = '';
+            wrap.classList.add('d-none');
+        }
+    },
+
+    async copyText(text, btn) {
+        if (!text) return;
+        try {
+            await navigator.clipboard.writeText(text);
+            if (btn) {
+                const orig = btn.innerHTML;
+                btn.innerHTML = '<i class="bi bi-check2 text-success"></i>';
+                setTimeout(() => { btn.innerHTML = orig; }, 1400);
+            }
+        } catch { /* clipboard unavailable */ }
+    },
+
     addFromButton(btn) {
         const id = parseInt(btn.dataset.itemId, 10);
         const name = btn.dataset.itemName || '';
@@ -45,16 +97,31 @@ const gscCart = {
         this.render();
     },
 
-    showAlert(container, type, message, strongPrefix) {
+    showAlert(container, type, message, orderConfirmation) {
         container.textContent = '';
         const div = document.createElement('div');
         div.className = `alert alert-${type} small mb-0`;
-        if (strongPrefix) {
-            div.appendChild(document.createTextNode(strongPrefix.before));
+        if (orderConfirmation) {
+            const p = document.createElement('div');
+            p.appendChild(document.createTextNode('Order '));
             const strong = document.createElement('strong');
-            strong.textContent = strongPrefix.bold;
-            div.appendChild(strong);
-            div.appendChild(document.createTextNode(strongPrefix.after));
+            strong.textContent = orderConfirmation.orderNumber;
+            p.appendChild(strong);
+            p.appendChild(document.createTextNode(
+                ` submitted! Total: ${this.formatEgp(Number(orderConfirmation.totalEGP))} EGP. Status: `));
+            const st = document.createElement('strong');
+            st.textContent = orderConfirmation.status;
+            p.appendChild(st);
+            p.appendChild(document.createTextNode('.'));
+            div.appendChild(p);
+
+            if (orderConfirmation.trackUrl) {
+                const link = document.createElement('a');
+                link.href = orderConfirmation.trackUrl;
+                link.className = 'btn btn-outline-success btn-sm mt-2 w-100 fw-semibold';
+                link.textContent = 'Track Order & Payment Status →';
+                div.appendChild(link);
+            }
         } else {
             div.textContent = message;
         }
@@ -141,16 +208,28 @@ const gscCart = {
             return;
         }
 
+        const paymentMethod = document.getElementById('paymentMethod').value;
+        const needsProof = paymentMethod === 'Digital Wallet' || paymentMethod === 'InstaPay';
+        const proofInput = document.getElementById('paymentProofFile');
+        const proofFile = proofInput?.files?.[0] || null;
+
+        if (needsProof && !proofFile) {
+            this.showAlert(feedback, 'warning', 'Please attach your transfer screenshot before submitting the order.');
+            return;
+        }
+
         const token = document.querySelector('#checkout-form input[name="__RequestVerificationToken"]')?.value;
-        const payload = {
-            restaurantId,
-            memberId: document.getElementById('memberId').value.trim(),
-            memberName: document.getElementById('memberName').value.trim(),
-            phone: document.getElementById('phone').value.trim(),
-            deliveryLocation: document.getElementById('deliveryLocation').value.trim(),
-            paymentMethod: document.getElementById('paymentMethod').value,
-            items: this.items.map(x => ({ menuItemId: x.menuItemId, quantity: x.quantity }))
-        };
+        const formData = new FormData();
+        formData.append('restaurantId', String(restaurantId));
+        formData.append('memberId', document.getElementById('memberId').value.trim());
+        formData.append('memberName', document.getElementById('memberName').value.trim());
+        formData.append('phone', document.getElementById('phone').value.trim());
+        formData.append('deliveryLocation', document.getElementById('deliveryLocation').value.trim());
+        formData.append('paymentMethod', paymentMethod);
+        formData.append('itemsJson', JSON.stringify(this.items.map(x => ({ menuItemId: x.menuItemId, quantity: x.quantity }))));
+        if (proofFile) {
+            formData.append('proofFile', proofFile);
+        }
 
         this.isSubmitting = true;
         if (submitBtn) submitBtn.disabled = true;
@@ -158,8 +237,8 @@ const gscCart = {
         try {
             const res = await fetch('/api/orders', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token || '' },
-                body: JSON.stringify(payload)
+                headers: { 'RequestVerificationToken': token || '' },
+                body: formData
             });
 
             let data = null;
@@ -172,11 +251,8 @@ const gscCart = {
                 this.items = [];
                 this.render();
                 document.getElementById('checkout-form')?.reset();
-                this.showAlert(feedback, 'success', '', {
-                    before: 'Order ',
-                    bold: data.orderNumber,
-                    after: ` confirmed! Total: ${this.formatEgp(Number(data.totalEGP))} EGP.`
-                });
+                this.onPaymentMethodChange();
+                this.showAlert(feedback, 'success', '', data);
             } else {
                 const errText = data?.error || (res.status === 400
                     ? 'Please check your order details and refresh if your session expired.'
@@ -191,3 +267,7 @@ const gscCart = {
         }
     }
 };
+
+document.addEventListener('DOMContentLoaded', () => {
+    gscCart.onPaymentMethodChange();
+});

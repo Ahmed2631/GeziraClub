@@ -1,0 +1,205 @@
+@model AnalyticsSummaryViewModel
+@{
+    Layout = "_VenueLayout";
+    ViewData["Title"] = "Venue Analytics";
+    ViewData["PageSubtitle"] = $"{Model.SelectedRestaurantName} · {Model.PeriodLabel} · Confirmed Payments Only";
+
+    var periods = new (string Key, string Label)[]
+    {
+        ("day", "Day"),
+        ("week", "Week"),
+        ("month", "Month"),
+        ("year", "Year")
+    };
+    var maxBucketSales = Model.TrendBuckets.Any() ? Model.TrendBuckets.Max(b => b.GrossSalesEGP) : 0m;
+}
+
+<!-- Filter Bar -->
+<div class="gsc-admin-card p-3 p-md-4 mb-4">
+    <form method="get" asp-action="Analytics" class="row g-3 align-items-end">
+        <div class="col-md-6">
+            <label class="form-label small fw-semibold mb-1">Time Period</label>
+            <div class="btn-group w-100" role="group" aria-label="Period filter">
+                @foreach (var p in periods)
+                {
+                    <a asp-action="Analytics"
+                       asp-route-period="@p.Key"
+                       asp-route-date="@Model.ReferenceDate.ToString("yyyy-MM-dd")"
+                       class="btn btn-sm @(Model.Period == p.Key ? "btn-primary" : "btn-outline-secondary")">
+                        @p.Label
+                    </a>
+                }
+            </div>
+            <input type="hidden" name="period" value="@Model.Period" />
+        </div>
+        <div class="col-sm-8 col-md-4">
+            <label for="venueAnalyticsDate" class="form-label small fw-semibold mb-1">Reference Date</label>
+            <input id="venueAnalyticsDate" name="date" type="date" value="@Model.ReferenceDate.ToString("yyyy-MM-dd")" class="form-control form-control-sm" />
+        </div>
+        <div class="col-sm-4 col-md-2">
+            <button type="submit" class="btn btn-primary btn-sm w-100">
+                <i class="bi bi-funnel-fill me-1"></i>Apply
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- KPI Strip -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="gsc-kpi-card gsc-kpi-royal h-100">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="gsc-kpi-label">Gross Dining Sales</span>
+                <span class="gsc-kpi-icon"><i class="bi bi-cash-stack"></i></span>
+            </div>
+            <div class="gsc-kpi-value">@Model.GrossSalesEGP.ToString("N2") <span class="gsc-kpi-currency">EGP</span></div>
+            <div class="gsc-kpi-foot">Confirmed payments &bull; Avg @Model.AverageConfirmedOrderEGP.ToString("N0") EGP</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="gsc-kpi-card h-100">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="gsc-kpi-label">Net Venue Payout</span>
+                <span class="gsc-kpi-icon gsc-icon-green"><i class="bi bi-wallet2"></i></span>
+            </div>
+            <div class="gsc-kpi-value text-success">@Model.NetVenuePayoutEGP.ToString("N2") <span class="gsc-kpi-currency">EGP</span></div>
+            <div class="gsc-kpi-foot">After club commission</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="gsc-kpi-card h-100">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="gsc-kpi-label">Club Commission</span>
+                <span class="gsc-kpi-icon gsc-icon-gold"><i class="bi bi-percent"></i></span>
+            </div>
+            <div class="gsc-kpi-value" style="color:#8A6D00;">@Model.ClubCommissionEGP.ToString("N2") <span class="gsc-kpi-currency">EGP</span></div>
+            <div class="gsc-kpi-foot">Gezira Club hospitality share</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="gsc-kpi-card h-100">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="gsc-kpi-label">Confirmed Orders</span>
+                <span class="gsc-kpi-icon gsc-icon-blue"><i class="bi bi-check2-circle"></i></span>
+            </div>
+            <div class="gsc-kpi-value text-primary">@Model.ConfirmedOrdersCount <span class="fs-6 fw-normal text-muted">/ @Model.TotalOrders</span></div>
+            <div class="gsc-kpi-foot">@Model.UnconfirmedOrdersCount unconfirmed &bull; @Model.CancelledOrdersCount cancelled</div>
+        </div>
+    </div>
+</div>
+
+<!-- Trend + Top Selling Items -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-7">
+        <div class="gsc-admin-card h-100">
+            <div class="gsc-card-head">
+                <div>
+                    <h5 class="fw-bold mb-0">Your Confirmed Revenue Trend</h5>
+                    <div class="small text-muted">@Model.PeriodLabel (@Model.PeriodStartLocal.ToString("dd MMM yyyy") &ndash; @Model.PeriodEndInclusiveLocal.ToString("dd MMM yyyy"))</div>
+                </div>
+                <span class="badge gsc-badge-green">Confirmed Payments Only</span>
+            </div>
+            <div class="p-4">
+                @foreach (var bucket in Model.TrendBuckets)
+                {
+                    var pct = maxBucketSales > 0 ? Math.Round((double)(bucket.GrossSalesEGP / maxBucketSales * 100m), 1) : 0;
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="fw-semibold text-dark">@bucket.Label <span class="text-muted fw-normal">(@bucket.ConfirmedOrders confirmed)</span></span>
+                            <span class="fw-bold">@bucket.GrossSalesEGP.ToString("N2") EGP <span class="text-success fw-normal">| Net: @bucket.NetVenuePayoutEGP.ToString("N2")</span></span>
+                        </div>
+                        <div class="progress gsc-progress">
+                            <div class="progress-bar bg-success" style="width: @pct%;"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="gsc-admin-card h-100">
+            <div class="gsc-card-head">
+                <div>
+                    <h5 class="fw-bold mb-0">Top Selling Menu Items</h5>
+                    <div class="small text-muted">From confirmed orders in @Model.PeriodLabel</div>
+                </div>
+            </div>
+            @if (!Model.TopItems.Any())
+            {
+                <div class="p-5 text-center text-muted">
+                    <i class="bi bi-bar-chart fs-1 d-block mb-2 opacity-50"></i>
+                    <div class="fw-semibold">No confirmed item sales in this period</div>
+                    <div class="small">Revenue updates automatically once payments are confirmed.</div>
+                </div>
+            }
+            else
+            {
+                <div class="list-group list-group-flush">
+                    @foreach (var item in Model.TopItems)
+                    {
+                        <div class="list-group-item px-4 py-3 d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-semibold text-dark">@item.ItemName</div>
+                                <div class="small text-muted">@item.QuantitySold sold</div>
+                            </div>
+                            <div class="fw-bold text-success">@item.RevenueEGP.ToString("N2") EGP</div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Confirmed Orders Included in Revenue -->
+<div class="gsc-admin-card">
+    <div class="gsc-card-head">
+        <div>
+            <h5 class="fw-bold mb-0">Confirmed Orders in @Model.PeriodLabel</h5>
+            <div class="small text-muted">Recent confirmed-payment orders included in your venue revenue</div>
+        </div>
+        <a asp-action="Orders" class="btn btn-outline-primary btn-sm rounded-pill px-3">All Orders</a>
+    </div>
+    @if (!Model.ConfirmedOrders.Any())
+    {
+        <div class="p-4 text-center text-muted">
+            <div class="fw-semibold">No confirmed orders in this period</div>
+            <div class="small">Unpaid, unverified, cancelled, and deleted orders are excluded from revenue.</div>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table gsc-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Order #</th>
+                        <th>Date</th>
+                        <th>Payment</th>
+                        <th class="text-end">Gross Sales</th>
+                        <th class="text-end">Club Share</th>
+                        <th class="text-end">Net Payout</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var o in Model.ConfirmedOrders)
+                    {
+                        var net = o.SubtotalEGP - o.ClubCommissionEGP;
+                        <tr>
+                            <td class="fw-semibold">@o.OrderNumber</td>
+                            <td class="small text-muted">@o.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</td>
+                            <td>
+                                <span class="badge gsc-badge-green me-1">Confirmed</span>
+                                <span class="small text-muted">@o.PaymentMethod</span>
+                            </td>
+                            <td class="text-end">@o.SubtotalEGP.ToString("N2") EGP</td>
+                            <td class="text-end text-muted">@o.ClubCommissionEGP.ToString("N2") EGP</td>
+                            <td class="text-end fw-bold text-success">@net.ToString("N2") EGP</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

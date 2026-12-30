@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GeziraClubDine")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+676bbb990d6417bbdfbb6edfe7df503fadeb798c")]
 [assembly: System.Reflection.AssemblyProductAttribute("GeziraClubDine")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GeziraClubDine")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

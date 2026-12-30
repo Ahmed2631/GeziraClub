@@ -31,10 +31,15 @@ public class OdooWebhookController : ControllerBase
         if (end < start)
             return BadRequest(new { error = "'to' date must be on or after 'from' date." });
 
-        // Fetch matching rows first because SQLite does not support SQL SUM() on decimal columns
+        // Fetch matching confirmed-payment rows first because SQLite does not support SQL SUM() on decimal columns
         var rows = await _db.ClubOrders
             .AsNoTracking()
-            .Where(o => !o.IsDeleted && o.CreatedAt >= start && o.CreatedAt <= end && o.Status != "Cancelled" && o.Status != "Canceled")
+            .Where(o => !o.IsDeleted
+                        && o.CreatedAt >= start
+                        && o.CreatedAt <= end
+                        && o.Status != "Cancelled"
+                        && o.Status != "Canceled"
+                        && o.PaymentStatus == "Confirmed")
             .Select(o => new
             {
                 o.RestaurantId,

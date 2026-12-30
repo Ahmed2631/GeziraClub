@@ -8,7 +8,7 @@
     var itemPlaceholder = GeziraClubDine.Data.DemoImageCatalog.MenuItemPlaceholderUrl;
 }
 
-@await Html.PartialAsync("_AdBannerSlot", (Model.HeaderAds, "menuHeaderAds", true, true))
+@await Html.PartialAsync("_AdBannerSlot", (Model.HeaderAds, "menuHeaderAds", true, true, Model.SpecialOfferLabel))
 
 <div class="row g-4">
     <div class="col-lg-8">
@@ -100,19 +100,99 @@
                 <span id="cart-total">0 EGP</span>
             </div>
 
-            <form id="checkout-form" onsubmit="gscCart.submit(event, @Model.Restaurant.Id)">
+            @{
+                var hasWallet = !string.IsNullOrWhiteSpace(Model.Restaurant.WalletNumber) && !string.IsNullOrWhiteSpace(Model.Restaurant.WalletAccountHolderName);
+                var hasInstaPay = !string.IsNullOrWhiteSpace(Model.Restaurant.InstaPayNumber) && !string.IsNullOrWhiteSpace(Model.Restaurant.InstaPayAddress) && !string.IsNullOrWhiteSpace(Model.Restaurant.InstaPayAccountHolderName);
+            }
+            <form id="checkout-form" enctype="multipart/form-data" onsubmit="gscCart.submit(event, @Model.Restaurant.Id)">
                 @Html.AntiForgeryToken()
                 <div class="mb-2"><input id="memberId" class="form-control form-control-sm" maxlength="40" placeholder="GSC Member ID (e.g. GSC-40219)" required /></div>
                 <div class="mb-2"><input id="memberName" class="form-control form-control-sm" maxlength="100" placeholder="Member Full Name" required /></div>
                 <div class="mb-2"><input id="phone" class="form-control form-control-sm" maxlength="30" placeholder="Mobile Number" required /></div>
                 <div class="mb-2"><input id="deliveryLocation" class="form-control form-control-sm" maxlength="120" placeholder="Zone / Table (e.g. Poolside Lounger 12)" required /></div>
                 <div class="mb-3">
-                    <select id="paymentMethod" class="form-select form-select-sm">
-                        <option>Member Card</option>
-                        <option>Cash on Delivery</option>
-                        <option>Credit / Debit Card</option>
+                    <label for="paymentMethod" class="form-label small fw-semibold mb-1">Payment Method</label>
+                    <select id="paymentMethod" class="form-select form-select-sm" onchange="gscCart.onPaymentMethodChange()">
+                        <option value="Digital Wallet">Digital Wallet</option>
+                        <option value="InstaPay">InstaPay</option>
+                        <option value="Cash on Delivery">Cash on Delivery</option>
                     </select>
                 </div>
+
+                <!-- Digital Wallet Instructions -->
+                <div id="wallet-payment-box" class="rounded-3 border bg-light p-3 mb-3 small">
+                    <div class="fw-bold text-primary mb-2"><i class="bi bi-wallet2 me-1"></i>Digital Wallet Transfer Details</div>
+                    @if (hasWallet)
+                    {
+                        <div class="d-flex justify-content-between align-items-center mb-1 gap-2">
+                            <span class="text-muted">Wallet Number:</span>
+                            <span class="d-flex align-items-center gap-1">
+                                <strong id="walletNumberVal">@Model.Restaurant.WalletNumber</strong>
+                                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-1" onclick="gscCart.copyText('@Model.Restaurant.WalletNumber', this)" title="Copy">
+                                    <i class="bi bi-clipboard"></i>
+                                </button>
+                            </span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center gap-2">
+                            <span class="text-muted">Account Holder:</span>
+                            <strong class="text-end">@Model.Restaurant.WalletAccountHolderName</strong>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-danger">This venue has not set up Digital Wallet details yet.</div>
+                    }
+                </div>
+
+                <!-- InstaPay Instructions -->
+                <div id="instapay-payment-box" class="rounded-3 border bg-light p-3 mb-3 small d-none">
+                    <div class="fw-bold text-primary mb-2"><i class="bi bi-lightning-charge-fill me-1"></i>InstaPay Transfer Details</div>
+                    @if (hasInstaPay)
+                    {
+                        <div class="d-flex justify-content-between align-items-center mb-1 gap-2">
+                            <span class="text-muted">Mobile Number:</span>
+                            <span class="d-flex align-items-center gap-1">
+                                <strong>@Model.Restaurant.InstaPayNumber</strong>
+                                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-1" onclick="gscCart.copyText('@Model.Restaurant.InstaPayNumber', this)" title="Copy">
+                                    <i class="bi bi-clipboard"></i>
+                                </button>
+                            </span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-1 gap-2">
+                            <span class="text-muted">InstaPay Address:</span>
+                            <span class="d-flex align-items-center gap-1">
+                                <strong>@Model.Restaurant.InstaPayAddress</strong>
+                                <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-1" onclick="gscCart.copyText('@Model.Restaurant.InstaPayAddress', this)" title="Copy">
+                                    <i class="bi bi-clipboard"></i>
+                                </button>
+                            </span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center gap-2">
+                            <span class="text-muted">Account Holder:</span>
+                            <strong class="text-end">@Model.Restaurant.InstaPayAccountHolderName</strong>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-danger">This venue has not set up InstaPay details yet.</div>
+                    }
+                </div>
+
+                <!-- Transfer Screenshot Upload (Required for Digital Wallet & InstaPay) -->
+                <div id="proof-upload-box" class="mb-3">
+                    <label for="paymentProofFile" class="form-label small fw-semibold mb-1">
+                        Transfer Screenshot <span class="text-danger">*</span>
+                    </label>
+                    <input id="paymentProofFile" name="proofFile" type="file" accept="image/jpeg,image/png,image/webp"
+                           class="form-control form-control-sm" onchange="gscCart.previewProof(this)" required />
+                    <div class="form-text" style="font-size:0.75rem;">
+                        JPG, PNG, or WEBP (max 5 MB). Your order stays in <strong>Awaiting Payment Verification</strong> until staff confirm the transfer.
+                    </div>
+                    <div id="proof-preview-wrap" class="mt-2 d-none">
+                        <img id="proof-preview-img" src="" alt="Transfer screenshot preview" class="img-fluid rounded-3 border" style="max-height: 150px;" />
+                    </div>
+                </div>
+
                 <button id="checkout-submit-btn" type="submit" class="btn btn-success w-100">Place Club Order</button>
             </form>
             <div id="order-feedback" class="mt-3"></div>
@@ -120,4 +200,4 @@
     </div>
 </div>
 
-@await Html.PartialAsync("_AdBannerSlot", (Model.BottomAds, "menuBottomAds", false, true))
+@await Html.PartialAsync("_AdBannerSlot", (Model.BottomAds, "menuBottomAds", false, true, Model.SpecialOfferLabel))

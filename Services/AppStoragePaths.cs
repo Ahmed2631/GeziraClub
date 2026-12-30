@@ -6,6 +6,8 @@ public sealed class AppStoragePaths
     public string DatabasePath { get; }
     public string KeysPath { get; }
     public string UploadsRoot { get; }
+    public string PrivateUploadsRoot { get; }
+    public string PaymentProofsRoot { get; }
 
     public AppStoragePaths(string dataRoot)
     {
@@ -13,12 +15,15 @@ public sealed class AppStoragePaths
         DatabasePath = Path.Combine(DataRoot, "gezira_club_dine.db");
         KeysPath = Path.Combine(DataRoot, "keys");
         UploadsRoot = Path.Combine(DataRoot, "uploads");
+        PrivateUploadsRoot = Path.Combine(DataRoot, "private-uploads");
+        PaymentProofsRoot = Path.Combine(PrivateUploadsRoot, "payment-proofs");
 
         Directory.CreateDirectory(DataRoot);
         Directory.CreateDirectory(KeysPath);
         Directory.CreateDirectory(Path.Combine(UploadsRoot, "restaurants"));
         Directory.CreateDirectory(Path.Combine(UploadsRoot, "menus"));
         Directory.CreateDirectory(Path.Combine(UploadsRoot, "ads"));
+        Directory.CreateDirectory(PaymentProofsRoot);
     }
 
     public static AppStoragePaths Resolve(IConfiguration config, IWebHostEnvironment env)
